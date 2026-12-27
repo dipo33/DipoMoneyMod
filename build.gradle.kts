@@ -5,7 +5,7 @@ plugins {
     id("com.gtnewhorizons.retrofuturagradle") version "2.0.3"
 }
 
-group = "sk.dipo.money"
+group = "com.dipo33.moneymod"
 version = System.getenv("VERSION") ?: providers.gradleProperty("modVersion").get()
 base.archivesName = "dipomoneymod"
 
@@ -23,7 +23,7 @@ minecraft {
 }
 
 tasks.injectTags {
-    outputClassName = "sk.dipo.money.Tags"
+    outputClassName = "com.dipo33.moneymod.Tags"
 }
 
 tasks.withType<JavaCompile>().configureEach {
