@@ -5,7 +5,7 @@ import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.Capability.IStorage;
-import com.dipo33.moneymod.capability.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 
 import javax.annotation.Nullable;
 

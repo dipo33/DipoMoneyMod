@@ -10,9 +10,9 @@ import com.dipo33.moneymod.init.ModItems;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.function.Consumer;
 
-public class Recipes extends RecipeProvider {
+public class ModRecipeProvider extends RecipeProvider {
 
-    public Recipes(DataGenerator generatorIn) {
+    public ModRecipeProvider(DataGenerator generatorIn) {
         super(generatorIn);
     }
 

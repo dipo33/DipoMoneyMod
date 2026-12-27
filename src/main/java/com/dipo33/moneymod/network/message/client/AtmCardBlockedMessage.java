@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.client;
+package com.dipo33.moneymod.network.message.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
@@ -10,13 +10,13 @@ import com.dipo33.moneymod.container.ContainerHelper;
 
 import java.util.function.Supplier;
 
-public class AtmCardBlocked {
+public class AtmCardBlockedMessage {
 
     public void encode(PacketBuffer buffer) {
     }
 
-    public static AtmCardBlocked decode(PacketBuffer buffer) {
-        return new AtmCardBlocked();
+    public static AtmCardBlockedMessage decode(PacketBuffer buffer) {
+        return new AtmCardBlockedMessage();
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

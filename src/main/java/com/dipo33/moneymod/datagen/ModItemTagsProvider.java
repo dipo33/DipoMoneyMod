@@ -5,9 +5,9 @@ import net.minecraft.data.ItemTagsProvider;
 import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.init.ModItems;
 
-public class ItemTags extends ItemTagsProvider {
+public class ModItemTagsProvider extends ItemTagsProvider {
 
-    public ItemTags(DataGenerator generatorIn) {
+    public ModItemTagsProvider(DataGenerator generatorIn) {
         super(generatorIn);
     }
 

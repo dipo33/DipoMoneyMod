@@ -3,9 +3,9 @@ package com.dipo33.moneymod.datagen;
 import net.minecraft.data.DataGenerator;
 import com.dipo33.moneymod.init.ModBlocks;
 
-public class LootTables extends BaseLootTableProvider {
+public class ModLootTableProvider extends BaseLootTableProvider {
 
-    public LootTables(DataGenerator dataGeneratorIn) {
+    public ModLootTableProvider(DataGenerator dataGeneratorIn) {
         super(dataGeneratorIn);
     }
 

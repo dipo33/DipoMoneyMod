@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.client;
+package com.dipo33.moneymod.network.message.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
@@ -10,14 +10,14 @@ import com.dipo33.moneymod.container.ContainerHelper;
 
 import java.util.function.Supplier;
 
-public class AtmErrorMsg {
+public class AtmErrorMessage {
 
     public void encode(PacketBuffer buffer) {
 
     }
 
-    public static AtmErrorMsg decode(PacketBuffer buffer) {
-        return new AtmErrorMsg();
+    public static AtmErrorMessage decode(PacketBuffer buffer) {
+        return new AtmErrorMessage();
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

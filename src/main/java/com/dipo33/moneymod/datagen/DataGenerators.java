@@ -12,9 +12,9 @@ public class DataGenerators {
     public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         if (event.includeServer()) {
-            generator.addProvider(new Recipes(generator));
-            generator.addProvider(new LootTables(generator));
-            generator.addProvider(new ItemTags(generator));
+            generator.addProvider(new ModRecipeProvider(generator));
+            generator.addProvider(new ModLootTableProvider(generator));
+            generator.addProvider(new ModItemTagsProvider(generator));
         }
     }
 }

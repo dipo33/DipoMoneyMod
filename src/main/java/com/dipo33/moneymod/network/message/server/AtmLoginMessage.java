@@ -1,28 +1,28 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.Hand;
 import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.network.PacketDistributor;
-import com.dipo33.moneymod.capability.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.packet.client.AtmCardBlocked;
-import com.dipo33.moneymod.network.packet.client.AtmWrongPasswordMsg;
-import com.dipo33.moneymod.network.packet.client.AtmBalanceMsg;
-import com.dipo33.moneymod.network.packet.client.AtmErrorMsg;
+import com.dipo33.moneymod.network.message.client.AtmBalanceMessage;
+import com.dipo33.moneymod.network.message.client.AtmCardBlockedMessage;
+import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
+import com.dipo33.moneymod.network.message.client.AtmWrongPasswordMessage;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 
 import java.util.Objects;
 import java.util.function.Supplier;
 
-public class AtmLoginMsg {
+public class AtmLoginMessage {
 
     private final Hand hand;
     private final String pinCode;
 
-    public AtmLoginMsg(Hand hand, String pinCode) {
+    public AtmLoginMessage(Hand hand, String pinCode) {
         this.hand = hand;
         this.pinCode = pinCode;
     }
@@ -32,8 +32,8 @@ public class AtmLoginMsg {
         buffer.writeString(pinCode);
     }
 
-    public static AtmLoginMsg decode(PacketBuffer buffer) {
-        return new AtmLoginMsg(buffer.readEnumValue(Hand.class), buffer.readString());
+    public static AtmLoginMessage decode(PacketBuffer buffer) {
+        return new AtmLoginMessage(buffer.readEnumValue(Hand.class), buffer.readString());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -45,7 +45,7 @@ public class AtmLoginMsg {
 
             if (!cap.hasOwner()) {
                 ModPacketHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMsg()
+                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
                 );
                 return;
             }
@@ -56,20 +56,20 @@ public class AtmLoginMsg {
                 cap.resetAttempts();
                 ModPacketHandler.INSTANCE.send(
                         PacketDistributor.PLAYER.with(() -> sender),
-                        new AtmBalanceMsg(accountData.getBalance(cap.getOwner()))
+                        new AtmBalanceMessage(accountData.getBalance(cap.getOwner()))
                 );
             } else {
                 cap.decreaseAttempts();
                 if (cap.hasAnyAttemptsLeft()) {
                     ModPacketHandler.INSTANCE.send(
                             PacketDistributor.PLAYER.with(() -> sender),
-                            new AtmWrongPasswordMsg(cap.getAttemptsLeft())
+                            new AtmWrongPasswordMessage(cap.getAttemptsLeft())
                     );
                 } else {
                     sender.getHeldItem(hand).shrink(1);
                     ModPacketHandler.INSTANCE.send(
                             PacketDistributor.PLAYER.with(() -> sender),
-                            new AtmCardBlocked()
+                            new AtmCardBlockedMessage()
                     );
                 }
             }

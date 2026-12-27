@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.client;
+package com.dipo33.moneymod.network.message.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
@@ -10,11 +10,11 @@ import com.dipo33.moneymod.container.ContainerHelper;
 
 import java.util.function.Supplier;
 
-public class AtmWrongPasswordMsg {
+public class AtmWrongPasswordMessage {
 
     private final int attemptsLeft;
 
-    public AtmWrongPasswordMsg(int attemptsLeft) {
+    public AtmWrongPasswordMessage(int attemptsLeft) {
         this.attemptsLeft = attemptsLeft;
     }
 
@@ -22,8 +22,8 @@ public class AtmWrongPasswordMsg {
         buffer.writeInt(attemptsLeft);
     }
 
-    public static AtmWrongPasswordMsg decode(PacketBuffer buffer) {
-        return new AtmWrongPasswordMsg(buffer.readInt());
+    public static AtmWrongPasswordMessage decode(PacketBuffer buffer) {
+        return new AtmWrongPasswordMessage(buffer.readInt());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

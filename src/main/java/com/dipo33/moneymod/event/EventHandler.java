@@ -1,4 +1,4 @@
-package com.dipo33.moneymod;
+package com.dipo33.moneymod.event;
 
 import net.minecraft.entity.merchant.villager.VillagerTrades;
 import net.minecraft.entity.monster.SlimeEntity;
@@ -15,11 +15,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
-import com.dipo33.moneymod.config.DipoConfig;
+import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.init.ModVillagerProfessions;
-import com.dipo33.moneymod.items.MoneyItem;
+import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 
 import java.util.List;
@@ -52,14 +53,14 @@ public class EventHandler {
 
     @SubscribeEvent
     public static void onEntityDropEvent(LivingDropsEvent event) {
-        if (!DipoConfig.doMobsDropMoney)
+        if (!MoneyConfig.doMobsDropMoney)
             return;
-        if (DipoConfig.ENTITIES.containsKey(event.getEntity().getType())) {
-            Tuple<Integer, Integer> values = DipoConfig.ENTITIES.get(event.getEntity().getType());
+        if (MoneyConfig.ENTITIES.containsKey(event.getEntity().getType())) {
+            Tuple<Integer, Integer> values = MoneyConfig.ENTITIES.get(event.getEntity().getType());
             MoneyItem.addRandomMoneyDrop(event, values.getA(), values.getB());
-        } else if (event.getEntity() instanceof SlimeEntity && DipoConfig.SLIMES.containsKey(event.getEntity().getType())) {
+        } else if (event.getEntity() instanceof SlimeEntity && MoneyConfig.SLIMES.containsKey(event.getEntity().getType())) {
             final SlimeEntity slime = (SlimeEntity) event.getEntity();
-            Tuple<Integer, Integer> values = DipoConfig.SLIMES.get(event.getEntity().getType()).get(slime.getSlimeSize());
+            Tuple<Integer, Integer> values = MoneyConfig.SLIMES.get(event.getEntity().getType()).get(slime.getSlimeSize());
             MoneyItem.addRandomMoneyDrop(event, values.getA(), values.getB());
         }
     }
