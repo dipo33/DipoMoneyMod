@@ -12,52 +12,52 @@ import com.dipo33.moneymod.tileentity.TileEntityATM;
 
 public class LoginMessage implements IMessage {
 
-	private String PIN;
-	private int x, y, z;
+    private String PIN;
+    private int x, y, z;
 
-	public LoginMessage(String PIN, int x, int y, int z) {
-		this.PIN = PIN;
-		this.x = x;
-		this.y = y;
-		this.z = z;
-	}
+    public LoginMessage(String PIN, int x, int y, int z) {
+        this.PIN = PIN;
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
 
-	public LoginMessage() {
-	}
+    public LoginMessage() {
+    }
 
-	@Override
-	public void fromBytes(ByteBuf buffer) {
-		this.PIN = ByteBufUtils.readUTF8String(buffer);
-		this.x = buffer.readInt();
-		this.y = buffer.readInt();
-		this.z = buffer.readInt();
-	}
+    @Override
+    public void fromBytes(ByteBuf buffer) {
+        this.PIN = ByteBufUtils.readUTF8String(buffer);
+        this.x = buffer.readInt();
+        this.y = buffer.readInt();
+        this.z = buffer.readInt();
+    }
 
-	@Override
-	public void toBytes(ByteBuf buffer) {
-		ByteBufUtils.writeUTF8String(buffer, this.PIN);
-		buffer.writeInt(this.x);
-		buffer.writeInt(this.y);
-		buffer.writeInt(this.z);
-	}
+    @Override
+    public void toBytes(ByteBuf buffer) {
+        ByteBufUtils.writeUTF8String(buffer, this.PIN);
+        buffer.writeInt(this.x);
+        buffer.writeInt(this.y);
+        buffer.writeInt(this.z);
+    }
 
-	public static class Handler extends AbstractServerMessageHandler<LoginMessage> {
-		@Override
-		public IMessage handleServerMessage(EntityPlayer player, LoginMessage message, MessageContext ctx) {
+    public static class Handler extends AbstractServerMessageHandler<LoginMessage> {
+        @Override
+        public IMessage handleServerMessage(EntityPlayer player, LoginMessage message, MessageContext ctx) {
 
-			NBTTagCompound nbt = player.getHeldItem().getTagCompound();
-			if (nbt.getString("PIN").equalsIgnoreCase(message.PIN))
-				return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, MoneyMod.db.getInteger("Players", player.getUniqueID().toString() + ".Balance"));
-			else {
-				TileEntityATM atm = (TileEntityATM) player.worldObj.getTileEntity(message.x, message.y, message.z);
-				atm.attempts--;
+            NBTTagCompound nbt = player.getHeldItem().getTagCompound();
+            if (nbt.getString("PIN").equalsIgnoreCase(message.PIN))
+                return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, MoneyMod.db.getInteger("Players", player.getUniqueID().toString() + ".Balance"));
+            else {
+                TileEntityATM atm = (TileEntityATM) player.worldObj.getTileEntity(message.x, message.y, message.z);
+                atm.attempts--;
 
-				if (atm.attempts < 1) {
-					player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
-					return new AtmMovingTextMessage("msg.atm.card_eaten", (short) 4);
-				} else
-					return new AtmMovingTextMessage("msg.atm.bad_login", (short) 2, atm.attempts);
-			}
-		}
-	}
+                if (atm.attempts < 1) {
+                    player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+                    return new AtmMovingTextMessage("msg.atm.card_eaten", (short) 4);
+                } else
+                    return new AtmMovingTextMessage("msg.atm.bad_login", (short) 2, atm.attempts);
+            }
+        }
+    }
 }

@@ -9,18 +9,18 @@ import net.minecraft.entity.player.EntityPlayer;
 import com.dipo33.moneymod.MoneyMod;
 
 public abstract class AbstractMessageHandler<T extends IMessage> implements IMessageHandler<T, IMessage> {
-	
-	@SideOnly(Side.CLIENT)
-	public abstract IMessage handleClientMessage(EntityPlayer player, T message, MessageContext ctx);
 
-	public abstract IMessage handleServerMessage(EntityPlayer player, T message, MessageContext ctx);
+    @SideOnly(Side.CLIENT)
+    public abstract IMessage handleClientMessage(EntityPlayer player, T message, MessageContext ctx);
 
-	@Override
-	public IMessage onMessage(T message, MessageContext ctx) {
-		if (ctx.side.isClient()) {
-			return handleClientMessage(MoneyMod.proxy.getPlayerEntity(ctx), message, ctx);
-		} else {
-			return handleServerMessage(MoneyMod.proxy.getPlayerEntity(ctx), message, ctx);
-		}
-	}
+    public abstract IMessage handleServerMessage(EntityPlayer player, T message, MessageContext ctx);
+
+    @Override
+    public IMessage onMessage(T message, MessageContext ctx) {
+        if (ctx.side.isClient()) {
+            return handleClientMessage(MoneyMod.proxy.getPlayerEntity(ctx), message, ctx);
+        } else {
+            return handleServerMessage(MoneyMod.proxy.getPlayerEntity(ctx), message, ctx);
+        }
+    }
 }

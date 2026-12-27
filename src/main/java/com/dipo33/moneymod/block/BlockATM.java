@@ -12,38 +12,38 @@ import com.dipo33.moneymod.tileentity.TileEntityATM;
 
 public class BlockATM extends MoneyBlock implements ITileEntityProvider {
 
-	protected BlockATM(String name) {
-		super(Material.iron, name);
-	}
+    protected BlockATM(String name) {
+        super(Material.iron, name);
+    }
 
-	@Override
-	public TileEntity createNewTileEntity(World world, int meta) {
-		return new TileEntityATM();
-	}
+    @Override
+    public TileEntity createNewTileEntity(World world, int meta) {
+        return new TileEntityATM();
+    }
 
-	@Override
-	public void registerBlockIcons(IIconRegister icon) {
-		this.blockIcon = icon.registerIcon("minecraft:quartz_block_side");// Reference.MODID + ":" + "atm"
-	}
+    @Override
+    public void registerBlockIcons(IIconRegister icon) {
+        this.blockIcon = icon.registerIcon("minecraft:quartz_block_side");// Reference.MODID + ":" + "atm"
+    }
 
-	@Override
-	public int getRenderType() {
-		return -1;
-	}
+    @Override
+    public int getRenderType() {
+        return -1;
+    }
 
-	@Override
-	public boolean isOpaqueCube() {
-		return false;
-	}
+    @Override
+    public boolean isOpaqueCube() {
+        return false;
+    }
 
-	@Override
-	public boolean renderAsNormalBlock() {
-		return false;
-	}
+    @Override
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
 
-	@Override
-	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack stack) {
-		int l = MathHelper.floor_double((double) (entity.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
-		world.setBlockMetadataWithNotify(x, y, z, l, 2);
-	}
+    @Override
+    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack stack) {
+        int l = MathHelper.floor_double((double) (entity.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
+        world.setBlockMetadataWithNotify(x, y, z, l, 2);
+    }
 }

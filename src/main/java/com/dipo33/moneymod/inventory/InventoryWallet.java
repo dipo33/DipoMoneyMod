@@ -9,145 +9,145 @@ import com.dipo33.moneymod.utils.Utils;
 
 public class InventoryWallet implements IInventory {
 
-	private final ItemStack base;
-	public static final int INV_SIZE = 27;
+    private final ItemStack base;
+    public static final int INV_SIZE = 27;
 
-	private String walletCustomName;
-	private ItemStack[] inventory = new ItemStack[INV_SIZE];
+    private String walletCustomName;
+    private ItemStack[] inventory = new ItemStack[INV_SIZE];
 
-	public InventoryWallet(ItemStack stack) {
-		this.base = stack;
+    public InventoryWallet(ItemStack stack) {
+        this.base = stack;
 
-		if (!stack.hasTagCompound()) {
-			stack.setTagCompound(new NBTTagCompound());
-		}
+        if (!stack.hasTagCompound()) {
+            stack.setTagCompound(new NBTTagCompound());
+        }
 
-		readFromNBT(stack.getTagCompound());
-	}
+        readFromNBT(stack.getTagCompound());
+    }
 
-	@Override
-	public int getSizeInventory() {
-		return inventory.length;
-	}
+    @Override
+    public int getSizeInventory() {
+        return inventory.length;
+    }
 
-	@Override
-	public ItemStack getStackInSlot(int slot) {
-		return inventory[slot];
-	}
+    @Override
+    public ItemStack getStackInSlot(int slot) {
+        return inventory[slot];
+    }
 
-	@Override
-	public ItemStack decrStackSize(int slot, int count) {
-		ItemStack stack = getStackInSlot(slot);
-		if (stack != null) {
-			if (stack.stackSize > count) {
-				stack = stack.splitStack(count);
-				onInventoryChanged();
-			} else {
-				setInventorySlotContents(slot, null);
-			}
-		}
-		
-		return stack;
-	}
+    @Override
+    public ItemStack decrStackSize(int slot, int count) {
+        ItemStack stack = getStackInSlot(slot);
+        if (stack != null) {
+            if (stack.stackSize > count) {
+                stack = stack.splitStack(count);
+                onInventoryChanged();
+            } else {
+                setInventorySlotContents(slot, null);
+            }
+        }
 
-	@Override
-	public ItemStack getStackInSlotOnClosing(int slot) {
-		ItemStack stack = getStackInSlot(slot);
-		setInventorySlotContents(slot, null);
-		
-		return stack;
-	}
+        return stack;
+    }
 
-	@Override
-	public void setInventorySlotContents(int slot, ItemStack stack) {
-		inventory[slot] = stack;
+    @Override
+    public ItemStack getStackInSlotOnClosing(int slot) {
+        ItemStack stack = getStackInSlot(slot);
+        setInventorySlotContents(slot, null);
 
-		if (stack != null && stack.stackSize > getInventoryStackLimit()) {
-			stack.stackSize = getInventoryStackLimit();
-		}
-		
-		onInventoryChanged();
-	}
+        return stack;
+    }
 
-	@Override
-	public String getInventoryName() {
-		return hasCustomInventoryName() ? walletCustomName : "container.wallet";
-	}
+    @Override
+    public void setInventorySlotContents(int slot, ItemStack stack) {
+        inventory[slot] = stack;
 
-	@Override
-	public boolean hasCustomInventoryName() {
-		return walletCustomName != null && walletCustomName.length() > 0;
-	}
+        if (stack != null && stack.stackSize > getInventoryStackLimit()) {
+            stack.stackSize = getInventoryStackLimit();
+        }
 
-	@Override
-	public int getInventoryStackLimit() {
-		return 64;
-	}
+        onInventoryChanged();
+    }
 
-	@Override
-	public void markDirty() {
-	}
+    @Override
+    public String getInventoryName() {
+        return hasCustomInventoryName() ? walletCustomName : "container.wallet";
+    }
 
-	@Override
-	public boolean isUseableByPlayer(EntityPlayer player) {
-		return true;
-	}
+    @Override
+    public boolean hasCustomInventoryName() {
+        return walletCustomName != null && walletCustomName.length() > 0;
+    }
 
-	@Override
-	public boolean isItemValidForSlot(int i, ItemStack stack) {
-		return Utils.isItemMoney(stack);
-	}
+    @Override
+    public int getInventoryStackLimit() {
+        return 64;
+    }
 
-	@Override
-	public void openInventory() {
-	}
+    @Override
+    public void markDirty() {
+    }
 
-	@Override
-	public void closeInventory() {
-	}
+    @Override
+    public boolean isUseableByPlayer(EntityPlayer player) {
+        return true;
+    }
 
-	private void onInventoryChanged() {
-		for (int i = 0; i < getSizeInventory(); ++i) {
-			if (getStackInSlot(i) != null && getStackInSlot(i).stackSize == 0) {
-				inventory[i] = null;
-			}
-		}
+    @Override
+    public boolean isItemValidForSlot(int i, ItemStack stack) {
+        return Utils.isItemMoney(stack);
+    }
 
-		writeToNBT(base.getTagCompound());
-	}
+    @Override
+    public void openInventory() {
+    }
 
-	public void readFromNBT(NBTTagCompound nbt) {
-		NBTTagList nbttaglist = nbt.getTagList("WalletItems", 10);
+    @Override
+    public void closeInventory() {
+    }
 
-		for (int i = 0; i < nbttaglist.tagCount(); ++i) {
-			NBTTagCompound nbttagcompound1 = nbttaglist.getCompoundTagAt(i);
-			int slot = nbttagcompound1.getByte("Slot") & 255;
+    private void onInventoryChanged() {
+        for (int i = 0; i < getSizeInventory(); ++i) {
+            if (getStackInSlot(i) != null && getStackInSlot(i).stackSize == 0) {
+                inventory[i] = null;
+            }
+        }
 
-			if (slot >= 0 && slot < getSizeInventory()) {
-				inventory[slot] = ItemStack.loadItemStackFromNBT(nbttagcompound1);
-			}
-		}
+        writeToNBT(base.getTagCompound());
+    }
 
-		NBTTagCompound nbtt = nbt.getCompoundTag("display");
-		if (nbtt != null && nbtt.hasKey("Name", 8)) {
-			walletCustomName = nbtt.getString("Name");
-		}
-	}
+    public void readFromNBT(NBTTagCompound nbt) {
+        NBTTagList nbttaglist = nbt.getTagList("WalletItems", 10);
 
-	public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-		NBTTagList nbttaglist = new NBTTagList();
+        for (int i = 0; i < nbttaglist.tagCount(); ++i) {
+            NBTTagCompound nbttagcompound1 = nbttaglist.getCompoundTagAt(i);
+            int slot = nbttagcompound1.getByte("Slot") & 255;
 
-		for (int i = 0; i < this.inventory.length; ++i) {
-			if (this.inventory[i] != null) {
-				NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-				nbttagcompound1.setByte("Slot", (byte) i);
-				this.inventory[i].writeToNBT(nbttagcompound1);
-				nbttaglist.appendTag(nbttagcompound1);
-			}
-		}
+            if (slot >= 0 && slot < getSizeInventory()) {
+                inventory[slot] = ItemStack.loadItemStackFromNBT(nbttagcompound1);
+            }
+        }
 
-		nbt.setTag("WalletItems", nbttaglist);
+        NBTTagCompound nbtt = nbt.getCompoundTag("display");
+        if (nbtt != null && nbtt.hasKey("Name", 8)) {
+            walletCustomName = nbtt.getString("Name");
+        }
+    }
 
-		return nbt;
-	}
+    public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
+        NBTTagList nbttaglist = new NBTTagList();
+
+        for (int i = 0; i < this.inventory.length; ++i) {
+            if (this.inventory[i] != null) {
+                NBTTagCompound nbttagcompound1 = new NBTTagCompound();
+                nbttagcompound1.setByte("Slot", (byte) i);
+                this.inventory[i].writeToNBT(nbttagcompound1);
+                nbttaglist.appendTag(nbttagcompound1);
+            }
+        }
+
+        nbt.setTag("WalletItems", nbttaglist);
+
+        return nbt;
+    }
 }

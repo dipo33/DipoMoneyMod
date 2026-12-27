@@ -6,7 +6,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import com.dipo33.moneymod.network.packet.AbstractMessageHandler;
 
 public abstract class AbstractServerMessageHandler<T extends IMessage> extends AbstractMessageHandler<T> {
-	public final IMessage handleClientMessage(EntityPlayer player, T message, MessageContext ctx) {
-		return null;
-	}
+    public final IMessage handleClientMessage(EntityPlayer player, T message, MessageContext ctx) {
+        return null;
+    }
 }

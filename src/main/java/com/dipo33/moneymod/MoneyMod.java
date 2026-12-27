@@ -17,29 +17,29 @@ import com.dipo33.moneymod.utils.Reference;
 @Mod(modid = Reference.MODID, name = Reference.MOD_NAME, version = Reference.VERSION)
 public class MoneyMod {
 
-	@Instance(Reference.MODID)
-	public static MoneyMod instance;
+    @Instance(Reference.MODID)
+    public static MoneyMod instance;
 
-	@SidedProxy(clientSide = Reference.CLIENT_PROXY, serverSide = Reference.SERVER_PROXY)
-	public static CommonProxy proxy;
-	
-	public static final Logger LOGGER = LogManager.getLogger(Reference.MODID);
+    @SidedProxy(clientSide = Reference.CLIENT_PROXY, serverSide = Reference.SERVER_PROXY)
+    public static CommonProxy proxy;
 
-	public static Database db;
+    public static final Logger LOGGER = LogManager.getLogger(Reference.MODID);
 
-	public static CreativeTabs moneyTab = new MoneyTab();
+    public static Database db;
 
-	public MoneyMod() {
-		instance = this;
-	}
+    public static CreativeTabs moneyTab = new MoneyTab();
 
-	@EventHandler
-	public void preInit(FMLPreInitializationEvent event) {
-		proxy.preInit(event);
-	}
+    public MoneyMod() {
+        instance = this;
+    }
 
-	@EventHandler
-	public void init(FMLInitializationEvent event) {
-		proxy.init(event);
-	}
+    @EventHandler
+    public void preInit(FMLPreInitializationEvent event) {
+        proxy.preInit(event);
+    }
+
+    @EventHandler
+    public void init(FMLInitializationEvent event) {
+        proxy.init(event);
+    }
 }

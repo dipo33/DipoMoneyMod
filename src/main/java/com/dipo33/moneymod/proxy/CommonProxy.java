@@ -17,33 +17,33 @@ import com.dipo33.moneymod.utils.Config;
 
 public class CommonProxy {
 
-	public void preInit(FMLPreInitializationEvent event) {
-		ItemRegister.registerItems();
-		BlockRegister.registerBlocks();
-		PacketDispatcher.registerPackets();
-		Config.loadConfiguration(event);
-		MoneyMod.LOGGER.info("FMLPreInitializationEvent on Server side");
-	}
+    public void preInit(FMLPreInitializationEvent event) {
+        ItemRegister.registerItems();
+        BlockRegister.registerBlocks();
+        PacketDispatcher.registerPackets();
+        Config.loadConfiguration(event);
+        MoneyMod.LOGGER.info("FMLPreInitializationEvent on Server side");
+    }
 
-	public void init(FMLInitializationEvent event) {
-		OreDicts.registerOreDicts();
-		CraftingRecipes.registerRecipes();
-		if (Config.allowVillager)
-			CommonRegisters.registerVillagers();
-		CommonRegisters.registerHandlers();
-		CommonRegisters.registerEventHandlers();
-		CommonRegisters.registerTileEntities();
-		MoneyMod.LOGGER.info("FMLInitializationEvent on Server side");
-	}
+    public void init(FMLInitializationEvent event) {
+        OreDicts.registerOreDicts();
+        CraftingRecipes.registerRecipes();
+        if (Config.allowVillager)
+            CommonRegisters.registerVillagers();
+        CommonRegisters.registerHandlers();
+        CommonRegisters.registerEventHandlers();
+        CommonRegisters.registerTileEntities();
+        MoneyMod.LOGGER.info("FMLInitializationEvent on Server side");
+    }
 
-	public void postInit(FMLPostInitializationEvent event) {
-		MoneyMod.LOGGER.info("FMLPostInitializationEvent on Server side");
-	}
+    public void postInit(FMLPostInitializationEvent event) {
+        MoneyMod.LOGGER.info("FMLPostInitializationEvent on Server side");
+    }
 
-	public void serverStarting(FMLServerStartingEvent event) {
-	}
+    public void serverStarting(FMLServerStartingEvent event) {
+    }
 
-	public EntityPlayer getPlayerEntity(MessageContext ctx) {
-		return ctx.getServerHandler().playerEntity;
-	}
+    public EntityPlayer getPlayerEntity(MessageContext ctx) {
+        return ctx.getServerHandler().playerEntity;
+    }
 }

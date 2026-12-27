@@ -6,12 +6,12 @@ import net.minecraft.item.ItemStack;
 
 public class SlotATMOutput extends Slot {
 
-	public SlotATMOutput(IInventory inventory, int i, int x, int y) {
-		super(inventory, i, x, y);
-	}
+    public SlotATMOutput(IInventory inventory, int i, int x, int y) {
+        super(inventory, i, x, y);
+    }
 
-	@Override
-	public boolean isItemValid(ItemStack stack) {
-		return false;
-	}
+    @Override
+    public boolean isItemValid(ItemStack stack) {
+        return false;
+    }
 }

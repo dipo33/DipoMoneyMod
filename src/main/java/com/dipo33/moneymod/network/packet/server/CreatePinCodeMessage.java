@@ -10,36 +10,36 @@ import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
 
 public class CreatePinCodeMessage implements IMessage {
 
-	private String PIN;
-	
-	public CreatePinCodeMessage(String PIN) {
-		this.PIN = PIN;
-	}
-	
-	public CreatePinCodeMessage() {
-	}
+    private String PIN;
 
-	@Override
-	public void fromBytes(ByteBuf buffer) {
-		this.PIN = ByteBufUtils.readUTF8String(buffer);
-	}
+    public CreatePinCodeMessage(String PIN) {
+        this.PIN = PIN;
+    }
 
-	@Override
-	public void toBytes(ByteBuf buffer) {
-		ByteBufUtils.writeUTF8String(buffer, this.PIN);
-	}
+    public CreatePinCodeMessage() {
+    }
 
-	public static class Handler extends AbstractServerMessageHandler<CreatePinCodeMessage> {
-		@Override
-		public IMessage handleServerMessage(EntityPlayer player, CreatePinCodeMessage message, MessageContext ctx) {
+    @Override
+    public void fromBytes(ByteBuf buffer) {
+        this.PIN = ByteBufUtils.readUTF8String(buffer);
+    }
 
-			NBTTagCompound nbt = player.getHeldItem().getTagCompound();
-			if (nbt == null)
-				nbt = new NBTTagCompound();
-			nbt.setString("PIN", message.PIN);
-			player.getHeldItem().setTagCompound(nbt);
+    @Override
+    public void toBytes(ByteBuf buffer) {
+        ByteBufUtils.writeUTF8String(buffer, this.PIN);
+    }
 
-			return new AtmMovingTextMessage("msg.atm.signed_login", (short) 2);
-		}
-	}
+    public static class Handler extends AbstractServerMessageHandler<CreatePinCodeMessage> {
+        @Override
+        public IMessage handleServerMessage(EntityPlayer player, CreatePinCodeMessage message, MessageContext ctx) {
+
+            NBTTagCompound nbt = player.getHeldItem().getTagCompound();
+            if (nbt == null)
+                nbt = new NBTTagCompound();
+            nbt.setString("PIN", message.PIN);
+            player.getHeldItem().setTagCompound(nbt);
+
+            return new AtmMovingTextMessage("msg.atm.signed_login", (short) 2);
+        }
+    }
 }

@@ -7,10 +7,10 @@ import com.dipo33.moneymod.utils.Reference;
 
 public class MoneyBlock extends Block {
 
-	protected MoneyBlock(Material material, String name) {
-		super(material);
-		setBlockName(name);
-		setBlockTextureName(Reference.MODID + ":" + name);
-		setCreativeTab(MoneyMod.moneyTab);
-	}
+    protected MoneyBlock(Material material, String name) {
+        super(material);
+        setBlockName(name);
+        setBlockTextureName(Reference.MODID + ":" + name);
+        setCreativeTab(MoneyMod.moneyTab);
+    }
 }

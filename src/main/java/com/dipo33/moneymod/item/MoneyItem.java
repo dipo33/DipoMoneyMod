@@ -6,9 +6,9 @@ import com.dipo33.moneymod.utils.Reference;
 
 public class MoneyItem extends Item {
 
-	public MoneyItem(String name) {
-		setTextureName(Reference.MODID + ":" + name);
-		setCreativeTab(MoneyMod.moneyTab);
-		setUnlocalizedName(name);
-	}
+    public MoneyItem(String name) {
+        setTextureName(Reference.MODID + ":" + name);
+        setCreativeTab(MoneyMod.moneyTab);
+        setUnlocalizedName(name);
+    }
 }

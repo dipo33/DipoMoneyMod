@@ -20,28 +20,28 @@ import com.dipo33.moneymod.utils.Reference;
 
 public class CommonRegisters {
 
-	public static void registerEventHandlers() {
-		MinecraftForge.EVENT_BUS.register(new MyEventHandler());
-	}
+    public static void registerEventHandlers() {
+        MinecraftForge.EVENT_BUS.register(new MyEventHandler());
+    }
 
-	public static void registerHandlers() {
-		NetworkRegistry.INSTANCE.registerGuiHandler(MoneyMod.instance, new GuiHandler());
-	}
-	
-	public static void registerTileEntities() {
-		GameRegistry.registerTileEntity(TileEntityATM.class, Reference.MODID + ":te_atm");
-	}
+    public static void registerHandlers() {
+        NetworkRegistry.INSTANCE.registerGuiHandler(MoneyMod.instance, new GuiHandler());
+    }
 
-	public static void registerVillagers() {
-		VillagerRegistry.instance().registerVillageTradeHandler(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID,
-				new MoneyVillagerTradeHandler());
-		VillagerRegistry.instance().registerVillagerId(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID);
-		VillagerRegistry.instance().registerVillagerSkin(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID,
-				new ResourceLocation(Reference.MODID, "textures/entity/exchanger.png"));
-	}
+    public static void registerTileEntities() {
+        GameRegistry.registerTileEntity(TileEntityATM.class, Reference.MODID + ":te_atm");
+    }
 
-	public static void registerRenderers() {
-		ClientRegistry.bindTileEntitySpecialRenderer(TileEntityATM.class, new RenderATM());
-		MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(MoneyBlocks.atm), new ItemRenderATM());
-	}
+    public static void registerVillagers() {
+        VillagerRegistry.instance().registerVillageTradeHandler(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID,
+                new MoneyVillagerTradeHandler());
+        VillagerRegistry.instance().registerVillagerId(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID);
+        VillagerRegistry.instance().registerVillagerSkin(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID,
+                new ResourceLocation(Reference.MODID, "textures/entity/exchanger.png"));
+    }
+
+    public static void registerRenderers() {
+        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityATM.class, new RenderATM());
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(MoneyBlocks.atm), new ItemRenderATM());
+    }
 }
