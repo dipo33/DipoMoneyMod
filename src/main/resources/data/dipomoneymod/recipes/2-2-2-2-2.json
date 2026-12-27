@@ -1,23 +1,23 @@
 {
-	"type": "minecraft:crafting_shapeless",
-	"ingredients": [
-		{
-			"item": "dipomoneymod:cent2"
-		},
-		{
-			"item": "dipomoneymod:cent2"
-		},
-		{
-			"item": "dipomoneymod:cent2"
-		},
-		{
-			"item": "dipomoneymod:cent2"
-		},
-		{
-			"item": "dipomoneymod:cent2"
-		}
-	],
-	"result": {
-		"item": "dipomoneymod:cent10"
-	}
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dipomoneymod:cent2"
+    },
+    {
+      "item": "dipomoneymod:cent2"
+    },
+    {
+      "item": "dipomoneymod:cent2"
+    },
+    {
+      "item": "dipomoneymod:cent2"
+    },
+    {
+      "item": "dipomoneymod:cent2"
+    }
+  ],
+  "result": {
+    "item": "dipomoneymod:cent10"
+  }
 }
