@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { } }:
 
 let
-  # ForgeGradle 3 on Gradle 4.9 only works on Java 8.
+  # The game needs Java 8, and Gradle 7.3.3 with ForgeGradle 5.1 runs on it too.
   jdk = pkgs.jdk8;
 
   # Native libraries needed by the Minecraft client (runClient).
