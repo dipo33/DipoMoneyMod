@@ -1,16 +1,17 @@
-package com.dipo33.moneymod.block;
+package com.dipo33.moneymod.init;
 
 import java.util.ArrayList;
 
 import net.minecraft.block.Block;
+import com.dipo33.moneymod.block.AtmBlock;
 
-public class MoneyBlocks {
+public class ModBlocks {
 
     public static final ArrayList<Block> BLOCKS = new ArrayList<Block>();
 
     public static final Block atm;
 
     static {
-        atm = new BlockATM("atm");
+        atm = new AtmBlock("atm");
     }
 }

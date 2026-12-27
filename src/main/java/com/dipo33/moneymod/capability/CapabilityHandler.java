@@ -1,11 +1,11 @@
-package com.dipo33.moneymod.handler;
+package com.dipo33.moneymod.capability;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import com.dipo33.moneymod.capability.provider.WalletProvider;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.util.Reference;
 
 public class CapabilityHandler {
     public static final ResourceLocation WALLET_CAPABILITY = new ResourceLocation(Reference.MODID, "wallet");
@@ -14,6 +14,6 @@ public class CapabilityHandler {
     @SubscribeEvent
     public void attachCapability(AttachCapabilitiesEvent<ItemStack> event) {
         event.addCapability(WALLET_CAPABILITY, new WalletProvider());
-        //event.addCapability(ATM_CAPABILITY, new TileEntityATM());
+        //event.addCapability(ATM_CAPABILITY, new AtmTileEntity());
     }
 }

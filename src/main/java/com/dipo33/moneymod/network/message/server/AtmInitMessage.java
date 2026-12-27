@@ -1,23 +1,23 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class InitATMMessage implements IMessage {
+public class AtmInitMessage implements IMessage {
 
     private int x, y, z;
 
-    public InitATMMessage(int x, int y, int z) {
+    public AtmInitMessage(int x, int y, int z) {
         this.x = x;
         this.y = y;
         this.z = z;
     }
 
-    public InitATMMessage() {
+    public AtmInitMessage() {
     }
 
     @Override
@@ -34,10 +34,10 @@ public class InitATMMessage implements IMessage {
         buffer.writeInt(this.z);
     }
 
-    public static class Handler extends AbstractServerMessageHandler<InitATMMessage> {
+    public static class Handler extends AbstractServerMessageHandler<AtmInitMessage> {
         @Override
-        public IMessage handleServerMessage(EntityPlayer player, InitATMMessage message, MessageContext ctx) {
-            TileEntityATM atm = (TileEntityATM) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
+        public IMessage handleServerMessage(EntityPlayer player, AtmInitMessage message, MessageContext ctx) {
+            AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
 
             return atm.init();
         }

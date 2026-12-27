@@ -1,25 +1,25 @@
-package com.dipo33.moneymod.register;
+package com.dipo33.moneymod.init;
 
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.handler.CapabilityHandler;
-import com.dipo33.moneymod.handler.EventHandlerDipo;
-import com.dipo33.moneymod.handler.GuiHandler;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.capability.CapabilityHandler;
+import com.dipo33.moneymod.event.EventHandler;
+import com.dipo33.moneymod.network.GuiHandler;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.util.Reference;
 
-public class CommonRegisters {
+public class ModRegistration {
 
     public static void registerHandlers() {
         NetworkRegistry.INSTANCE.registerGuiHandler(MoneyMod.instance, new GuiHandler());
         MinecraftForge.EVENT_BUS.register(new CapabilityHandler());
-        MinecraftForge.EVENT_BUS.register(new EventHandlerDipo());
+        MinecraftForge.EVENT_BUS.register(new EventHandler());
     }
 
     public static void registerTileEntities() {
-        GameRegistry.registerTileEntity(TileEntityATM.class, new ResourceLocation(Reference.MODID, "atm"));
+        GameRegistry.registerTileEntity(AtmTileEntity.class, new ResourceLocation(Reference.MODID, "atm"));
     }
 }

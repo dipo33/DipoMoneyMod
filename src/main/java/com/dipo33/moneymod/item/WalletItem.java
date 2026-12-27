@@ -7,11 +7,11 @@ import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.world.World;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.handler.GuiHandler;
+import com.dipo33.moneymod.network.GuiHandler;
 
-public class ItemWallet extends MoneyItem {
+public class WalletItem extends MoneyItem {
 
-    public ItemWallet(String name) {
+    public WalletItem(String name) {
         super(name);
         setMaxStackSize(1);
     }

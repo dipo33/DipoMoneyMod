@@ -8,21 +8,21 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import com.dipo33.moneymod.capability.provider.WalletProvider;
-import com.dipo33.moneymod.container.slot.SlotWallet;
-import com.dipo33.moneymod.item.MoneyItems;
+import com.dipo33.moneymod.container.slot.WalletSlot;
+import com.dipo33.moneymod.init.ModItems;
 
-public class ContainerWallet extends Container {
+public class WalletContainer extends Container {
 
     private final IItemHandler walletInventory;
 
     private static final int INV_START = WalletProvider.INV_SIZE, INV_END = INV_START + 26, HOTBAR_START = INV_END + 1, HOTBAR_END = HOTBAR_START + 8;
 
-    public ContainerWallet(InventoryPlayer playerInventory, IItemHandler inventory) {
+    public WalletContainer(InventoryPlayer playerInventory, IItemHandler inventory) {
         walletInventory = inventory;
 
         for (int j = 0; j < 3; ++j) {
             for (int k = 0; k < 9; ++k) {
-                this.addSlotToContainer(new SlotWallet(walletInventory, k + j * 9, 8 + k * 18, 17 + j * 18));
+                this.addSlotToContainer(new WalletSlot(walletInventory, k + j * 9, 8 + k * 18, 17 + j * 18));
             }
         }
 
@@ -58,7 +58,7 @@ public class ContainerWallet extends Container {
 
                 slot.onSlotChange(itemstack1, itemstack);
             } else {
-                SlotWallet slotOut = (SlotWallet) this.inventorySlots.get(0);
+                WalletSlot slotOut = (WalletSlot) this.inventorySlots.get(0);
                 if (slotOut.isItemValid(itemstack1)) {
                     if (!this.mergeItemStack(itemstack1, 0, INV_START, false)) {
                         return ItemStack.EMPTY;
@@ -85,7 +85,7 @@ public class ContainerWallet extends Container {
     @Override
     public ItemStack slotClick(int slot, int dragType, ClickType clickType, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getHasStack() && !getSlot(slot).getStack().isEmpty()
-                && getSlot(slot).getStack().getItem() == MoneyItems.wallet) {
+                && getSlot(slot).getStack().getItem() == ModItems.wallet) {
             return ItemStack.EMPTY;
         }
         return super.slotClick(slot, dragType, clickType, player);

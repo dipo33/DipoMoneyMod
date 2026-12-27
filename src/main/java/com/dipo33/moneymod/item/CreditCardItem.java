@@ -8,15 +8,15 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.block.MoneyBlocks;
-import com.dipo33.moneymod.handler.GuiHandler;
-import com.dipo33.moneymod.network.PacketDispatcher;
-import com.dipo33.moneymod.network.packet.client.OpenCloseAtmMessage;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.network.GuiHandler;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class ItemCreditCard extends MoneyItem {
+public class CreditCardItem extends MoneyItem {
 
-    public ItemCreditCard(String name) {
+    public CreditCardItem(String name) {
         super(name);
         setMaxStackSize(1);
     }
@@ -25,14 +25,14 @@ public class ItemCreditCard extends MoneyItem {
      * @Override public boolean onItemUse(ItemStack stack, EntityPlayer player,
      * World world, int x, int y, int z, int side, float hitX, float hitY, float
      * hitZ) { if (world.isRemote) return false; if (world.getBlock(x, y, z) !=
-     * MoneyBlocks.atm) return false; TileEntityATM atm = (TileEntityATM)
+     * ModBlocks.atm) return false; AtmTileEntity atm = (AtmTileEntity)
      * world.getTileEntity(x, y, z);
      *
      * if (!atm.openable) { player.addChatMessage(new
      * ChatComponentTranslation("msg.atm.in_use", new Object[0])); return true; }
      *
-     * atm.openable = false; PacketDispatcher.sendToDimension(new
-     * OpenCloseAtmMessage(false, x, y, z), world.provider.dimensionId);
+     * atm.openable = false; ModPacketHandler.sendToDimension(new
+     * AtmOpenCloseMessage(false, x, y, z), world.provider.dimensionId);
      * player.openGui(MoneyMod.instance, GuiHandler.GUI_ATM, world, x, y, z);
      * atm.setUser(player);
      *
@@ -43,10 +43,10 @@ public class ItemCreditCard extends MoneyItem {
     public EnumActionResult onItemUse(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         if (world.isRemote)
             return EnumActionResult.PASS;
-        if (world.getBlockState(pos).getBlock() != MoneyBlocks.atm)
+        if (world.getBlockState(pos).getBlock() != ModBlocks.atm)
             return EnumActionResult.PASS;
 
-        TileEntityATM atm = (TileEntityATM) world.getTileEntity(pos);
+        AtmTileEntity atm = (AtmTileEntity) world.getTileEntity(pos);
 
         if (!atm.openable) {
             player.sendMessage(new TextComponentTranslation("msg.atm.in_use", new Object[0]));
@@ -54,7 +54,7 @@ public class ItemCreditCard extends MoneyItem {
         }
 
         atm.openable = false;
-        PacketDispatcher.sendToDimension(new OpenCloseAtmMessage(false, pos.getX(), pos.getY(), pos.getZ()), world.provider.getDimension());
+        ModPacketHandler.sendToDimension(new AtmOpenCloseMessage(false, pos.getX(), pos.getY(), pos.getZ()), world.provider.getDimension());
         atm.setUser(player, hand);
         player.openGui(MoneyMod.instance, GuiHandler.GUI_ATM, world, pos.getX(), pos.getY(), pos.getZ());
 

@@ -15,10 +15,10 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.utils.Utils;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.util.MoneyUtils;
 
-public class TileEntityATM extends TileEntity implements ICapabilityProvider {
+public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
     public static final int INV_SIZE = 36;
 
@@ -29,7 +29,7 @@ public class TileEntityATM extends TileEntity implements ICapabilityProvider {
     private EntityPlayer user;
     private EnumHand hand;
 
-    public TileEntityATM() {
+    public AtmTileEntity() {
         inventory = new ItemStackHandler(INV_SIZE);
     }
 
@@ -55,7 +55,7 @@ public class TileEntityATM extends TileEntity implements ICapabilityProvider {
         IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
 
         for (int i = 0; i < 18; i++) {
-            balance += Utils.getValueByMoney(inventory.getStackInSlot(i));
+            balance += MoneyUtils.getValueByMoney(inventory.getStackInSlot(i));
             inventory.extractItem(i, 64, false);
             ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, ItemStack.EMPTY));
         }

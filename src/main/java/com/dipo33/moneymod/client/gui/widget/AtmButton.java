@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.gui.button;
+package com.dipo33.moneymod.client.gui.widget;
 
 import org.lwjgl.opengl.GL11;
 
@@ -7,14 +7,14 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.util.ResourceLocation;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.util.Reference;
 
-public class GuiButtonATM extends GuiButton {
+public class AtmButton extends GuiButton {
 
     private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(Reference.MODID, "textures/gui/container/atm.png");
     private final short type;
 
-    public GuiButtonATM(int id, int xPos, int yPos, String displayString, short type) {
+    public AtmButton(int id, int xPos, int yPos, String displayString, short type) {
         super(id, xPos, yPos, (type == 0 || type == 1) ? 16 : 23, 16, displayString);
         this.type = type;
     }

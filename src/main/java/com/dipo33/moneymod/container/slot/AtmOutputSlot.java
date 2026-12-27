@@ -4,9 +4,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
-public class SlotATMOutput extends SlotItemHandler {
+public class AtmOutputSlot extends SlotItemHandler {
 
-    public SlotATMOutput(IItemHandler inventory, int i, int x, int y) {
+    public AtmOutputSlot(IItemHandler inventory, int i, int x, int y) {
         super(inventory, i, x, y);
     }
 

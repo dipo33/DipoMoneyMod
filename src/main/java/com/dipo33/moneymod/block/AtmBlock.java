@@ -18,13 +18,13 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class BlockATM extends MoneyBlock implements ITileEntityProvider {
+public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
 
     public static final PropertyDirection FACING = BlockHorizontal.FACING;
 
-    public BlockATM(String name) {
+    public AtmBlock(String name) {
         super(Material.IRON, name);
         setHardness(2F);
         setResistance(18000000F);
@@ -34,7 +34,7 @@ public class BlockATM extends MoneyBlock implements ITileEntityProvider {
 
     @Override
     public TileEntity createNewTileEntity(World worldIn, int meta) {
-        return new TileEntityATM();
+        return new AtmTileEntity();
     }
 
     @Override
@@ -79,8 +79,8 @@ public class BlockATM extends MoneyBlock implements ITileEntityProvider {
         world.setBlockState(pos, state.withProperty(FACING, placer.getHorizontalFacing().getOpposite()), 2);
         TileEntity atm = world.getTileEntity(pos);
 
-        if (atm instanceof TileEntityATM)
-            ((TileEntityATM) atm).setCustomName(stack.getDisplayName());
+        if (atm instanceof AtmTileEntity)
+            ((AtmTileEntity) atm).setCustomName(stack.getDisplayName());
     }
 
     public IBlockState getStateFromMeta(int meta) {
@@ -115,8 +115,8 @@ public class BlockATM extends MoneyBlock implements ITileEntityProvider {
 
     @Override
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
-        if (world.getTileEntity(pos) instanceof TileEntityATM) {
-            TileEntityATM te = (TileEntityATM) world.getTileEntity(pos);
+        if (world.getTileEntity(pos) instanceof AtmTileEntity) {
+            AtmTileEntity te = (AtmTileEntity) world.getTileEntity(pos);
             IItemHandler cap = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
 
             for (int i = 0; i < cap.getSlots(); ++i) {

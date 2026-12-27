@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
@@ -7,20 +7,20 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class DepositMessage implements IMessage {
+public class AtmDepositMessage implements IMessage {
 
     private int x, y, z;
 
-    public DepositMessage(int x, int y, int z) {
+    public AtmDepositMessage(int x, int y, int z) {
         this.x = x;
         this.y = y;
         this.z = z;
     }
 
-    public DepositMessage() {
+    public AtmDepositMessage() {
     }
 
     @Override
@@ -37,10 +37,10 @@ public class DepositMessage implements IMessage {
         buffer.writeInt(this.z);
     }
 
-    public static class Handler extends AbstractServerMessageHandler<DepositMessage> {
+    public static class Handler extends AbstractServerMessageHandler<AtmDepositMessage> {
         @Override
-        public IMessage handleServerMessage(EntityPlayer player, DepositMessage message, MessageContext ctx) {
-            TileEntityATM atm = (TileEntityATM) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
+        public IMessage handleServerMessage(EntityPlayer player, AtmDepositMessage message, MessageContext ctx) {
+            AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
             NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
 
             int balance = MoneyMod.db.getInteger("Players", nbt.getString("OwnerUUID") + ".Balance");

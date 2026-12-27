@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.gui;
+package com.dipo33.moneymod.client.gui;
 
 import org.lwjgl.opengl.GL11;
 
@@ -8,16 +8,16 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.items.IItemHandler;
-import com.dipo33.moneymod.container.ContainerWallet;
-import com.dipo33.moneymod.item.MoneyItems;
+import com.dipo33.moneymod.container.WalletContainer;
+import com.dipo33.moneymod.init.ModItems;
 
-public class GuiWallet extends GuiContainer {
+public class WalletScreen extends GuiContainer {
 
     private static final ResourceLocation walletGuiTextures = new ResourceLocation("textures/gui/container/generic_54.png");
     private final InventoryPlayer inventoryPlayer;
 
-    public GuiWallet(InventoryPlayer inventoryPlayer, IItemHandler inventoryWallet) {
-        super(new ContainerWallet(inventoryPlayer, inventoryWallet));
+    public WalletScreen(InventoryPlayer inventoryPlayer, IItemHandler inventoryWallet) {
+        super(new WalletContainer(inventoryPlayer, inventoryWallet));
         this.inventoryPlayer = inventoryPlayer;
     }
 
@@ -25,7 +25,7 @@ public class GuiWallet extends GuiContainer {
     protected void drawGuiContainerForegroundLayer(int p_146979_1_, int p_146979_2_) {
         ItemStack wallet = inventoryPlayer.player.getHeldItemMainhand();
         if (!inventoryPlayer.player.getHeldItemOffhand().isEmpty())
-            if (inventoryPlayer.player.getHeldItemOffhand().getItem() == MoneyItems.wallet)
+            if (inventoryPlayer.player.getHeldItemOffhand().getItem() == ModItems.wallet)
                 wallet = inventoryPlayer.player.getHeldItemOffhand();
 
         this.fontRenderer.drawString(wallet.getDisplayName(), 8, 5, 4210752);

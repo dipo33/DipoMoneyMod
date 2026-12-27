@@ -5,11 +5,11 @@ import net.minecraft.item.Item;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.entity.MoneyVillager;
-import com.dipo33.moneymod.network.PacketDispatcher;
-import com.dipo33.moneymod.register.CommonRegisters;
-import com.dipo33.moneymod.register.OreDicts;
-import com.dipo33.moneymod.utils.Config;
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.entity.villager.MoneyVillager;
+import com.dipo33.moneymod.init.ModOreDictionary;
+import com.dipo33.moneymod.init.ModRegistration;
+import com.dipo33.moneymod.network.ModPacketHandler;
 
 public class CommonProxy {
 
@@ -17,15 +17,15 @@ public class CommonProxy {
     }
 
     public void preInit(FMLPreInitializationEvent event) {
-        PacketDispatcher.registerPackets();
-        CommonRegisters.registerTileEntities();
-        Config.loadConfiguration(event);
+        ModPacketHandler.registerPackets();
+        ModRegistration.registerTileEntities();
+        MoneyConfig.loadConfiguration(event);
     }
 
     public void init(FMLInitializationEvent event) {
-        OreDicts.registerOreDicts();
-        CommonRegisters.registerHandlers();
-        if (Config.allowVillager)
+        ModOreDictionary.registerOreDicts();
+        ModRegistration.registerHandlers();
+        if (MoneyConfig.allowVillager)
             MoneyVillager.associateCareersAndTrades();
     }
 

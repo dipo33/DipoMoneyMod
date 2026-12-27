@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.entity;
+package com.dipo33.moneymod.entity.villager;
 
 import java.util.Random;
 
@@ -11,9 +11,9 @@ import net.minecraft.village.MerchantRecipeList;
 import net.minecraftforge.fml.common.registry.GameRegistry.ObjectHolder;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerCareer;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
-import com.dipo33.moneymod.utils.Config;
-import com.dipo33.moneymod.utils.Reference;
-import com.dipo33.moneymod.utils.Utils;
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.Reference;
 
 @ObjectHolder(Reference.MODID)
 public class MoneyVillager {
@@ -30,7 +30,7 @@ public class MoneyVillager {
         public ItemStack stack;
 
         public TradeEmeraldsForMoney() {
-            stack = new ItemStack(Utils.getCoinByValue(Config.emeraldValue));
+            stack = new ItemStack(MoneyUtils.getCoinByValue(MoneyConfig.emeraldValue));
         }
 
         @Override

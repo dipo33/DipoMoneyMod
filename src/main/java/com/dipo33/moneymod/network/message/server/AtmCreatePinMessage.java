@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
@@ -7,22 +7,22 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class CreatePinCodeMessage implements IMessage {
+public class AtmCreatePinMessage implements IMessage {
 
     private int x, y, z;
     private String PIN;
 
-    public CreatePinCodeMessage(int x, int y, int z, String PIN) {
+    public AtmCreatePinMessage(int x, int y, int z, String PIN) {
         this.x = x;
         this.y = y;
         this.z = z;
         this.PIN = PIN;
     }
 
-    public CreatePinCodeMessage() {
+    public AtmCreatePinMessage() {
     }
 
     @Override
@@ -41,10 +41,10 @@ public class CreatePinCodeMessage implements IMessage {
         ByteBufUtils.writeUTF8String(buffer, this.PIN);
     }
 
-    public static class Handler extends AbstractServerMessageHandler<CreatePinCodeMessage> {
+    public static class Handler extends AbstractServerMessageHandler<AtmCreatePinMessage> {
         @Override
-        public IMessage handleServerMessage(EntityPlayer player, CreatePinCodeMessage message, MessageContext ctx) {
-            TileEntityATM atm = (TileEntityATM) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
+        public IMessage handleServerMessage(EntityPlayer player, AtmCreatePinMessage message, MessageContext ctx) {
+            AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
             NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
 
             if (nbt == null)

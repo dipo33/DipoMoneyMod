@@ -1,10 +1,13 @@
-package com.dipo33.moneymod.item;
+package com.dipo33.moneymod.init;
 
 import java.util.ArrayList;
 
 import net.minecraft.item.Item;
+import com.dipo33.moneymod.item.CreditCardItem;
+import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.item.WalletItem;
 
-public class MoneyItems {
+public class ModItems {
 
     public static final ArrayList<Item> ITEMS = new ArrayList<Item>();
 
@@ -44,7 +47,7 @@ public class MoneyItems {
         euro200 = new MoneyItem("euro200");
         euro500 = new MoneyItem("euro500");
 
-        wallet = new ItemWallet("wallet");
-        creditCard = new ItemCreditCard("credit_card");
+        wallet = new WalletItem("wallet");
+        creditCard = new CreditCardItem("credit_card");
     }
 }

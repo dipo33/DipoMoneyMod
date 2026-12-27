@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet;
+package com.dipo33.moneymod.network.message;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;

@@ -11,8 +11,9 @@ import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import com.dipo33.moneymod.database.Database;
+import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.proxy.CommonProxy;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.util.Reference;
 
 @Mod(modid = Reference.MODID, name = Reference.NAME, version = Reference.VERSION, updateJSON = Reference.UPDATE_JSON)
 public class MoneyMod {
@@ -27,7 +28,7 @@ public class MoneyMod {
     @Instance
     public static MoneyMod instance = new MoneyMod();
 
-    public static CreativeTabs moneyTab = new MoneyTab();
+    public static CreativeTabs moneyTab = new ModItemGroups();
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {

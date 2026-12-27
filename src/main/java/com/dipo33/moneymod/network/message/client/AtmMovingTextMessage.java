@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.client;
+package com.dipo33.moneymod.network.message.client;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
@@ -6,7 +6,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.gui.GuiATM;
+import com.dipo33.moneymod.client.gui.AtmScreen;
 
 public class AtmMovingTextMessage implements IMessage {
 
@@ -65,14 +65,14 @@ public class AtmMovingTextMessage implements IMessage {
         @Override
         public IMessage handleClientMessage(EntityPlayer player, AtmMovingTextMessage message, MessageContext ctx) {
                 System.out.println("PRISLA SPRAVA YEEE: " + message.text + " a typ je " + message.type + " a faza je " + message.phase);
-            if (Minecraft.getMinecraft().currentScreen instanceof GuiATM) {
-                ((GuiATM) Minecraft.getMinecraft().currentScreen).setMessage(message.text);
+            if (Minecraft.getMinecraft().currentScreen instanceof AtmScreen) {
+                ((AtmScreen) Minecraft.getMinecraft().currentScreen).setMessage(message.text);
                 if (message.type == 0)
-                    ((GuiATM) Minecraft.getMinecraft().currentScreen).setParams(message.phase);
+                    ((AtmScreen) Minecraft.getMinecraft().currentScreen).setParams(message.phase);
                 else if (message.type == 1)
-                    ((GuiATM) Minecraft.getMinecraft().currentScreen).setParams(message.phase, message.parInt);
+                    ((AtmScreen) Minecraft.getMinecraft().currentScreen).setParams(message.phase, message.parInt);
                 else if (message.type == 2)
-                    ((GuiATM) Minecraft.getMinecraft().currentScreen).setParams(message.phase, message.parString);
+                    ((AtmScreen) Minecraft.getMinecraft().currentScreen).setParams(message.phase, message.parString);
             }
 
             return null;

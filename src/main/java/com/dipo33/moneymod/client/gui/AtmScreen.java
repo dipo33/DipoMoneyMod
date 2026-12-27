@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.gui;
+package com.dipo33.moneymod.client.gui;
 
 import java.io.IOException;
 
@@ -10,25 +10,25 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
-import com.dipo33.moneymod.container.ContainerATM;
-import com.dipo33.moneymod.gui.button.GuiButtonATM;
-import com.dipo33.moneymod.network.PacketDispatcher;
-import com.dipo33.moneymod.network.packet.server.CreatePinCodeMessage;
-import com.dipo33.moneymod.network.packet.server.DepositMessage;
-import com.dipo33.moneymod.network.packet.server.InitATMMessage;
-import com.dipo33.moneymod.network.packet.server.LoginMessage;
-import com.dipo33.moneymod.network.packet.server.SignCreditCardMessage;
-import com.dipo33.moneymod.network.packet.server.WithdrawMessage;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.client.gui.widget.AtmButton;
+import com.dipo33.moneymod.container.AtmContainer;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.server.AtmCreatePinMessage;
+import com.dipo33.moneymod.network.message.server.AtmDepositMessage;
+import com.dipo33.moneymod.network.message.server.AtmInitMessage;
+import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
+import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
+import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.util.Reference;
 
-public class GuiATM extends GuiContainer implements Runnable {
+public class AtmScreen extends GuiContainer implements Runnable {
 
     private int posX, posY, posZ;
 
     private static final ResourceLocation atmGuiTexture = new ResourceLocation(Reference.MODID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
-    private final TileEntityATM atm;
+    private final AtmTileEntity atm;
     // private final IItemHandler inventoryATM;
     private String message;
     private short messageType;
@@ -79,8 +79,8 @@ public class GuiATM extends GuiContainer implements Runnable {
         this.name = name;
     }
 
-    public GuiATM(InventoryPlayer inventoryPlayer, TileEntityATM atm) {
-        super(new ContainerATM(inventoryPlayer, atm));
+    public AtmScreen(InventoryPlayer inventoryPlayer, AtmTileEntity atm) {
+        super(new AtmContainer(inventoryPlayer, atm));
         // this.inventoryATM =
         // atm.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
         this.inventoryPlayer = inventoryPlayer;
@@ -118,21 +118,21 @@ public class GuiATM extends GuiContainer implements Runnable {
     @Override
     public void initGui() {
         super.initGui();
-        this.buttonList.add(new GuiButtonATM(1, (this.width / 2) + 95, (this.height / 2) - 25, "1", (short) 0));
-        this.buttonList.add(new GuiButtonATM(2, (this.width / 2) + 113, (this.height / 2) - 25, "2", (short) 0));
-        this.buttonList.add(new GuiButtonATM(3, (this.width / 2) + 131, (this.height / 2) - 25, "3", (short) 0));
-        this.buttonList.add(new GuiButtonATM(4, (this.width / 2) + 95, (this.height / 2) - 43, "4", (short) 0));
-        this.buttonList.add(new GuiButtonATM(5, (this.width / 2) + 113, (this.height / 2) - 43, "5", (short) 0));
-        this.buttonList.add(new GuiButtonATM(6, (this.width / 2) + 131, (this.height / 2) - 43, "6", (short) 0));
-        this.buttonList.add(new GuiButtonATM(7, (this.width / 2) + 95, (this.height / 2) - 61, "7", (short) 0));
-        this.buttonList.add(new GuiButtonATM(8, (this.width / 2) + 113, (this.height / 2) - 61, "8", (short) 0));
-        this.buttonList.add(new GuiButtonATM(9, (this.width / 2) + 131, (this.height / 2) - 61, "9", (short) 0));
-        this.buttonList.add(new GuiButtonATM(10, (this.width / 2) + 95, (this.height / 2) - 7, "0", (short) 0));
-        this.buttonList.add(new GuiButtonATM(11, (this.width / 2) + 113, (this.height / 2) - 7, ".", (short) 0));
-        this.buttonList.add(new GuiButtonATM(12, (this.width / 2) + 131, (this.height / 2) - 7, "C", (short) 1));
-        this.buttonList.add(new GuiButtonATM(13, (this.width / 2) + 95, (this.height / 2) + 11, translate("char.atm.arrow_1"), (short) 2));
-        this.buttonList.add(new GuiButtonATM(14, (this.width / 2) + 124, (this.height / 2) + 11, translate("char.atm.arrow_2"), (short) 3));
-        PacketDispatcher.sendToServer(new InitATMMessage(atm.getPos().getX(), atm.getPos().getY(), atm.getPos().getZ()));
+        this.buttonList.add(new AtmButton(1, (this.width / 2) + 95, (this.height / 2) - 25, "1", (short) 0));
+        this.buttonList.add(new AtmButton(2, (this.width / 2) + 113, (this.height / 2) - 25, "2", (short) 0));
+        this.buttonList.add(new AtmButton(3, (this.width / 2) + 131, (this.height / 2) - 25, "3", (short) 0));
+        this.buttonList.add(new AtmButton(4, (this.width / 2) + 95, (this.height / 2) - 43, "4", (short) 0));
+        this.buttonList.add(new AtmButton(5, (this.width / 2) + 113, (this.height / 2) - 43, "5", (short) 0));
+        this.buttonList.add(new AtmButton(6, (this.width / 2) + 131, (this.height / 2) - 43, "6", (short) 0));
+        this.buttonList.add(new AtmButton(7, (this.width / 2) + 95, (this.height / 2) - 61, "7", (short) 0));
+        this.buttonList.add(new AtmButton(8, (this.width / 2) + 113, (this.height / 2) - 61, "8", (short) 0));
+        this.buttonList.add(new AtmButton(9, (this.width / 2) + 131, (this.height / 2) - 61, "9", (short) 0));
+        this.buttonList.add(new AtmButton(10, (this.width / 2) + 95, (this.height / 2) - 7, "0", (short) 0));
+        this.buttonList.add(new AtmButton(11, (this.width / 2) + 113, (this.height / 2) - 7, ".", (short) 0));
+        this.buttonList.add(new AtmButton(12, (this.width / 2) + 131, (this.height / 2) - 7, "C", (short) 1));
+        this.buttonList.add(new AtmButton(13, (this.width / 2) + 95, (this.height / 2) + 11, translate("char.atm.arrow_1"), (short) 2));
+        this.buttonList.add(new AtmButton(14, (this.width / 2) + 124, (this.height / 2) + 11, translate("char.atm.arrow_2"), (short) 3));
+        ModPacketHandler.sendToServer(new AtmInitMessage(atm.getPos().getX(), atm.getPos().getY(), atm.getPos().getZ()));
     }
 
     @Override
@@ -155,21 +155,21 @@ public class GuiATM extends GuiContainer implements Runnable {
     private void confirm() {
         if (phase == 0) {
             System.out.println("Confirmed. Signing...");
-            PacketDispatcher.sendToServer(new SignCreditCardMessage(this.posX, this.posY, this.posZ));
+            ModPacketHandler.sendToServer(new AtmSignCardMessage(this.posX, this.posY, this.posZ));
         } else if (phase == 1) {
             if (PIN.length() != 4)
                 return;
             System.out.println("Creating PIN code");
-            PacketDispatcher.sendToServer(new CreatePinCodeMessage(this.posX, this.posY, this.posZ, PIN));
+            ModPacketHandler.sendToServer(new AtmCreatePinMessage(this.posX, this.posY, this.posZ, PIN));
             clear();
         } else if (phase == 2) {
             if (PIN.length() != 4)
                 return;
             System.out.println("Logging in...");
-            PacketDispatcher.sendToServer(new LoginMessage(PIN, this.posX, this.posY, this.posZ));
+            ModPacketHandler.sendToServer(new AtmLoginMessage(PIN, this.posX, this.posY, this.posZ));
             clear();
         } else if (phase == 3) {
-            PacketDispatcher.sendToServer(new DepositMessage(this.posX, this.posY, this.posZ));
+            ModPacketHandler.sendToServer(new AtmDepositMessage(this.posX, this.posY, this.posZ));
         }
     }
 
@@ -181,11 +181,11 @@ public class GuiATM extends GuiContainer implements Runnable {
             if (withdrawValue == 0)
                 return;
             if (!dot || (dot && dotPos == 0))
-                PacketDispatcher.sendToServer(new WithdrawMessage(withdrawValue * 100, this.posX, this.posY, this.posZ));
+                ModPacketHandler.sendToServer(new AtmWithdrawMessage(withdrawValue * 100, this.posX, this.posY, this.posZ));
             else if (dot && dotPos == 1)
-                PacketDispatcher.sendToServer(new WithdrawMessage(withdrawValue * 10, this.posX, this.posY, this.posZ));
+                ModPacketHandler.sendToServer(new AtmWithdrawMessage(withdrawValue * 10, this.posX, this.posY, this.posZ));
             else if (dot && dotPos == 2)
-                PacketDispatcher.sendToServer(new WithdrawMessage(withdrawValue, this.posX, this.posY, this.posZ));
+                ModPacketHandler.sendToServer(new AtmWithdrawMessage(withdrawValue, this.posX, this.posY, this.posZ));
             System.out.println("Withdrawing...");
         }
     }
