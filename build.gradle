@@ -27,6 +27,7 @@ minecraft {
     runs {
         client {
             workingDirectory project.file('run/1.13.2/client')
+            ideaModule "${project.name.replace('.', '_')}.main"
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
@@ -40,6 +41,7 @@ minecraft {
 
         server {
             workingDirectory project.file('run/1.13.2/server')
+            ideaModule "${project.name.replace('.', '_')}.main"
 
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
