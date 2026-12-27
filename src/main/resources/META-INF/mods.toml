@@ -26,7 +26,7 @@ logoFile="logo.png" #optional
 # A text field displayed in the mod UI
 credits="Thanks to Forge team for making forge and also to Harry Talks for making his awesome tutorials. Checkout his channel https://www.youtube.com/channel/UCUAawSqNFBEj-bxguJyJL9g" #optional
 # A text field displayed in the mod UI
-authors="Dipo, ProsteJakub" #optional
+authors="dipo33, ProsteJakub" #optional
 # The description text for the mod (multi line!) (#mandatory)
 description='''
 Minecraft mod that adds Euro money to the game.
