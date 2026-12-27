@@ -10,9 +10,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import com.dipo33.moneymod.item.ModItems;
 import com.dipo33.moneymod.util.Reference;
 
@@ -25,20 +22,7 @@ public class MoneyMod {
     public MoneyMod() {
         instance = this;
 
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::clientRegistries);
-
         MinecraftForge.EVENT_BUS.register(this);
-    }
-
-    // Pre-Init
-    private void setup(final FMLCommonSetupEvent event) {
-        LOGGER.info("Setup method registered.");
-    }
-
-    // Pre-Init
-    private void clientRegistries(final FMLClientSetupEvent event) {
-        LOGGER.info("ClientRegistries method registered.");
     }
 
     @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
