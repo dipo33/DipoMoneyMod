@@ -2,9 +2,9 @@ name: Build
 
 on:
   push:
-    branches: [mc/1.16]
+    branches: [mc/1.16.5]
   pull_request:
-    branches: [mc/1.16]
+    branches: [mc/1.16.5]
 
 permissions:
   contents: read
@@ -26,6 +26,6 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: dipomoneymod-1.16
-          path: build/1.16/libs/*.jar
+          name: dipomoneymod-1.16.5
+          path: build/1.16.5/libs/*.jar
           if-no-files-found: error
