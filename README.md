@@ -21,7 +21,7 @@ Each Minecraft version lives on its own branch.
 
 | Minecraft | Branch |
 |---|---|
-| [1.16.2](https://github.com/dipo33/DipoMoneyMod/tree/mc/1.16) | `mc/1.16` |
+| [1.16.5](https://github.com/dipo33/DipoMoneyMod/tree/mc/1.16.5) | `mc/1.16.5` |
 | [1.15.2](https://github.com/dipo33/DipoMoneyMod/tree/mc/1.15.2) | `mc/1.15.2` |
 | [1.13.2](https://github.com/dipo33/DipoMoneyMod/tree/mc/1.13.2) | `mc/1.13.2` |
 | [1.12.2](https://github.com/dipo33/DipoMoneyMod/tree/mc/1.12.2) | `mc/1.12.2` |
