@@ -29,7 +29,7 @@ logoFile="logo.png" #optional
 # A text field displayed in the mod UI
 credits="Thanks for this example mod goes to Java" #optional
 # A text field displayed in the mod UI
-authors="Dipo, DirtyFaced" #optional
+authors="dipo33, DirtyFaced" #optional
 # The description text for the mod (multi line!) (#mandatory)
 description='''
 Minecraft mod that adds Euro money to the game. It contains coins from 0.01e to 2.00e and bills from 5.00e to 500.00e.
