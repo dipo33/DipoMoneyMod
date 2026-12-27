@@ -9,9 +9,6 @@ group = "sk.dipo.money"
 version = System.getenv("VERSION") ?: providers.gradleProperty("modVersion").get()
 base.archivesName = "dipomoneymod"
 
-// Branches share a working tree, so build output is kept per Minecraft version.
-layout.buildDirectory = file("build/1.12.2")
-
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(8)
     withSourcesJar()
@@ -41,7 +38,7 @@ tasks.processResources {
 
 // Keep worlds and configs apart from the other Minecraft version branches.
 tasks.withType<RunMinecraftTask>().configureEach {
-    val dir = file("run/1.12.2")
+    val dir = file(if (name.contains("Server")) "run/1.12.2/server" else "run/1.12.2/client")
     setWorkingDir(dir)
     doFirst { dir.mkdirs() }
 }
