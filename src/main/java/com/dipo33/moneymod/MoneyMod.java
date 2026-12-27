@@ -7,10 +7,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
-import net.minecraftforge.fml.event.lifecycle.InterModProcessEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -32,9 +29,6 @@ public class MoneyMod {
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         modEventBus.addListener(this::setup);
-        modEventBus.addListener(this::enqueueIMC);
-        modEventBus.addListener(this::processIMC);
-        modEventBus.addListener(this::doClientStuff);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, MoneyConfig.CLIENT_SPEC);
 
@@ -52,7 +46,6 @@ public class MoneyMod {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-        // Pre-Init Code
         LOGGER.info("Pre-Init Started");
 
         PointOfInterestType.registerBlockStates(ModPOITypes.ATM.get());
@@ -62,17 +55,5 @@ public class MoneyMod {
         ModPacketHandler.registerMessages();
 
         LOGGER.info("Pre-Init Finished");
-    }
-
-    private void doClientStuff(final FMLClientSetupEvent event) {
-        // Client-Only Code
-    }
-
-    private void enqueueIMC(final InterModEnqueueEvent event) {
-        // Code to Dispatch IMC to Another Mod
-    }
-
-    private void processIMC(final InterModProcessEvent event) {
-        // Code to Handle IMC from Other Mods
     }
 }
