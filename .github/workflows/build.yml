@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    branches: [mc/1.7.10]
+  pull_request:
+    branches: [mc/1.7.10]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the mod version is derived from git tags
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+            21
+            25
+          cache: gradle
+
+      - run: ./gradlew build --stacktrace
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dipomoneymod-1.7.10
+          path: build/1.7.10/libs/*.jar
+          if-no-files-found: error
