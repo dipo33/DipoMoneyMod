@@ -4,8 +4,16 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.network.NetworkRegistry;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.packet.client.*;
-import com.dipo33.moneymod.network.packet.server.*;
+import com.dipo33.moneymod.network.message.client.AtmBalanceMessage;
+import com.dipo33.moneymod.network.message.client.AtmCardBlockedMessage;
+import com.dipo33.moneymod.network.message.client.AtmCardSignedMessage;
+import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
+import com.dipo33.moneymod.network.message.client.AtmWrongPasswordMessage;
+import com.dipo33.moneymod.network.message.server.AtmDepositMessage;
+import com.dipo33.moneymod.network.message.server.AtmInitSessionMessage;
+import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
+import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
+import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
 
 public class ModPacketHandler {
 
@@ -19,15 +27,15 @@ public class ModPacketHandler {
     );
 
     public static void registerMessages() {
-        INSTANCE.registerMessage(id++, AtmInitSessionMsg.class, AtmInitSessionMsg::encode, AtmInitSessionMsg::decode, AtmInitSessionMsg::handle);
-        INSTANCE.registerMessage(id++, AtmCardSignedMsg.class, AtmCardSignedMsg::encode, AtmCardSignedMsg::decode, AtmCardSignedMsg::handle);
-        INSTANCE.registerMessage(id++, AtmSignCardMsg.class, AtmSignCardMsg::encode, AtmSignCardMsg::decode, AtmSignCardMsg::handle);
-        INSTANCE.registerMessage(id++, AtmLoginMsg.class, AtmLoginMsg::encode, AtmLoginMsg::decode, AtmLoginMsg::handle);
-        INSTANCE.registerMessage(id++, AtmBalanceMsg.class, AtmBalanceMsg::encode, AtmBalanceMsg::decode, AtmBalanceMsg::handle);
-        INSTANCE.registerMessage(id++, AtmWrongPasswordMsg.class, AtmWrongPasswordMsg::encode, AtmWrongPasswordMsg::decode, AtmWrongPasswordMsg::handle);
-        INSTANCE.registerMessage(id++, AtmErrorMsg.class, AtmErrorMsg::encode, AtmErrorMsg::decode, AtmErrorMsg::handle);
-        INSTANCE.registerMessage(id++, AtmDepositMsg.class, AtmDepositMsg::encode, AtmDepositMsg::decode, AtmDepositMsg::handle);
-        INSTANCE.registerMessage(id++, AtmWithdrawMsg.class, AtmWithdrawMsg::encode, AtmWithdrawMsg::decode, AtmWithdrawMsg::handle);
-        INSTANCE.registerMessage(id++, AtmCardBlocked.class, AtmCardBlocked::encode, AtmCardBlocked::decode, AtmCardBlocked::handle);
+        INSTANCE.registerMessage(id++, AtmInitSessionMessage.class, AtmInitSessionMessage::encode, AtmInitSessionMessage::decode, AtmInitSessionMessage::handle);
+        INSTANCE.registerMessage(id++, AtmCardSignedMessage.class, AtmCardSignedMessage::encode, AtmCardSignedMessage::decode, AtmCardSignedMessage::handle);
+        INSTANCE.registerMessage(id++, AtmSignCardMessage.class, AtmSignCardMessage::encode, AtmSignCardMessage::decode, AtmSignCardMessage::handle);
+        INSTANCE.registerMessage(id++, AtmLoginMessage.class, AtmLoginMessage::encode, AtmLoginMessage::decode, AtmLoginMessage::handle);
+        INSTANCE.registerMessage(id++, AtmBalanceMessage.class, AtmBalanceMessage::encode, AtmBalanceMessage::decode, AtmBalanceMessage::handle);
+        INSTANCE.registerMessage(id++, AtmWrongPasswordMessage.class, AtmWrongPasswordMessage::encode, AtmWrongPasswordMessage::decode, AtmWrongPasswordMessage::handle);
+        INSTANCE.registerMessage(id++, AtmErrorMessage.class, AtmErrorMessage::encode, AtmErrorMessage::decode, AtmErrorMessage::handle);
+        INSTANCE.registerMessage(id++, AtmDepositMessage.class, AtmDepositMessage::encode, AtmDepositMessage::decode, AtmDepositMessage::handle);
+        INSTANCE.registerMessage(id++, AtmWithdrawMessage.class, AtmWithdrawMessage::encode, AtmWithdrawMessage::decode, AtmWithdrawMessage::handle);
+        INSTANCE.registerMessage(id++, AtmCardBlockedMessage.class, AtmCardBlockedMessage::encode, AtmCardBlockedMessage::decode, AtmCardBlockedMessage::handle);
     }
 }

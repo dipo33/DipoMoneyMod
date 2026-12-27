@@ -14,9 +14,9 @@ public class DataGenerators {
         DataGenerator generator = event.getGenerator();
         ForgeBlockTagsProvider blockTags = new ForgeBlockTagsProvider(generator, event.getExistingFileHelper());
         if (event.includeServer()) {
-            generator.addProvider(new Recipes(generator));
-            generator.addProvider(new LootTables(generator));
-            generator.addProvider(new ItemTags(generator, blockTags, event.getExistingFileHelper()));
+            generator.addProvider(new ModRecipeProvider(generator));
+            generator.addProvider(new ModLootTableProvider(generator));
+            generator.addProvider(new ModItemTagsProvider(generator, blockTags, event.getExistingFileHelper()));
         }
     }
 }

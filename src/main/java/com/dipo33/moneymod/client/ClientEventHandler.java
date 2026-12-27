@@ -14,7 +14,7 @@ import com.dipo33.moneymod.client.gui.WalletScreen;
 import com.dipo33.moneymod.init.ModContainerTypes;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public class ClientModEventSubscriber {
+public class ClientEventHandler {
 
     private static final Logger LOGGER = LogManager.getLogger(MoneyMod.MODID + " Client Mod Event Subscriber");
 

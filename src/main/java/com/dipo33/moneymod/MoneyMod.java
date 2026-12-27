@@ -15,10 +15,10 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.dipo33.moneymod.capability.CapabilityHandler;
-import com.dipo33.moneymod.capability.capability.CreditCardInfo;
-import com.dipo33.moneymod.capability.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.CreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.storage.CreditCardStorage;
-import com.dipo33.moneymod.config.DipoConfig;
+import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.init.*;
 import com.dipo33.moneymod.network.ModPacketHandler;
 
@@ -36,7 +36,7 @@ public class MoneyMod {
         modEventBus.addListener(this::processIMC);
         modEventBus.addListener(this::doClientStuff);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, DipoConfig.CLIENT_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, MoneyConfig.CLIENT_SPEC);
 
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new CapabilityHandler());

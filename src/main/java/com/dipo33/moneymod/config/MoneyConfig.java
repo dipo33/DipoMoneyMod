@@ -10,13 +10,13 @@ import net.minecraftforge.fml.config.ModConfig;
 import org.apache.commons.lang3.tuple.Pair;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.init.ModItems;
-import com.dipo33.moneymod.items.MoneyItem;
+import com.dipo33.moneymod.item.MoneyItem;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class DipoConfig {
+public class MoneyConfig {
 
     public static final ClientConfig CLIENT;
     public static final ForgeConfigSpec CLIENT_SPEC;
@@ -139,7 +139,7 @@ public class DipoConfig {
 
     @SubscribeEvent
     public static void onModConfigEvent(final ModConfig.ModConfigEvent configEvent) {
-        if (configEvent.getConfig().getSpec() == DipoConfig.CLIENT_SPEC) {
+        if (configEvent.getConfig().getSpec() == MoneyConfig.CLIENT_SPEC) {
             bakeConfig();
         }
     }
@@ -175,7 +175,7 @@ public class DipoConfig {
             builder.pop();
 
             builder.push("Mob Drops");
-            DipoConfig.ENTITIES.forEach((k, v) -> {
+            MoneyConfig.ENTITIES.forEach((k, v) -> {
                 String name = k.getName().getString().replaceAll(" ", "");
                 builder.push(name);
                 ForgeConfigSpec.IntValue min = builder
@@ -189,7 +189,7 @@ public class DipoConfig {
                 this.ENTITIES.put(k, new Tuple<>(min, max));
                 builder.pop();
             });
-            DipoConfig.SLIMES.forEach((entityType, map) -> {
+            MoneyConfig.SLIMES.forEach((entityType, map) -> {
                 Map<Integer, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>> slimes = new HashMap<>();
                 String typeStr = entityType.getName().getString().replaceAll(" ", "");
                 builder.push(typeStr);

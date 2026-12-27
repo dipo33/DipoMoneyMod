@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.capability.capability;
+package com.dipo33.moneymod.capability;
 
 import net.minecraft.world.World;
 import com.dipo33.moneymod.world.AccountWorldSavedData;

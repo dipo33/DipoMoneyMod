@@ -8,9 +8,9 @@ import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.init.ModItems;
 
-public class ItemTags extends ItemTagsProvider {
+public class ModItemTagsProvider extends ItemTagsProvider {
 
-    public ItemTags(DataGenerator generator, ForgeBlockTagsProvider blockTags, ExistingFileHelper existingFileHelper) {
+    public ModItemTagsProvider(DataGenerator generator, ForgeBlockTagsProvider blockTags, ExistingFileHelper existingFileHelper) {
         super(generator, blockTags, MoneyMod.MODID, existingFileHelper);
     }
 

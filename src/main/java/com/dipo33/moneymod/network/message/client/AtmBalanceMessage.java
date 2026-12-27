@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.client;
+package com.dipo33.moneymod.network.message.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
@@ -12,11 +12,11 @@ import com.dipo33.moneymod.container.ContainerHelper;
 
 import java.util.function.Supplier;
 
-public class AtmBalanceMsg {
+public class AtmBalanceMessage {
 
     private final int balance;
 
-    public AtmBalanceMsg(int balance) {
+    public AtmBalanceMessage(int balance) {
         this.balance = balance;
     }
 
@@ -24,8 +24,8 @@ public class AtmBalanceMsg {
         buffer.writeInt(balance);
     }
 
-    public static AtmBalanceMsg decode(PacketBuffer buffer) {
-        return new AtmBalanceMsg(buffer.readInt());
+    public static AtmBalanceMessage decode(PacketBuffer buffer) {
+        return new AtmBalanceMessage(buffer.readInt());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

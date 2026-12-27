@@ -18,7 +18,11 @@ import com.dipo33.moneymod.client.gui.widget.AtmTextComponent;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.packet.server.*;
+import com.dipo33.moneymod.network.message.server.AtmDepositMessage;
+import com.dipo33.moneymod.network.message.server.AtmInitSessionMessage;
+import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
+import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
+import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
 
 public class AtmScreen extends ContainerScreen<AtmContainer> {
 
@@ -33,7 +37,7 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
         this.displayMain = new AtmTextComponent(ContainerHelper.getUnlocalizedText("loading"));
         this.xSize = 243;
         this.ySize = 222;
-        ModPacketHandler.INSTANCE.sendToServer(new AtmInitSessionMsg(this.getContainer().tileEntity.hand));
+        ModPacketHandler.INSTANCE.sendToServer(new AtmInitSessionMessage(this.getContainer().tileEntity.hand));
     }
 
     @Override
@@ -110,21 +114,21 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
                     switch (keyPadMode) {
                         case SetPin:
                             if (displayPIN.isPinFull())
-                                ModPacketHandler.INSTANCE.sendToServer(new AtmSignCardMsg(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
+                                ModPacketHandler.INSTANCE.sendToServer(new AtmSignCardMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
                             break;
                         case Login:
                             if (displayPIN.isPinFull())
-                                ModPacketHandler.INSTANCE.sendToServer(new AtmLoginMsg(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
+                                ModPacketHandler.INSTANCE.sendToServer(new AtmLoginMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
                             break;
                         case Balance:
-                            ModPacketHandler.INSTANCE.sendToServer(new AtmDepositMsg(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos()));
+                            ModPacketHandler.INSTANCE.sendToServer(new AtmDepositMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos()));
                             break;
                     }
                 }));
         this.addButton(new AtmButton(this.width / 2 + 124, this.height / 2 + 11, 23, 16, Character.toString((char) 0x2B07), 3,
                 (button) -> {
                     if (keyPadMode == KeyPadMode.Balance)
-                        ModPacketHandler.INSTANCE.sendToServer(new AtmWithdrawMsg(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos(), displayPIN.getValue()));
+                        ModPacketHandler.INSTANCE.sendToServer(new AtmWithdrawMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos(), displayPIN.getValue()));
                 }));
     }
 

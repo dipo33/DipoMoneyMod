@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
@@ -6,24 +6,24 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.network.PacketDistributor;
-import com.dipo33.moneymod.capability.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.packet.client.AtmBalanceMsg;
-import com.dipo33.moneymod.network.packet.client.AtmErrorMsg;
+import com.dipo33.moneymod.network.message.client.AtmBalanceMessage;
+import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 
 import java.util.Objects;
 import java.util.function.Supplier;
 
-public class AtmWithdrawMsg {
+public class AtmWithdrawMessage {
 
     private final Hand hand;
     private final BlockPos blockPos;
     private final int value;
 
-    public AtmWithdrawMsg(Hand hand, BlockPos blockPos, int value) {
+    public AtmWithdrawMessage(Hand hand, BlockPos blockPos, int value) {
         this.hand = hand;
         this.blockPos = blockPos;
         this.value = value;
@@ -35,8 +35,8 @@ public class AtmWithdrawMsg {
         buffer.writeInt(value);
     }
 
-    public static AtmWithdrawMsg decode(PacketBuffer buffer) {
-        return new AtmWithdrawMsg(buffer.readEnumValue(Hand.class), buffer.readBlockPos(), buffer.readInt());
+    public static AtmWithdrawMessage decode(PacketBuffer buffer) {
+        return new AtmWithdrawMessage(buffer.readEnumValue(Hand.class), buffer.readBlockPos(), buffer.readInt());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -48,7 +48,7 @@ public class AtmWithdrawMsg {
 
             if (!cap.hasOwner()) {
                 ModPacketHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMsg()
+                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
                 );
                 return;
             }
@@ -59,7 +59,7 @@ public class AtmWithdrawMsg {
                 accountData.deposit(cap.getOwner(), atmTileEntity.withdraw(accountData.withdraw(cap.getOwner(), this.value)));
                 ModPacketHandler.INSTANCE.send(
                         PacketDistributor.PLAYER.with(() -> sender),
-                        new AtmBalanceMsg(accountData.getBalance(cap.getOwner()))
+                        new AtmBalanceMessage(accountData.getBalance(cap.getOwner()))
                 );
             }
         });

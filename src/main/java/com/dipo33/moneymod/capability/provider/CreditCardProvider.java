@@ -6,8 +6,8 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
-import com.dipo33.moneymod.capability.capability.CreditCardInfo;
-import com.dipo33.moneymod.capability.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.CreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

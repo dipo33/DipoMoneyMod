@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.client;
+package com.dipo33.moneymod.network.message.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
@@ -10,12 +10,12 @@ import com.dipo33.moneymod.container.ContainerHelper;
 
 import java.util.function.Supplier;
 
-public class AtmCardSignedMsg {
+public class AtmCardSignedMessage {
 
     private final boolean cardSigned;
     private final String owner;
 
-    public AtmCardSignedMsg(boolean cardSigned, String owner) {
+    public AtmCardSignedMessage(boolean cardSigned, String owner) {
         this.cardSigned = cardSigned;
         this.owner = owner;
     }
@@ -25,8 +25,8 @@ public class AtmCardSignedMsg {
         buffer.writeString(owner);
     }
 
-    public static AtmCardSignedMsg decode(PacketBuffer buffer) {
-        return new AtmCardSignedMsg(buffer.readBoolean(), buffer.readString());
+    public static AtmCardSignedMessage decode(PacketBuffer buffer) {
+        return new AtmCardSignedMessage(buffer.readBoolean(), buffer.readString());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

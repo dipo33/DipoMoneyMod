@@ -15,7 +15,7 @@ import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
-import com.dipo33.moneymod.items.MoneyItem;
+import com.dipo33.moneymod.item.MoneyItem;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

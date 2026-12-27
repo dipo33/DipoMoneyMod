@@ -1,26 +1,26 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.Hand;
 import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.network.PacketDistributor;
-import com.dipo33.moneymod.capability.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.packet.client.AtmCardSignedMsg;
-import com.dipo33.moneymod.network.packet.client.AtmErrorMsg;
+import com.dipo33.moneymod.network.message.client.AtmCardSignedMessage;
+import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 
 import java.util.Objects;
 import java.util.function.Supplier;
 
-public class AtmSignCardMsg {
+public class AtmSignCardMessage {
 
     private final Hand hand;
     private final String pinCode;
 
-    public AtmSignCardMsg(Hand hand, String pinCode) {
+    public AtmSignCardMessage(Hand hand, String pinCode) {
         this.hand = hand;
         this.pinCode = pinCode;
     }
@@ -30,8 +30,8 @@ public class AtmSignCardMsg {
         buffer.writeString(pinCode, 4);
     }
 
-    public static AtmSignCardMsg decode(PacketBuffer buffer) {
-        return new AtmSignCardMsg(buffer.readEnumValue(Hand.class), buffer.readString(4));
+    public static AtmSignCardMessage decode(PacketBuffer buffer) {
+        return new AtmSignCardMessage(buffer.readEnumValue(Hand.class), buffer.readString(4));
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
@@ -43,7 +43,7 @@ public class AtmSignCardMsg {
 
             if (cap.hasOwner()) {
                 ModPacketHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMsg()
+                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
                 );
                 return;
             }
@@ -52,7 +52,7 @@ public class AtmSignCardMsg {
             AccountWorldSavedData.get(sender.getServerWorld()).setCardPIN(cap.getCardNumber(), this.pinCode);
             ModPacketHandler.INSTANCE.send(
                     PacketDistributor.PLAYER.with(() -> ctx.get().getSender()),
-                    new AtmCardSignedMsg(true, Objects.requireNonNull(ctx.get().getSender()).getGameProfile().getName())
+                    new AtmCardSignedMessage(true, Objects.requireNonNull(ctx.get().getSender()).getGameProfile().getName())
             );
         });
         ctx.get().setPacketHandled(true);

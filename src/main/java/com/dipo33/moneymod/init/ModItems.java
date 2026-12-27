@@ -5,9 +5,9 @@ import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.items.CreditCardItem;
-import com.dipo33.moneymod.items.MoneyItem;
-import com.dipo33.moneymod.items.WalletItem;
+import com.dipo33.moneymod.item.CreditCardItem;
+import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.item.WalletItem;
 
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MoneyMod.MODID);
