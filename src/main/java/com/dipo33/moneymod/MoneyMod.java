@@ -14,7 +14,7 @@ import com.dipo33.moneymod.database.Database;
 import com.dipo33.moneymod.proxy.CommonProxy;
 import com.dipo33.moneymod.utils.Reference;
 
-@Mod(modid = Reference.MODID, name = Reference.NAME, version = Reference.VERSION)
+@Mod(modid = Reference.MODID, name = Reference.NAME, version = Reference.VERSION, updateJSON = Reference.UPDATE_JSON)
 public class MoneyMod {
 
 	@SidedProxy(serverSide = Reference.PROXY_COMMON, clientSide = Reference.PROXY_CLIENT)
