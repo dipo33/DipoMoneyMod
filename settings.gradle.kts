@@ -13,8 +13,6 @@ pluginManagement {
     }
 }
 
-rootProject.name = "DipoMoneyMod"
-
 // Branches share a working tree, so build output is kept per Minecraft version.
 // Set here because some plugin tasks read the build directory as soon as they are applied.
 gradle.beforeProject { layout.buildDirectory = file("build/1.12.2") }
