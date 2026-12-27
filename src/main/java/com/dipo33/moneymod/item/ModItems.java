@@ -1,8 +1,8 @@
-package com.dipo33.moneymod.items;
+package com.dipo33.moneymod.item;
 
 import net.minecraft.item.Item;
 
-public class Items {
+public class ModItems {
 
     public static Item cent1;
     public static Item cent2;
