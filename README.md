@@ -1,4 +1,4 @@
-# Dipo's Money Mod
+# <img src=".github/readme-logo.png" alt="" width="38"> Dipo's Money Mod
 
 [![Build](https://github.com/dipo33/DipoMoneyMod/actions/workflows/build.yml/badge.svg?branch=mc/1.12.2)](https://github.com/dipo33/DipoMoneyMod/actions/workflows/build.yml?query=branch%3Amc%2F1.12.2)
 
