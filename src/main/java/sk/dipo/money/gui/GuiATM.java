@@ -222,24 +222,24 @@ public class GuiATM extends GuiContainer implements Runnable {
 					dotPos++;
 					withdrawValue = Integer.parseInt((withdrawValue + "") + number);
 					String temp = (withdrawValue + "").substring(0, (withdrawValue + "").length() - dotPos);
-					pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + "€";
+					pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + Reference.CURRENCY_SYMBOL;
 				} else {
 					withdrawValue = Integer.parseInt((withdrawValue + "") + number);
-					pinCode = withdrawValue + "€";
+					pinCode = withdrawValue + Reference.CURRENCY_SYMBOL;
 				}
 			} else {
 				if (dot) {
 					dotPos++;
 					withdrawValue = Integer.parseInt((withdrawValue + "") + number);
 					if (withdrawValue < 10 && dotPos == 2) {
-						pinCode = "0.0" + withdrawValue + "€";
+						pinCode = "0.0" + withdrawValue + Reference.CURRENCY_SYMBOL;
 					} else {
 						String temp = (withdrawValue + "").substring(0, (withdrawValue + "").length() - dotPos);
-						pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + "€";
+						pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + Reference.CURRENCY_SYMBOL;
 					}
 				} else {
 					withdrawValue = number;
-					pinCode = number + "€";
+					pinCode = number + Reference.CURRENCY_SYMBOL;
 				}
 			}
 		}
