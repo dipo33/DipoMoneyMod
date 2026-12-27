@@ -18,7 +18,7 @@ version="${file.jarVersion}" #mandatory
  # A display name for the mod
 displayName="Dipo's Money Mod" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification <here>
-updateJSONURL="https://gist.githubusercontent.com/D1P0/c1e2e39a216cc7dc37687f0dcf14a41e/raw/856c9b17d7e721a33ab3b44fb610dcfb92fe5e20/dipomoneymod_update.json" #optional
+updateJSONURL="https://dipo33.com/minecraft/dipomoneymod/update.json" #optional
 # A URL for the "homepage" for this mod, displayed in the mod UI
 displayURL="https://minecraft.curseforge.com/projects/dipos-money-mod/" #optional
 # A file name (in the root of the mod JAR) containing a logo for display
