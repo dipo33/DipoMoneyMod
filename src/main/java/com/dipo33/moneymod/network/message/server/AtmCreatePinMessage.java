@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -6,17 +6,17 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 
-public class CreatePinCodeMessage implements IMessage {
+public class AtmCreatePinMessage implements IMessage {
 
     private String PIN;
 
-    public CreatePinCodeMessage(String PIN) {
+    public AtmCreatePinMessage(String PIN) {
         this.PIN = PIN;
     }
 
-    public CreatePinCodeMessage() {
+    public AtmCreatePinMessage() {
     }
 
     @Override
@@ -29,9 +29,9 @@ public class CreatePinCodeMessage implements IMessage {
         ByteBufUtils.writeUTF8String(buffer, this.PIN);
     }
 
-    public static class Handler extends AbstractServerMessageHandler<CreatePinCodeMessage> {
+    public static class Handler extends AbstractServerMessageHandler<AtmCreatePinMessage> {
         @Override
-        public IMessage handleServerMessage(EntityPlayer player, CreatePinCodeMessage message, MessageContext ctx) {
+        public IMessage handleServerMessage(EntityPlayer player, AtmCreatePinMessage message, MessageContext ctx) {
 
             NBTTagCompound nbt = player.getHeldItem().getTagCompound();
             if (nbt == null)

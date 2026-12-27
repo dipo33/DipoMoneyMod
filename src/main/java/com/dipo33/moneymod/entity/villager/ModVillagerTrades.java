@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.handler;
+package com.dipo33.moneymod.entity.villager;
 
 import java.util.Random;
 
@@ -8,18 +8,18 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
-import com.dipo33.moneymod.utils.Config;
-import com.dipo33.moneymod.utils.Utils;
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.util.MoneyUtils;
 
-public class MoneyVillagerTradeHandler implements VillagerRegistry.IVillageTradeHandler {
+public class ModVillagerTrades implements VillagerRegistry.IVillageTradeHandler {
 
     public static final int VILLAGER_EXCHANGER_ID = 10;
 
     @Override
     public void manipulateTradesForVillager(EntityVillager villager, MerchantRecipeList recipeList, Random random) {
-        if (Config.allowVillager)
+        if (MoneyConfig.allowVillager)
             if (villager.getProfession() == VILLAGER_EXCHANGER_ID) {
-                recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.emerald), new ItemStack(Utils.getCoinByValue(Config.emeraldValue))));
+                recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.emerald), new ItemStack(MoneyUtils.getCoinByValue(MoneyConfig.emeraldValue))));
             }
     }
 }

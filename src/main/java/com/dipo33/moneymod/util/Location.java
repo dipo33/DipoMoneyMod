@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.utils;
+package com.dipo33.moneymod.util;
 
 import net.minecraft.world.World;
 

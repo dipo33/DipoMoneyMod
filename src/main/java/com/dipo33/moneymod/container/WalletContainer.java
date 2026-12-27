@@ -6,22 +6,22 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import com.dipo33.moneymod.container.slot.SlotWallet;
-import com.dipo33.moneymod.inventory.InventoryWallet;
+import com.dipo33.moneymod.container.slot.WalletSlot;
+import com.dipo33.moneymod.inventory.WalletInventory;
 
-public class ContainerWallet extends Container {
+public class WalletContainer extends Container {
 
     private final IInventory walletInventory;
 
-    private static final int INV_START = InventoryWallet.INV_SIZE, INV_END = INV_START + 26, HOTBAR_START = INV_END + 1,
+    private static final int INV_START = WalletInventory.INV_SIZE, INV_END = INV_START + 26, HOTBAR_START = INV_END + 1,
             HOTBAR_END = HOTBAR_START + 8;
 
-    public ContainerWallet(InventoryPlayer playerInventory, IInventory inventory) {
+    public WalletContainer(InventoryPlayer playerInventory, IInventory inventory) {
         walletInventory = inventory;
 
         for (int j = 0; j < 3; ++j) {
             for (int k = 0; k < 9; ++k) {
-                this.addSlotToContainer(new SlotWallet(walletInventory, k + j * 9, 8 + k * 18, 17 + j * 18));
+                this.addSlotToContainer(new WalletSlot(walletInventory, k + j * 9, 8 + k * 18, 17 + j * 18));
             }
         }
 
@@ -57,7 +57,7 @@ public class ContainerWallet extends Container {
 
                 slot.onSlotChange(itemstack1, itemstack);
             } else {
-                SlotWallet slotOut = (SlotWallet) this.inventorySlots.get(0);
+                WalletSlot slotOut = (WalletSlot) this.inventorySlots.get(0);
                 if (slotOut.isItemValid(itemstack1)) {
                     if (!this.mergeItemStack(itemstack1, 0, INV_START, false)) {
                         return null;

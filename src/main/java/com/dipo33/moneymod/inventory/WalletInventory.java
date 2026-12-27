@@ -5,9 +5,9 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import com.dipo33.moneymod.utils.Utils;
+import com.dipo33.moneymod.util.MoneyUtils;
 
-public class InventoryWallet implements IInventory {
+public class WalletInventory implements IInventory {
 
     private final ItemStack base;
     public static final int INV_SIZE = 27;
@@ -15,7 +15,7 @@ public class InventoryWallet implements IInventory {
     private String walletCustomName;
     private ItemStack[] inventory = new ItemStack[INV_SIZE];
 
-    public InventoryWallet(ItemStack stack) {
+    public WalletInventory(ItemStack stack) {
         this.base = stack;
 
         if (!stack.hasTagCompound()) {
@@ -95,7 +95,7 @@ public class InventoryWallet implements IInventory {
 
     @Override
     public boolean isItemValidForSlot(int i, ItemStack stack) {
-        return Utils.isItemMoney(stack);
+        return MoneyUtils.isItemMoney(stack);
     }
 
     @Override

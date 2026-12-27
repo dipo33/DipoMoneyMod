@@ -8,17 +8,17 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class BlockATM extends MoneyBlock implements ITileEntityProvider {
+public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
 
-    protected BlockATM(String name) {
+    public AtmBlock(String name) {
         super(Material.iron, name);
     }
 
     @Override
     public TileEntity createNewTileEntity(World world, int meta) {
-        return new TileEntityATM();
+        return new AtmTileEntity();
     }
 
     @Override

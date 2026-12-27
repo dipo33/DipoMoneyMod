@@ -5,15 +5,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.block.MoneyBlocks;
-import com.dipo33.moneymod.handler.GuiHandler;
-import com.dipo33.moneymod.network.PacketDispatcher;
-import com.dipo33.moneymod.network.packet.client.OpenCloseAtmMessage;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.network.GuiHandler;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class ItemCreditCard extends MoneyItem {
+public class CreditCardItem extends MoneyItem {
 
-    public ItemCreditCard(String name) {
+    public CreditCardItem(String name) {
         super(name);
         setMaxStackSize(1);
     }
@@ -23,9 +23,9 @@ public class ItemCreditCard extends MoneyItem {
             float hitX, float hitY, float hitZ) {
         if (world.isRemote)
             return false;
-        if (world.getBlock(x, y, z) != MoneyBlocks.atm)
+        if (world.getBlock(x, y, z) != ModBlocks.atm)
             return false;
-        TileEntityATM atm = (TileEntityATM) world.getTileEntity(x, y, z);
+        AtmTileEntity atm = (AtmTileEntity) world.getTileEntity(x, y, z);
 
         if (!atm.openable) {
             player.addChatMessage(new ChatComponentTranslation("msg.atm.in_use", new Object[0]));
@@ -33,7 +33,7 @@ public class ItemCreditCard extends MoneyItem {
         }
 
         atm.openable = false;
-        PacketDispatcher.sendToDimension(new OpenCloseAtmMessage(false, x, y, z), world.provider.dimensionId);
+        ModPacketHandler.sendToDimension(new AtmOpenCloseMessage(false, x, y, z), world.provider.dimensionId);
         player.openGui(MoneyMod.instance, GuiHandler.GUI_ATM, world, x, y, z);
         atm.setUser(player);
 

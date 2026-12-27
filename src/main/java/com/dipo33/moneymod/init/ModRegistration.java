@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.register;
+package com.dipo33.moneymod.init;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -9,19 +9,18 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.block.MoneyBlocks;
-import com.dipo33.moneymod.handler.GuiHandler;
-import com.dipo33.moneymod.handler.MoneyVillagerTradeHandler;
-import com.dipo33.moneymod.handler.MyEventHandler;
-import com.dipo33.moneymod.rendering.tileentity.ItemRenderATM;
-import com.dipo33.moneymod.rendering.tileentity.RenderATM;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.client.renderer.AtmItemRenderer;
+import com.dipo33.moneymod.client.renderer.AtmTileEntityRenderer;
+import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
+import com.dipo33.moneymod.event.EventHandler;
+import com.dipo33.moneymod.network.GuiHandler;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.util.Reference;
 
-public class CommonRegisters {
+public class ModRegistration {
 
     public static void registerEventHandlers() {
-        MinecraftForge.EVENT_BUS.register(new MyEventHandler());
+        MinecraftForge.EVENT_BUS.register(new EventHandler());
     }
 
     public static void registerHandlers() {
@@ -29,19 +28,19 @@ public class CommonRegisters {
     }
 
     public static void registerTileEntities() {
-        GameRegistry.registerTileEntity(TileEntityATM.class, Reference.MODID + ":te_atm");
+        GameRegistry.registerTileEntity(AtmTileEntity.class, Reference.MODID + ":te_atm");
     }
 
     public static void registerVillagers() {
-        VillagerRegistry.instance().registerVillageTradeHandler(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID,
-                new MoneyVillagerTradeHandler());
-        VillagerRegistry.instance().registerVillagerId(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID);
-        VillagerRegistry.instance().registerVillagerSkin(MoneyVillagerTradeHandler.VILLAGER_EXCHANGER_ID,
+        VillagerRegistry.instance().registerVillageTradeHandler(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
+                new ModVillagerTrades());
+        VillagerRegistry.instance().registerVillagerId(ModVillagerTrades.VILLAGER_EXCHANGER_ID);
+        VillagerRegistry.instance().registerVillagerSkin(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
                 new ResourceLocation(Reference.MODID, "textures/entity/exchanger.png"));
     }
 
     public static void registerRenderers() {
-        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityATM.class, new RenderATM());
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(MoneyBlocks.atm), new ItemRenderATM());
+        ClientRegistry.bindTileEntitySpecialRenderer(AtmTileEntity.class, new AtmTileEntityRenderer());
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.atm), new AtmItemRenderer());
     }
 }

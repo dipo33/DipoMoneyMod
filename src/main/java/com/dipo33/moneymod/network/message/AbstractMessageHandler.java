@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet;
+package com.dipo33.moneymod.network.message;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;

@@ -9,11 +9,11 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.play.server.S2FPacketSetSlot;
 import net.minecraft.tileentity.TileEntity;
-import com.dipo33.moneymod.network.PacketDispatcher;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.utils.Utils;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.util.MoneyUtils;
 
-public class TileEntityATM extends TileEntity implements ISidedInventory {
+public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     private static final int[] SLOTS_TOP = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 };
     private static final int[] SLOTS_SIDE = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 };
@@ -83,7 +83,7 @@ public class TileEntityATM extends TileEntity implements ISidedInventory {
         int balance = 0;
 
         for (int i = 0; i < 18; i++) {
-            balance += Utils.getValueByMoney(getStackInSlot(i));
+            balance += MoneyUtils.getValueByMoney(getStackInSlot(i));
             setInventorySlotContents(i, null);
             ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, null));
         }
@@ -179,7 +179,7 @@ public class TileEntityATM extends TileEntity implements ISidedInventory {
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return Utils.isItemMoney(stack);
+        return MoneyUtils.isItemMoney(stack);
     }
 
     @Override
@@ -209,12 +209,12 @@ public class TileEntityATM extends TileEntity implements ISidedInventory {
         if (nbt != null && nbt.hasKey("OwnerUUID")) {
             if (nbt.hasKey("PIN")) {
                 String ownerName = nbt.getString("OwnerName");
-                PacketDispatcher.sendTo(new AtmMovingTextMessage("msg.atm.login", (short) 2, ownerName), (EntityPlayerMP) this.user);
+                ModPacketHandler.sendTo(new AtmMovingTextMessage("msg.atm.login", (short) 2, ownerName), (EntityPlayerMP) this.user);
             } else {
-                PacketDispatcher.sendTo(new AtmMovingTextMessage("msg.atm.create_pin", (short) 1), (EntityPlayerMP) this.user);
+                ModPacketHandler.sendTo(new AtmMovingTextMessage("msg.atm.create_pin", (short) 1), (EntityPlayerMP) this.user);
             }
         } else {
-            PacketDispatcher.sendTo(new AtmMovingTextMessage("msg.atm.not_signed", (short) 0), (EntityPlayerMP) this.user);
+            ModPacketHandler.sendTo(new AtmMovingTextMessage("msg.atm.not_signed", (short) 0), (EntityPlayerMP) this.user);
         }
     }
 }

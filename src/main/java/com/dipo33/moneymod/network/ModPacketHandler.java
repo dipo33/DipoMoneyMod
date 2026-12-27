@@ -7,60 +7,60 @@ import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import cpw.mods.fml.relauncher.Side;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import com.dipo33.moneymod.network.packet.client.AbstractClientMessageHandler;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.network.packet.client.OpenCloseAtmMessage;
-import com.dipo33.moneymod.network.packet.server.CreatePinCodeMessage;
-import com.dipo33.moneymod.network.packet.server.DepositMessage;
-import com.dipo33.moneymod.network.packet.server.LoginMessage;
-import com.dipo33.moneymod.network.packet.server.SignCreditCardMessage;
-import com.dipo33.moneymod.network.packet.server.WithdrawMessage;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.network.message.client.AbstractClientMessageHandler;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
+import com.dipo33.moneymod.network.message.server.AtmCreatePinMessage;
+import com.dipo33.moneymod.network.message.server.AtmDepositMessage;
+import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
+import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
+import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
+import com.dipo33.moneymod.util.Reference;
 
-public class PacketDispatcher {
+public class ModPacketHandler {
     private static byte packetId = 0;
 
     private static final SimpleNetworkWrapper dispatcher = NetworkRegistry.INSTANCE.newSimpleChannel(Reference.MODID);
 
     public static final void registerPackets() {
-        PacketDispatcher.registerMessage(OpenCloseAtmMessage.Handler.class, OpenCloseAtmMessage.class);
-        PacketDispatcher.registerMessage(AtmMovingTextMessage.Handler.class, AtmMovingTextMessage.class);
-        PacketDispatcher.registerMessage(SignCreditCardMessage.Handler.class, SignCreditCardMessage.class);
-        PacketDispatcher.registerMessage(CreatePinCodeMessage.Handler.class, CreatePinCodeMessage.class);
-        PacketDispatcher.registerMessage(LoginMessage.Handler.class, LoginMessage.class);
-        PacketDispatcher.registerMessage(WithdrawMessage.Handler.class, WithdrawMessage.class);
-        PacketDispatcher.registerMessage(DepositMessage.Handler.class, DepositMessage.class);
+        ModPacketHandler.registerMessage(AtmOpenCloseMessage.Handler.class, AtmOpenCloseMessage.class);
+        ModPacketHandler.registerMessage(AtmMovingTextMessage.Handler.class, AtmMovingTextMessage.class);
+        ModPacketHandler.registerMessage(AtmSignCardMessage.Handler.class, AtmSignCardMessage.class);
+        ModPacketHandler.registerMessage(AtmCreatePinMessage.Handler.class, AtmCreatePinMessage.class);
+        ModPacketHandler.registerMessage(AtmLoginMessage.Handler.class, AtmLoginMessage.class);
+        ModPacketHandler.registerMessage(AtmWithdrawMessage.Handler.class, AtmWithdrawMessage.class);
+        ModPacketHandler.registerMessage(AtmDepositMessage.Handler.class, AtmDepositMessage.class);
     }
 
     private static final <REQ extends IMessage, REPLY extends IMessage> void registerMessage(
             Class<? extends IMessageHandler<REQ, REPLY>> handlerClass, Class<REQ> messageClass) {
         Side side = AbstractClientMessageHandler.class.isAssignableFrom(handlerClass) ? Side.CLIENT : Side.SERVER;
-        PacketDispatcher.dispatcher.registerMessage(handlerClass, messageClass, packetId++, side);
+        ModPacketHandler.dispatcher.registerMessage(handlerClass, messageClass, packetId++, side);
     }
 
     public static final void sendTo(IMessage message, EntityPlayerMP player) {
-        PacketDispatcher.dispatcher.sendTo(message, player);
+        ModPacketHandler.dispatcher.sendTo(message, player);
     }
 
     public static final void sendToAllAround(IMessage message, NetworkRegistry.TargetPoint point) {
-        PacketDispatcher.dispatcher.sendToAllAround(message, point);
+        ModPacketHandler.dispatcher.sendToAllAround(message, point);
     }
 
     public static final void sendToAllAround(IMessage message, int dimension, double x, double y, double z,
             double range) {
-        PacketDispatcher.sendToAllAround(message, new NetworkRegistry.TargetPoint(dimension, x, y, z, range));
+        ModPacketHandler.sendToAllAround(message, new NetworkRegistry.TargetPoint(dimension, x, y, z, range));
     }
 
     public static final void sendToAllAround(IMessage message, EntityPlayer player, double range) {
-        PacketDispatcher.sendToAllAround(message, player.worldObj.provider.dimensionId, player.posX, player.posY,
+        ModPacketHandler.sendToAllAround(message, player.worldObj.provider.dimensionId, player.posX, player.posY,
                 player.posZ, range);
     }
 
     public static final void sendToDimension(IMessage message, int dimensionId) {
-        PacketDispatcher.dispatcher.sendToDimension(message, dimensionId);
+        ModPacketHandler.dispatcher.sendToDimension(message, dimensionId);
     }
 
     public static final void sendToServer(IMessage message) {
-        PacketDispatcher.dispatcher.sendToServer(message);
+        ModPacketHandler.dispatcher.sendToServer(message);
     }
 }

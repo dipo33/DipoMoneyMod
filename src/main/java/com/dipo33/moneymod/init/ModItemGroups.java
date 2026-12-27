@@ -1,17 +1,16 @@
-package com.dipo33.moneymod;
+package com.dipo33.moneymod.init;
 
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
-import com.dipo33.moneymod.item.MoneyItems;
 
-public class MoneyTab extends CreativeTabs {
+public class ModItemGroups extends CreativeTabs {
 
-    public MoneyTab() {
+    public ModItemGroups() {
         super("money_tab");
     }
 
     @Override
     public Item getTabIconItem() {
-        return MoneyItems.euro2;
+        return ModItems.euro2;
     }
 }

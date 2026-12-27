@@ -1,10 +1,10 @@
-package com.dipo33.moneymod.models;
+package com.dipo33.moneymod.client.model;
 
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 
-public class ModelATM extends ModelBase {
+public class AtmModel extends ModelBase {
 
     ModelRenderer Spodok;
     ModelRenderer Vrch;
@@ -16,7 +16,7 @@ public class ModelATM extends ModelBase {
     ModelRenderer Hore;
     ModelRenderer Dole;
 
-    public ModelATM() {
+    public AtmModel() {
         textureWidth = 128;
         textureHeight = 32;
 

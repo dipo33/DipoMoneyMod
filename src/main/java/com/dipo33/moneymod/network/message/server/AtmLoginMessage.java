@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.network.packet.server;
+package com.dipo33.moneymod.network.message.server;
 
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -7,22 +7,22 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.packet.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.tileentity.TileEntityATM;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
-public class LoginMessage implements IMessage {
+public class AtmLoginMessage implements IMessage {
 
     private String PIN;
     private int x, y, z;
 
-    public LoginMessage(String PIN, int x, int y, int z) {
+    public AtmLoginMessage(String PIN, int x, int y, int z) {
         this.PIN = PIN;
         this.x = x;
         this.y = y;
         this.z = z;
     }
 
-    public LoginMessage() {
+    public AtmLoginMessage() {
     }
 
     @Override
@@ -41,15 +41,15 @@ public class LoginMessage implements IMessage {
         buffer.writeInt(this.z);
     }
 
-    public static class Handler extends AbstractServerMessageHandler<LoginMessage> {
+    public static class Handler extends AbstractServerMessageHandler<AtmLoginMessage> {
         @Override
-        public IMessage handleServerMessage(EntityPlayer player, LoginMessage message, MessageContext ctx) {
+        public IMessage handleServerMessage(EntityPlayer player, AtmLoginMessage message, MessageContext ctx) {
 
             NBTTagCompound nbt = player.getHeldItem().getTagCompound();
             if (nbt.getString("PIN").equalsIgnoreCase(message.PIN))
                 return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, MoneyMod.db.getInteger("Players", player.getUniqueID().toString() + ".Balance"));
             else {
-                TileEntityATM atm = (TileEntityATM) player.worldObj.getTileEntity(message.x, message.y, message.z);
+                AtmTileEntity atm = (AtmTileEntity) player.worldObj.getTileEntity(message.x, message.y, message.z);
                 atm.attempts--;
 
                 if (atm.attempts < 1) {

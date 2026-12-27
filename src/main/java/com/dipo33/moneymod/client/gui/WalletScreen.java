@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.gui;
+package com.dipo33.moneymod.client.gui;
 
 import org.lwjgl.opengl.GL11;
 
@@ -6,17 +6,17 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.ResourceLocation;
-import com.dipo33.moneymod.container.ContainerWallet;
-import com.dipo33.moneymod.inventory.InventoryWallet;
+import com.dipo33.moneymod.container.WalletContainer;
+import com.dipo33.moneymod.inventory.WalletInventory;
 
-public class GuiWallet extends GuiContainer {
+public class WalletScreen extends GuiContainer {
 
     private static final ResourceLocation walletGuiTextures = new ResourceLocation("textures/gui/container/generic_54.png");
     private final InventoryPlayer inventoryPlayer;
-    private final InventoryWallet inventoryWallet;
+    private final WalletInventory inventoryWallet;
 
-    public GuiWallet(InventoryPlayer inventoryPlayer, InventoryWallet inventoryWallet) {
-        super(new ContainerWallet(inventoryPlayer, inventoryWallet));
+    public WalletScreen(InventoryPlayer inventoryPlayer, WalletInventory inventoryWallet) {
+        super(new WalletContainer(inventoryPlayer, inventoryWallet));
         this.inventoryPlayer = inventoryPlayer;
         this.inventoryWallet = inventoryWallet;
     }

@@ -11,8 +11,9 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import net.minecraft.creativetab.CreativeTabs;
 import com.dipo33.moneymod.database.Database;
+import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.proxy.CommonProxy;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.util.Reference;
 
 @Mod(modid = Reference.MODID, name = Reference.MOD_NAME, version = Reference.VERSION)
 public class MoneyMod {
@@ -27,7 +28,7 @@ public class MoneyMod {
 
     public static Database db;
 
-    public static CreativeTabs moneyTab = new MoneyTab();
+    public static CreativeTabs moneyTab = new ModItemGroups();
 
     public MoneyMod() {
         instance = this;

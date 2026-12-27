@@ -1,4 +1,4 @@
-package com.dipo33.moneymod.utils;
+package com.dipo33.moneymod.util;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -8,42 +8,42 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.oredict.OreDictionary;
-import com.dipo33.moneymod.item.MoneyItems;
+import com.dipo33.moneymod.init.ModItems;
 
-public class Utils {
+public class MoneyUtils {
 
     public static Item getCoinByValue(int value) {
         switch (value) {
         case 1:
-            return MoneyItems.cent1;
+            return ModItems.cent1;
         case 2:
-            return MoneyItems.cent2;
+            return ModItems.cent2;
         case 5:
-            return MoneyItems.cent5;
+            return ModItems.cent5;
         case 10:
-            return MoneyItems.cent10;
+            return ModItems.cent10;
         case 20:
-            return MoneyItems.cent20;
+            return ModItems.cent20;
         case 50:
-            return MoneyItems.cent50;
+            return ModItems.cent50;
         case 100:
-            return MoneyItems.euro1;
+            return ModItems.euro1;
         case 200:
-            return MoneyItems.euro2;
+            return ModItems.euro2;
         case 500:
-            return MoneyItems.euro5;
+            return ModItems.euro5;
         case 1000:
-            return MoneyItems.euro10;
+            return ModItems.euro10;
         case 2000:
-            return MoneyItems.euro20;
+            return ModItems.euro20;
         case 5000:
-            return MoneyItems.euro50;
+            return ModItems.euro50;
         case 10000:
-            return MoneyItems.euro100;
+            return ModItems.euro100;
         case 20000:
-            return MoneyItems.euro200;
+            return ModItems.euro200;
         case 50000:
-            return MoneyItems.euro500;
+            return ModItems.euro500;
         }
 
         return null;
@@ -52,35 +52,35 @@ public class Utils {
     public static int getValueByMoney(ItemStack item) {
         if (item == null)
             return 0;
-        else if (item.getItem() == MoneyItems.cent1)
+        else if (item.getItem() == ModItems.cent1)
             return item.stackSize * 1;
-        else if (item.getItem() == MoneyItems.cent2)
+        else if (item.getItem() == ModItems.cent2)
             return item.stackSize * 2;
-        else if (item.getItem() == MoneyItems.cent5)
+        else if (item.getItem() == ModItems.cent5)
             return item.stackSize * 5;
-        else if (item.getItem() == MoneyItems.cent10)
+        else if (item.getItem() == ModItems.cent10)
             return item.stackSize * 10;
-        else if (item.getItem() == MoneyItems.cent20)
+        else if (item.getItem() == ModItems.cent20)
             return item.stackSize * 20;
-        else if (item.getItem() == MoneyItems.cent50)
+        else if (item.getItem() == ModItems.cent50)
             return item.stackSize * 50;
-        else if (item.getItem() == MoneyItems.euro1)
+        else if (item.getItem() == ModItems.euro1)
             return item.stackSize * 100;
-        else if (item.getItem() == MoneyItems.euro2)
+        else if (item.getItem() == ModItems.euro2)
             return item.stackSize * 200;
-        else if (item.getItem() == MoneyItems.euro5)
+        else if (item.getItem() == ModItems.euro5)
             return item.stackSize * 500;
-        else if (item.getItem() == MoneyItems.euro10)
+        else if (item.getItem() == ModItems.euro10)
             return item.stackSize * 1000;
-        else if (item.getItem() == MoneyItems.euro20)
+        else if (item.getItem() == ModItems.euro20)
             return item.stackSize * 2000;
-        else if (item.getItem() == MoneyItems.euro50)
+        else if (item.getItem() == ModItems.euro50)
             return item.stackSize * 5000;
-        else if (item.getItem() == MoneyItems.euro100)
+        else if (item.getItem() == ModItems.euro100)
             return item.stackSize * 10000;
-        else if (item.getItem() == MoneyItems.euro200)
+        else if (item.getItem() == ModItems.euro200)
             return item.stackSize * 20000;
-        else if (item.getItem() == MoneyItems.euro500)
+        else if (item.getItem() == ModItems.euro500)
             return item.stackSize * 50000;
 
         return 0;

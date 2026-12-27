@@ -7,32 +7,32 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import net.minecraft.entity.player.EntityPlayer;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.PacketDispatcher;
-import com.dipo33.moneymod.recipe.CraftingRecipes;
-import com.dipo33.moneymod.register.BlockRegister;
-import com.dipo33.moneymod.register.CommonRegisters;
-import com.dipo33.moneymod.register.ItemRegister;
-import com.dipo33.moneymod.register.OreDicts;
-import com.dipo33.moneymod.utils.Config;
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.init.ModOreDictionary;
+import com.dipo33.moneymod.init.ModRecipes;
+import com.dipo33.moneymod.init.ModRegistration;
+import com.dipo33.moneymod.network.ModPacketHandler;
 
 public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
-        ItemRegister.registerItems();
-        BlockRegister.registerBlocks();
-        PacketDispatcher.registerPackets();
-        Config.loadConfiguration(event);
+        ModItems.register();
+        ModBlocks.register();
+        ModPacketHandler.registerPackets();
+        MoneyConfig.loadConfiguration(event);
         MoneyMod.LOGGER.info("FMLPreInitializationEvent on Server side");
     }
 
     public void init(FMLInitializationEvent event) {
-        OreDicts.registerOreDicts();
-        CraftingRecipes.registerRecipes();
-        if (Config.allowVillager)
-            CommonRegisters.registerVillagers();
-        CommonRegisters.registerHandlers();
-        CommonRegisters.registerEventHandlers();
-        CommonRegisters.registerTileEntities();
+        ModOreDictionary.registerOreDicts();
+        ModRecipes.registerRecipes();
+        if (MoneyConfig.allowVillager)
+            ModRegistration.registerVillagers();
+        ModRegistration.registerHandlers();
+        ModRegistration.registerEventHandlers();
+        ModRegistration.registerTileEntities();
         MoneyMod.LOGGER.info("FMLInitializationEvent on Server side");
     }
 

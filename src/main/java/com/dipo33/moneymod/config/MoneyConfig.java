@@ -1,9 +1,9 @@
-package com.dipo33.moneymod.utils;
+package com.dipo33.moneymod.config;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.common.config.Configuration;
 
-public class Config {
+public class MoneyConfig {
 
     public static boolean shouldMobsDropMoney;
     public static boolean allowVillager;

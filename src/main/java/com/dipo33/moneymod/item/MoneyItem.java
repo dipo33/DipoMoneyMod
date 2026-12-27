@@ -2,7 +2,7 @@ package com.dipo33.moneymod.item;
 
 import net.minecraft.item.Item;
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.utils.Reference;
+import com.dipo33.moneymod.util.Reference;
 
 public class MoneyItem extends Item {
 
