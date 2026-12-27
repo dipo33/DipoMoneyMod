@@ -6,11 +6,11 @@ import net.minecraft.block.Block;
 
 public class MoneyBlocks {
 
-	public static final ArrayList<Block> BLOCKS = new ArrayList<Block>();
+    public static final ArrayList<Block> BLOCKS = new ArrayList<Block>();
 
-	public static final Block atm;
+    public static final Block atm;
 
-	static {
-		atm = new BlockATM("atm");
-	}
+    static {
+        atm = new BlockATM("atm");
+    }
 }

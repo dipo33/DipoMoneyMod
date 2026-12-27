@@ -6,12 +6,12 @@ import net.minecraftforge.items.SlotItemHandler;
 
 public class SlotATMOutput extends SlotItemHandler {
 
-	public SlotATMOutput(IItemHandler inventory, int i, int x, int y) {
-		super(inventory, i, x, y);
-	}
+    public SlotATMOutput(IItemHandler inventory, int i, int x, int y) {
+        super(inventory, i, x, y);
+    }
 
-	@Override
-	public boolean isItemValid(ItemStack stack) {
-		return false;
-	}
+    @Override
+    public boolean isItemValid(ItemStack stack) {
+        return false;
+    }
 }

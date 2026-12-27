@@ -1,18 +1,18 @@
 {
-	"type": "minecraft:crafting_shaped",
-	"pattern": [
-		"#"
-	],
-	"key": {
-		"#": [
-			{
-				"item": "dipomoneymod:euro1"
-			}
-		]
-	},
-	"result": 
-	{
-		"item": "dipomoneymod:cent50",
-		"count": 2
-	}
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": [
+      {
+        "item": "dipomoneymod:euro1"
+      }
+    ]
+  },
+  "result":
+  {
+    "item": "dipomoneymod:cent50",
+    "count": 2
+  }
 }

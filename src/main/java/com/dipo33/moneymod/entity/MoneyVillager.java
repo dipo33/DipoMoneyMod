@@ -17,28 +17,28 @@ import com.dipo33.moneymod.utils.Utils;
 
 @ObjectHolder(Reference.MODID)
 public class MoneyVillager {
-	public final static VillagerProfession exchanger = null;
+    public final static VillagerProfession exchanger = null;
 
-	public static VillagerCareer exchangerCareer;
+    public static VillagerCareer exchangerCareer;
 
-	public static void associateCareersAndTrades() {
-		exchangerCareer = (new VillagerCareer(exchanger, "exchanger")).addTrade(1, new TradeEmeraldsForMoney());
-	}
+    public static void associateCareersAndTrades() {
+        exchangerCareer = (new VillagerCareer(exchanger, "exchanger")).addTrade(1, new TradeEmeraldsForMoney());
+    }
 
-	public static class TradeEmeraldsForMoney implements ITradeList {
+    public static class TradeEmeraldsForMoney implements ITradeList {
 
-		public ItemStack stack;
+        public ItemStack stack;
 
-		public TradeEmeraldsForMoney() {
-			stack = new ItemStack(Utils.getCoinByValue(Config.emeraldValue));
-		}
+        public TradeEmeraldsForMoney() {
+            stack = new ItemStack(Utils.getCoinByValue(Config.emeraldValue));
+        }
 
-		@Override
-		public void addMerchantRecipe(IMerchant merchant, MerchantRecipeList recipeList, Random random) {
-			int actualPrice = 1;
+        @Override
+        public void addMerchantRecipe(IMerchant merchant, MerchantRecipeList recipeList, Random random) {
+            int actualPrice = 1;
 
-			ItemStack stackToPay = new ItemStack(Items.EMERALD, actualPrice, 0);
-			recipeList.add(new MerchantRecipe(stackToPay, stack));
-		}
-	}
+            ItemStack stackToPay = new ItemStack(Items.EMERALD, actualPrice, 0);
+            recipeList.add(new MerchantRecipe(stackToPay, stack));
+        }
+    }
 }

@@ -20,128 +20,128 @@ import com.dipo33.moneymod.utils.Utils;
 
 public class TileEntityATM extends TileEntity implements ICapabilityProvider {
 
-	public static final int INV_SIZE = 36;
+    public static final int INV_SIZE = 36;
 
-	private ItemStackHandler inventory;
-	private String customName;
-	public boolean openable = true;
-	public int attempts = 3;
-	private EntityPlayer user;
-	private EnumHand hand;
+    private ItemStackHandler inventory;
+    private String customName;
+    public boolean openable = true;
+    public int attempts = 3;
+    private EntityPlayer user;
+    private EnumHand hand;
 
-	public TileEntityATM() {
-		inventory = new ItemStackHandler(INV_SIZE);
-	}
+    public TileEntityATM() {
+        inventory = new ItemStackHandler(INV_SIZE);
+    }
 
-	public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
-		System.out.println(getTileData().toString());
-		IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
-		for (int i = 18; i < 36; i++) {
-			if (stack.isEmpty())
-				return;
-			stack = inventory.insertItem(i, stack, false);
-			((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, inventory.getStackInSlot(i)));
-		}
+    public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
+        System.out.println(getTileData().toString());
+        IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        for (int i = 18; i < 36; i++) {
+            if (stack.isEmpty())
+                return;
+            stack = inventory.insertItem(i, stack, false);
+            ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, inventory.getStackInSlot(i)));
+        }
 
-		if (!stack.isEmpty()) {
-			EntityItem item = new EntityItem(player.world, x, y, z, stack);
-			player.world.spawnEntity(item);
-		}
-		markDirty();
-	}
+        if (!stack.isEmpty()) {
+            EntityItem item = new EntityItem(player.world, x, y, z, stack);
+            player.world.spawnEntity(item);
+        }
+        markDirty();
+    }
 
-	public int depositMoney(EntityPlayer player) {
-		int balance = 0;
-		IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+    public int depositMoney(EntityPlayer player) {
+        int balance = 0;
+        IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
 
-		for (int i = 0; i < 18; i++) {
-			balance += Utils.getValueByMoney(inventory.getStackInSlot(i));
-			inventory.extractItem(i, 64, false);
-			((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, ItemStack.EMPTY));
-		}
-		markDirty();
+        for (int i = 0; i < 18; i++) {
+            balance += Utils.getValueByMoney(inventory.getStackInSlot(i));
+            inventory.extractItem(i, 64, false);
+            ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, ItemStack.EMPTY));
+        }
+        markDirty();
 
-		return balance;
-	}
+        return balance;
+    }
 
-	@Override
-	public NBTTagCompound getUpdateTag() {
-		NBTTagCompound nbt = super.getUpdateTag();
-		if (hasCustomName()) {
-			nbt.setString("CustomName", this.customName);
-		}
-		return nbt;
-	}
+    @Override
+    public NBTTagCompound getUpdateTag() {
+        NBTTagCompound nbt = super.getUpdateTag();
+        if (hasCustomName()) {
+            nbt.setString("CustomName", this.customName);
+        }
+        return nbt;
+    }
 
-	@Override
-	public void handleUpdateTag(NBTTagCompound tag) {
-		if (tag.hasKey("CustomName"))
-			this.customName = tag.getString("CustomName");
-		super.handleUpdateTag(tag);
-	}
+    @Override
+    public void handleUpdateTag(NBTTagCompound tag) {
+        if (tag.hasKey("CustomName"))
+            this.customName = tag.getString("CustomName");
+        super.handleUpdateTag(tag);
+    }
 
-	@Override
-	public void readFromNBT(NBTTagCompound compound) {
-		this.inventory.deserializeNBT(compound.getCompoundTag("Inventory"));
-		if (compound.hasKey("CustomName")) {
-			this.customName = compound.getString("CustomName");
-		}
-		super.readFromNBT(compound);
-	}
+    @Override
+    public void readFromNBT(NBTTagCompound compound) {
+        this.inventory.deserializeNBT(compound.getCompoundTag("Inventory"));
+        if (compound.hasKey("CustomName")) {
+            this.customName = compound.getString("CustomName");
+        }
+        super.readFromNBT(compound);
+    }
 
-	@Override
-	public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-		compound.setTag("Inventory", this.inventory.serializeNBT());
-		if (this.hasCustomName()) {
-			compound.setString("CustomName", this.customName);
-		}
-		return super.writeToNBT(compound);
-	}
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound compound) {
+        compound.setTag("Inventory", this.inventory.serializeNBT());
+        if (this.hasCustomName()) {
+            compound.setString("CustomName", this.customName);
+        }
+        return super.writeToNBT(compound);
+    }
 
-	@Override
-	public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
-		return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY;
-	}
+    @Override
+    public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY;
+    }
 
-	@Override
-	public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
-		return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
-	}
+    @Override
+    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
+    }
 
-	public void setUser(EntityPlayer user, EnumHand hand) {
-		this.user = user;
-		this.hand = hand;
-	}
+    public void setUser(EntityPlayer user, EnumHand hand) {
+        this.user = user;
+        this.hand = hand;
+    }
 
-	public EnumHand getHand() {
-		return hand;
-	}
+    public EnumHand getHand() {
+        return hand;
+    }
 
-	public IMessage init() {
-		ItemStack creditCard = user.getHeldItem(this.hand);
-		NBTTagCompound nbt = creditCard.getTagCompound();
+    public IMessage init() {
+        ItemStack creditCard = user.getHeldItem(this.hand);
+        NBTTagCompound nbt = creditCard.getTagCompound();
 
-		if (nbt != null && nbt.hasKey("OwnerUUID")) {
-			if (nbt.hasKey("PIN")) {
-				String ownerName = nbt.getString("OwnerName");
-				return new AtmMovingTextMessage("msg.atm.login", (short) 2, ownerName);
-			} else {
-				return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
-			}
-		} else {
-			return new AtmMovingTextMessage("msg.atm.not_signed", (short) 0);
-		}
-	}
+        if (nbt != null && nbt.hasKey("OwnerUUID")) {
+            if (nbt.hasKey("PIN")) {
+                String ownerName = nbt.getString("OwnerName");
+                return new AtmMovingTextMessage("msg.atm.login", (short) 2, ownerName);
+            } else {
+                return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
+            }
+        } else {
+            return new AtmMovingTextMessage("msg.atm.not_signed", (short) 0);
+        }
+    }
 
-	public String getCustomName() {
-		return customName;
-	}
+    public String getCustomName() {
+        return customName;
+    }
 
-	public void setCustomName(String customName) {
-		this.customName = customName;
-	}
+    public void setCustomName(String customName) {
+        this.customName = customName;
+    }
 
-	public boolean hasCustomName() {
-		return customName != null && customName.length() > 0;
-	}
+    public boolean hasCustomName() {
+        return customName != null && customName.length() > 0;
+    }
 }

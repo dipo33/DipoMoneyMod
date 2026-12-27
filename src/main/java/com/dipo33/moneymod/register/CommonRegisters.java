@@ -13,13 +13,13 @@ import com.dipo33.moneymod.utils.Reference;
 
 public class CommonRegisters {
 
-	public static void registerHandlers() {
-		NetworkRegistry.INSTANCE.registerGuiHandler(MoneyMod.instance, new GuiHandler());
-		MinecraftForge.EVENT_BUS.register(new CapabilityHandler());
-		MinecraftForge.EVENT_BUS.register(new EventHandlerDipo());
-	}
-	
-	public static void registerTileEntities() {
-		GameRegistry.registerTileEntity(TileEntityATM.class, new ResourceLocation(Reference.MODID, "atm"));
-	}
+    public static void registerHandlers() {
+        NetworkRegistry.INSTANCE.registerGuiHandler(MoneyMod.instance, new GuiHandler());
+        MinecraftForge.EVENT_BUS.register(new CapabilityHandler());
+        MinecraftForge.EVENT_BUS.register(new EventHandlerDipo());
+    }
+
+    public static void registerTileEntities() {
+        GameRegistry.registerTileEntity(TileEntityATM.class, new ResourceLocation(Reference.MODID, "atm"));
+    }
 }

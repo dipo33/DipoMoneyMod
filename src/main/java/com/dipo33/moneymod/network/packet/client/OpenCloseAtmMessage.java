@@ -12,41 +12,41 @@ import com.dipo33.moneymod.utils.Location;
 
 public class OpenCloseAtmMessage implements IMessage {
 
-	private boolean isAtmOpenable;
-	private Location loc;
+    private boolean isAtmOpenable;
+    private Location loc;
 
-	public OpenCloseAtmMessage() {
-	}
+    public OpenCloseAtmMessage() {
+    }
 
-	public OpenCloseAtmMessage(boolean isAtmOpened, int x, int y, int z) {
-		this.isAtmOpenable = isAtmOpened;
-		this.loc = new Location(null, x, y, z);
-	}
+    public OpenCloseAtmMessage(boolean isAtmOpened, int x, int y, int z) {
+        this.isAtmOpenable = isAtmOpened;
+        this.loc = new Location(null, x, y, z);
+    }
 
-	@Override
-	public void fromBytes(ByteBuf buffer) {
-		isAtmOpenable = ByteBufferUtils.readBooleanFromBuffer(buffer);
-		loc = ByteBufferUtils.readLocationFromBuffer(buffer);
-	}
+    @Override
+    public void fromBytes(ByteBuf buffer) {
+        isAtmOpenable = ByteBufferUtils.readBooleanFromBuffer(buffer);
+        loc = ByteBufferUtils.readLocationFromBuffer(buffer);
+    }
 
-	@Override
-	public void toBytes(ByteBuf buffer) {
-		ByteBufferUtils.writeBooleanToBuffer(buffer, isAtmOpenable);
-		ByteBufferUtils.writeLocationToBuffer(buffer, loc);
-	}
+    @Override
+    public void toBytes(ByteBuf buffer) {
+        ByteBufferUtils.writeBooleanToBuffer(buffer, isAtmOpenable);
+        ByteBufferUtils.writeLocationToBuffer(buffer, loc);
+    }
 
-	public static class Handler extends AbstractClientMessageHandler<OpenCloseAtmMessage> {
-		@Override
-		public IMessage handleClientMessage(EntityPlayer player, OpenCloseAtmMessage message, MessageContext ctx) {
-			System.out.println("Is ATM openable ? " + message.isAtmOpenable);
-			System.out.println("X: " + message.loc.getX());
-			System.out.println("Y: " + message.loc.getY());
-			System.out.println("Z: " + message.loc.getZ());
-			TileEntityATM atm = (TileEntityATM) Minecraft.getMinecraft().world
-					.getTileEntity(new BlockPos(message.loc.getX(), message.loc.getY(), message.loc.getZ()));
-			atm.openable = message.isAtmOpenable;
+    public static class Handler extends AbstractClientMessageHandler<OpenCloseAtmMessage> {
+        @Override
+        public IMessage handleClientMessage(EntityPlayer player, OpenCloseAtmMessage message, MessageContext ctx) {
+            System.out.println("Is ATM openable ? " + message.isAtmOpenable);
+            System.out.println("X: " + message.loc.getX());
+            System.out.println("Y: " + message.loc.getY());
+            System.out.println("Z: " + message.loc.getZ());
+            TileEntityATM atm = (TileEntityATM) Minecraft.getMinecraft().world
+                    .getTileEntity(new BlockPos(message.loc.getX(), message.loc.getY(), message.loc.getZ()));
+            atm.openable = message.isAtmOpenable;
 
-			return null;
-		}
-	}
+            return null;
+        }
+    }
 }

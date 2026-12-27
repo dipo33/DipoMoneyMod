@@ -9,28 +9,28 @@ import net.minecraftforge.items.ItemStackHandler;
 
 public class WalletProvider implements ICapabilitySerializable<NBTBase> {
 
-	public static final int INV_SIZE = 27;
-	
-	private ItemStackHandler inventory = new ItemStackHandler(INV_SIZE);
+    public static final int INV_SIZE = 27;
 
-	@Override
-	public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
-		return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY;
-	}
+    private ItemStackHandler inventory = new ItemStackHandler(INV_SIZE);
 
-	@Override
-	public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
-		return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
-	}
+    @Override
+    public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY;
+    }
 
-	@Override
-	public NBTBase serializeNBT() {
-		return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.getStorage().writeNBT(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.inventory, null);
-	}
+    @Override
+    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
+    }
 
-	@Override
-	public void deserializeNBT(NBTBase nbt) {
-		CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.getStorage().readNBT(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.inventory, null, nbt);
-	}
+    @Override
+    public NBTBase serializeNBT() {
+        return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.getStorage().writeNBT(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.inventory, null);
+    }
+
+    @Override
+    public void deserializeNBT(NBTBase nbt) {
+        CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.getStorage().readNBT(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.inventory, null, nbt);
+    }
 
 }

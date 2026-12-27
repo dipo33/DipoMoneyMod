@@ -17,37 +17,37 @@ import com.dipo33.moneymod.utils.Reference;
 @Mod.EventBusSubscriber(modid = Reference.MODID)
 public class RegistryHandler {
 
-	@SubscribeEvent
-	public static void onItemRegister(RegistryEvent.Register<Item> event) {
-		event.getRegistry().registerAll(MoneyItems.ITEMS.toArray(new Item[0]));
-	}
+    @SubscribeEvent
+    public static void onItemRegister(RegistryEvent.Register<Item> event) {
+        event.getRegistry().registerAll(MoneyItems.ITEMS.toArray(new Item[0]));
+    }
 
-	@SubscribeEvent
-	public static void onBlockRegister(RegistryEvent.Register<Block> event) {
-		event.getRegistry().registerAll(MoneyBlocks.BLOCKS.toArray(new Block[0]));
-	}
+    @SubscribeEvent
+    public static void onBlockRegister(RegistryEvent.Register<Block> event) {
+        event.getRegistry().registerAll(MoneyBlocks.BLOCKS.toArray(new Block[0]));
+    }
 
-	@SubscribeEvent
-	public static void onModelRegister(ModelRegistryEvent event) {
-		for (Item item : MoneyItems.ITEMS) {
-			if (item instanceof IHasModel) {
-				((IHasModel) item).registerModels();
-			}
-		}
+    @SubscribeEvent
+    public static void onModelRegister(ModelRegistryEvent event) {
+        for (Item item : MoneyItems.ITEMS) {
+            if (item instanceof IHasModel) {
+                ((IHasModel) item).registerModels();
+            }
+        }
 
-		for (Block block : MoneyBlocks.BLOCKS) {
-			if (block instanceof IHasModel) {
-				((IHasModel) block).registerModels();
-			}
-		}
-	}
+        for (Block block : MoneyBlocks.BLOCKS) {
+            if (block instanceof IHasModel) {
+                ((IHasModel) block).registerModels();
+            }
+        }
+    }
 
-	@SubscribeEvent
-	public static void onVillagerRegister(final RegistryEvent.Register<VillagerProfession> event) {
-		final IForgeRegistry<VillagerProfession> registry = event.getRegistry();
+    @SubscribeEvent
+    public static void onVillagerRegister(final RegistryEvent.Register<VillagerProfession> event) {
+        final IForgeRegistry<VillagerProfession> registry = event.getRegistry();
 
-		if (Config.allowVillager)
-			registry.register(new VillagerProfession(Reference.MODID + ":exchanger", Reference.MODID + ":textures/entity/exchanger.png",
-					Reference.MODID + ":textures/entity/exchanger.png"));
-	}
+        if (Config.allowVillager)
+            registry.register(new VillagerProfession(Reference.MODID + ":exchanger", Reference.MODID + ":textures/entity/exchanger.png",
+                    Reference.MODID + ":textures/entity/exchanger.png"));
+    }
 }

@@ -12,43 +12,43 @@ import com.dipo33.moneymod.tileentity.TileEntityATM;
 
 public class DepositMessage implements IMessage {
 
-	private int x, y, z;
+    private int x, y, z;
 
-	public DepositMessage(int x, int y, int z) {
-		this.x = x;
-		this.y = y;
-		this.z = z;
-	}
+    public DepositMessage(int x, int y, int z) {
+        this.x = x;
+        this.y = y;
+        this.z = z;
+    }
 
-	public DepositMessage() {
-	}
+    public DepositMessage() {
+    }
 
-	@Override
-	public void fromBytes(ByteBuf buffer) {
-		this.x = buffer.readInt();
-		this.y = buffer.readInt();
-		this.z = buffer.readInt();
-	}
+    @Override
+    public void fromBytes(ByteBuf buffer) {
+        this.x = buffer.readInt();
+        this.y = buffer.readInt();
+        this.z = buffer.readInt();
+    }
 
-	@Override
-	public void toBytes(ByteBuf buffer) {
-		buffer.writeInt(this.x);
-		buffer.writeInt(this.y);
-		buffer.writeInt(this.z);
-	}
+    @Override
+    public void toBytes(ByteBuf buffer) {
+        buffer.writeInt(this.x);
+        buffer.writeInt(this.y);
+        buffer.writeInt(this.z);
+    }
 
-	public static class Handler extends AbstractServerMessageHandler<DepositMessage> {
-		@Override
-		public IMessage handleServerMessage(EntityPlayer player, DepositMessage message, MessageContext ctx) {
-			TileEntityATM atm = (TileEntityATM) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
-			NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
+    public static class Handler extends AbstractServerMessageHandler<DepositMessage> {
+        @Override
+        public IMessage handleServerMessage(EntityPlayer player, DepositMessage message, MessageContext ctx) {
+            TileEntityATM atm = (TileEntityATM) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
+            NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
 
-			int balance = MoneyMod.db.getInteger("Players", nbt.getString("OwnerUUID") + ".Balance");
+            int balance = MoneyMod.db.getInteger("Players", nbt.getString("OwnerUUID") + ".Balance");
 
-			balance += atm.depositMoney(player);
-			MoneyMod.db.set("Players", nbt.getString("OwnerUUID") + ".Balance", balance);
+            balance += atm.depositMoney(player);
+            MoneyMod.db.set("Players", nbt.getString("OwnerUUID") + ".Balance", balance);
 
-			return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, balance);
-		}
-	}
+            return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, balance);
+        }
+    }
 }

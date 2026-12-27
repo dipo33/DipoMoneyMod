@@ -7,12 +7,12 @@ import com.dipo33.moneymod.utils.Utils;
 
 public class SlotWallet extends SlotItemHandler {
 
-	public SlotWallet(IItemHandler inventory, int i, int x, int y) {
-		super(inventory, i, x, y);
-	}
+    public SlotWallet(IItemHandler inventory, int i, int x, int y) {
+        super(inventory, i, x, y);
+    }
 
-	@Override
-	public boolean isItemValid(ItemStack stack) {
-		return Utils.isItemMoney(stack);
-	}
+    @Override
+    public boolean isItemValid(ItemStack stack) {
+        return Utils.isItemMoney(stack);
+    }
 }
