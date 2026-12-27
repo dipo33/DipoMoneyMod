@@ -4,12 +4,12 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '3.+', changing: true
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
     }
 }
 // Branches share a working tree, so build output is kept per Minecraft version.
 // Must be set before the plugins are applied.
-buildDir = file('build/1.16')
+buildDir = file('build/1.16.5')
 
 apply plugin: 'net.minecraftforge.gradle'
 // Only edit below this line, the above code adds and enables the necessary things for Forge to be setup.
@@ -37,7 +37,7 @@ minecraft {
     // These can be tweaked, removed, or duplicated as needed.
     runs {
         client {
-            workingDirectory project.file('run/1.16/client')
+            workingDirectory project.file('run/1.16.5/client')
 
             // Recommended logging data for a userdev environment
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
@@ -53,7 +53,7 @@ minecraft {
         }
 
         server {
-            workingDirectory project.file('run/1.16/server')
+            workingDirectory project.file('run/1.16.5/server')
 
             // Recommended logging data for a userdev environment
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
@@ -69,7 +69,7 @@ minecraft {
         }
 
         data {
-            workingDirectory project.file('run/1.16/data')
+            workingDirectory project.file('run/1.16.5/data')
 
             // Recommended logging data for a userdev environment
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
