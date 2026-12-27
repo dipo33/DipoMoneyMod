@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { } }:
 
 let
-  # ForgeGradle 3 on Gradle 4.9 only works on Java 8.
+  # ForgeGradle 3 on Gradle 4.10.3 only works on Java 8.
   jdk = pkgs.jdk8;
 
   # Native libraries needed by the Minecraft client (runClient).
