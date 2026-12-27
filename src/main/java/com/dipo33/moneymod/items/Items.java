@@ -1,4 +1,4 @@
-package sk.dipo.money.items;
+package com.dipo33.moneymod.items;
 
 import net.minecraft.item.Item;
 

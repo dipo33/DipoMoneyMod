@@ -1,4 +1,4 @@
-package sk.dipo.money;
+package com.dipo33.moneymod;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -13,8 +13,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import sk.dipo.money.items.Items;
-import sk.dipo.money.utils.Reference;
+import com.dipo33.moneymod.items.Items;
+import com.dipo33.moneymod.utils.Reference;
 
 @Mod(Reference.MODID)
 public class MoneyMod {
