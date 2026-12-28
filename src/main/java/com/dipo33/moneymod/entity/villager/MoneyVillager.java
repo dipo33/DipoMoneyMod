@@ -1,8 +1,8 @@
 package com.dipo33.moneymod.entity.villager;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.util.MoneyUtils;
-import com.dipo33.moneymod.util.Reference;
 import net.minecraft.entity.IMerchant;
 import net.minecraft.entity.passive.EntityVillager.ITradeList;
 import net.minecraft.init.Items;
@@ -15,7 +15,7 @@ import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfessio
 
 import java.util.Random;
 
-@ObjectHolder(Reference.MODID)
+@ObjectHolder(MoneyMod.MOD_ID)
 public class MoneyVillager {
     public final static VillagerProfession exchanger = null;
 

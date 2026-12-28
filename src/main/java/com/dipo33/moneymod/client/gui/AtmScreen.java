@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.client.gui;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.client.gui.widget.AtmButton;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.network.ModPacketHandler;
@@ -10,7 +11,6 @@ import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
 import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
 import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import com.dipo33.moneymod.util.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -25,7 +25,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
 
     private int posX, posY, posZ;
 
-    private static final ResourceLocation atmGuiTexture = new ResourceLocation(Reference.MODID, "textures/gui/container/atm.png");
+    private static final ResourceLocation atmGuiTexture = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
     private final AtmTileEntity atm;
     // private final IItemHandler inventoryATM;

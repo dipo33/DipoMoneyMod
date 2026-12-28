@@ -2,12 +2,13 @@ package com.dipo33.moneymod.network.message.client;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+
+import javax.annotation.Nullable;
 
 public abstract class AbstractClientMessageHandler<T extends IMessage> implements IMessageHandler<T, IMessage> {
 

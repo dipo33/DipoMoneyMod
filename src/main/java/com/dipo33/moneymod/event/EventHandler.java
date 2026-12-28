@@ -1,9 +1,9 @@
 package com.dipo33.moneymod.event;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.util.MoneyUtils;
-import com.dipo33.moneymod.util.Reference;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
@@ -46,7 +46,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.ArrayList;
 
-@Mod.EventBusSubscriber(modid = Reference.MODID)
+@Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)

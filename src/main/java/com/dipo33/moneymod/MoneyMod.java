@@ -1,7 +1,6 @@
 package com.dipo33.moneymod;
 
 import com.dipo33.moneymod.proxy.CommonProxy;
-import com.dipo33.moneymod.util.Reference;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.Mod.Instance;
@@ -9,13 +8,20 @@ import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
-@Mod(modid = Reference.MODID, name = Reference.NAME, version = Reference.VERSION, updateJSON = Reference.UPDATE_JSON)
+@Mod(modid = MoneyMod.MOD_ID, name = MoneyMod.MOD_NAME, version = MoneyMod.VERSION, updateJSON = MoneyMod.UPDATE_JSON)
 public class MoneyMod {
 
-    @SidedProxy(serverSide = Reference.PROXY_COMMON, clientSide = Reference.PROXY_CLIENT)
+    public static final String MOD_ID = "dipomoneymod";
+    public static final String MOD_NAME = "Dipo's Money Mod";
+    public static final String VERSION = Tags.VERSION;
+    public static final String UPDATE_JSON = "https://dipo33.com/minecraft/dipomoneymod/update.json";
+    public static final String CLIENT_PROXY = "com.dipo33.moneymod.proxy.ClientProxy";
+    public static final String SERVER_PROXY = "com.dipo33.moneymod.proxy.CommonProxy";
+
+    @SidedProxy(clientSide = CLIENT_PROXY, serverSide = SERVER_PROXY)
     public static CommonProxy proxy;
 
-    @Instance(Reference.MODID)
+    @Instance(MOD_ID)
     public static MoneyMod instance;
 
     @EventHandler
