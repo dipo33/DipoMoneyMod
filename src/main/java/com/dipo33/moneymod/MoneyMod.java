@@ -12,12 +12,6 @@ import net.minecraftforge.fml.common.Mod;
 @Mod(Reference.MODID)
 public class MoneyMod {
 
-    public static MoneyMod instance;
-
-    public MoneyMod() {
-        instance = this;
-    }
-
     @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
     public static class RegistryEvents {
 
