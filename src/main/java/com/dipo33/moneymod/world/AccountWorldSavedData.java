@@ -269,6 +269,8 @@ public class AccountWorldSavedData extends WorldSavedData {
                 final AccountWorldSavedData data = new AccountWorldSavedData();
                 data.read(CompressedStreamTools.readCompressed(in).getCompound("data"));
                 return data;
+            } catch (IOException | RuntimeException e) {
+                throw new IOException("Could not read " + file, e);
             }
         }
 

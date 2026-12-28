@@ -1,5 +1,17 @@
 package com.dipo33.moneymod;
 
+import com.dipo33.moneymod.capability.CapabilityHandler;
+import com.dipo33.moneymod.capability.CreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.storage.CreditCardStorage;
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.init.ModContainerTypes;
+import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.init.ModPOITypes;
+import com.dipo33.moneymod.init.ModTileEntityTypes;
+import com.dipo33.moneymod.init.ModVillagerProfessions;
+import com.dipo33.moneymod.network.ModPacketHandler;
 import net.minecraft.village.PointOfInterestType;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.CapabilityManager;
@@ -9,20 +21,10 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import com.dipo33.moneymod.capability.CapabilityHandler;
-import com.dipo33.moneymod.capability.CreditCardInfo;
-import com.dipo33.moneymod.capability.ICreditCardInfo;
-import com.dipo33.moneymod.capability.storage.CreditCardStorage;
-import com.dipo33.moneymod.config.MoneyConfig;
-import com.dipo33.moneymod.init.*;
-import com.dipo33.moneymod.network.ModPacketHandler;
 
 @Mod(MoneyMod.MODID)
 public class MoneyMod {
     public static final String MODID = "dipomoneymod";
-    private static final Logger LOGGER = LogManager.getLogger();
     public static MoneyMod instance;
 
     public MoneyMod() {
@@ -46,14 +48,10 @@ public class MoneyMod {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-        LOGGER.info("Pre-Init Started");
-
         PointOfInterestType.registerBlockStates(ModPOITypes.ATM.get());
 
         CapabilityManager.INSTANCE.register(ICreditCardInfo.class, new CreditCardStorage(), CreditCardInfo::new);
 
         ModPacketHandler.registerMessages();
-
-        LOGGER.info("Pre-Init Finished");
     }
 }
