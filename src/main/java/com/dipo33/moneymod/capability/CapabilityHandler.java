@@ -10,11 +10,11 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = MoneyMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class CapabilityHandler {
-    public static final ResourceLocation WALLET_CAP = new ResourceLocation(MoneyMod.MODID, "wallet");
-    public static final ResourceLocation CREDIT_CARD_CAP = new ResourceLocation(MoneyMod.MODID, "credit_card");
-    public static final ResourceLocation BANK_ACCOUNT_CAP = new ResourceLocation(MoneyMod.MODID, "bank_account");
+    public static final ResourceLocation WALLET_CAP = new ResourceLocation(MoneyMod.MOD_ID, "wallet");
+    public static final ResourceLocation CREDIT_CARD_CAP = new ResourceLocation(MoneyMod.MOD_ID, "credit_card");
+    public static final ResourceLocation BANK_ACCOUNT_CAP = new ResourceLocation(MoneyMod.MOD_ID, "bank_account");
 
     @SubscribeEvent
     public static void attachCapabilityStack(AttachCapabilitiesEvent<ItemStack> event) {

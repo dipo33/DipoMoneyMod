@@ -11,7 +11,7 @@ import net.minecraftforge.common.data.ForgeBlockTagsProvider;
 public class ModItemTagsProvider extends ItemTagsProvider {
 
     public ModItemTagsProvider(DataGenerator generator, ForgeBlockTagsProvider blockTags, ExistingFileHelper existingFileHelper) {
-        super(generator, blockTags, MoneyMod.MODID, existingFileHelper);
+        super(generator, blockTags, MoneyMod.MOD_ID, existingFileHelper);
     }
 
     @Override

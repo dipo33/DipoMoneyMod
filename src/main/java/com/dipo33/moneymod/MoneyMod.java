@@ -20,9 +20,9 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
-@Mod(MoneyMod.MODID)
+@Mod(MoneyMod.MOD_ID)
 public class MoneyMod {
-    public static final String MODID = "dipomoneymod";
+    public static final String MOD_ID = "dipomoneymod";
 
     public MoneyMod() {
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();

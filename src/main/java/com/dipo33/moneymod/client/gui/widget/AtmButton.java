@@ -13,7 +13,7 @@ import net.minecraft.util.text.StringTextComponent;
 
 public class AtmButton extends Button {
 
-    private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(MoneyMod.MODID,
+    private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(MoneyMod.MOD_ID,
         "textures/gui/container/atm.png");
 
     private final int offset;

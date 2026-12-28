@@ -14,7 +14,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import java.util.HashMap;
 import java.util.Map;
 
-@Mod.EventBusSubscriber(modid = MoneyMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class MoneyConfig {
 
     public static final ClientConfig CLIENT;
@@ -155,21 +155,21 @@ public class MoneyConfig {
         public ClientConfig(ForgeConfigSpec.Builder builder) {
             doMobsDropMoney = builder
                 .comment("Should mobs drop money when killed")
-                .translation(MoneyMod.MODID + ".config." + "doMobsDropMoney")
+                .translation(MoneyMod.MOD_ID + ".config." + "doMobsDropMoney")
                 .define("doMobsDropMoney", true);
 
             builder.push("Villager Exchanger");
             allowVillager = builder
                 .comment("Is Exchanger Villager allowed")
-                .translation(MoneyMod.MODID + ".config." + "allowVillager")
+                .translation(MoneyMod.MOD_ID + ".config." + "allowVillager")
                 .define("allowVillager", true);
             emeraldValue = builder
                 .comment("Value of one emerald in cents")
-                .translation(MoneyMod.MODID + ".config." + "emeraldValue")
+                .translation(MoneyMod.MOD_ID + ".config." + "emeraldValue")
                 .defineInRange("emeraldValue", 500, 0, 3200000);
             goldValue = builder
                 .comment("Value of one gold ingot in cents")
-                .translation(MoneyMod.MODID + ".config." + "goldValue")
+                .translation(MoneyMod.MOD_ID + ".config." + "goldValue")
                 .defineInRange("goldValue", 100, 0, 3200000);
             builder.pop();
 
@@ -179,11 +179,11 @@ public class MoneyConfig {
                 builder.push(name);
                 ForgeConfigSpec.IntValue min = builder
                     .comment("Minimal money drop of " + name)
-                    .translation(MoneyMod.MODID + ".config." + name)
+                    .translation(MoneyMod.MOD_ID + ".config." + name)
                     .defineInRange(name + "Min", v.getA(), 0, 3200000);
                 ForgeConfigSpec.IntValue max = builder
                     .comment("Maximal money drop of " + name)
-                    .translation(MoneyMod.MODID + ".config." + name)
+                    .translation(MoneyMod.MOD_ID + ".config." + name)
                     .defineInRange(name + "Max", v.getB(), 0, 3200000);
                 this.ENTITIES.put(k, new Tuple<>(min, max));
                 builder.pop();
@@ -197,11 +197,11 @@ public class MoneyConfig {
                     builder.push(name);
                     ForgeConfigSpec.IntValue min = builder
                         .comment("Minimal money drop of " + typeStr + " of size " + slimeSize)
-                        .translation(MoneyMod.MODID + ".config." + typeStr + "_" + name)
+                        .translation(MoneyMod.MOD_ID + ".config." + typeStr + "_" + name)
                         .defineInRange(typeStr + "_" + name + "_Min", integerTuple.getA(), 0, 3200000);
                     ForgeConfigSpec.IntValue max = builder
                         .comment("Maximal money drop of " + typeStr + " of size " + slimeSize)
-                        .translation(MoneyMod.MODID + ".config." + typeStr + "_" + name)
+                        .translation(MoneyMod.MOD_ID + ".config." + typeStr + "_" + name)
                         .defineInRange(typeStr + "_" + name + "_Max", integerTuple.getB(), 0, 3200000);
                     slimes.put(slimeSize, new Tuple<>(min, max));
                     builder.pop();
