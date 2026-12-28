@@ -22,10 +22,6 @@ public class MoneyMod {
 
     public static CreativeTabs moneyTab = new ModItemGroups();
 
-    public MoneyMod() {
-        instance = this;
-    }
-
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         proxy.preInit(event);
