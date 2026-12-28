@@ -1,9 +1,13 @@
 package com.dipo33.moneymod.event;
 
-import java.util.ArrayList;
-
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.util.ItemUtils;
+import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
 import net.minecraft.entity.item.EntityItem;
@@ -22,14 +26,10 @@ import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.world.WorldEvent;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.config.MoneyConfig;
-import com.dipo33.moneymod.database.Database;
-import com.dipo33.moneymod.init.ModItems;
-import com.dipo33.moneymod.util.MoneyUtils;
+
+import java.util.ArrayList;
 
 public class EventHandler {
 
@@ -113,27 +113,19 @@ public class EventHandler {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
-    public void onPlayerJoin(EntityJoinWorldEvent event) {
-        if (event.world.isRemote)
-            return;
-        if (!(event.entity instanceof EntityPlayer))
-            return;
-
-        EntityPlayer player = (EntityPlayer) event.entity;
-
-        if (!MoneyMod.db.exists("Players", player.getUniqueID().toString() + ".Balance")) {
-            MoneyMod.db.set("Players", player.getUniqueID().toString() + ".Balance", 50000);
-            player.inventory.addItemStackToInventory(new ItemStack(ModItems.creditCard));
+    @SubscribeEvent
+    public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        final EntityPlayer player = event.player;
+        if (AccountWorldSavedData.get(player.worldObj).createAccount(player.getUniqueID(), player.getGameProfile().getName())) {
+            ItemUtils.giveItemToPlayer(player, new ItemStack(ModItems.creditCard));
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
+    @SubscribeEvent
     public void onWorldLoad(WorldEvent.Load event) {
-        if (event.world.isRemote)
+        // The overworld loads first, and the accounts are shared by all dimensions.
+        if (event.world.isRemote || event.world.provider.dimensionId != 0)
             return;
-        System.out.println("CreateIt");
-        MoneyMod.db = new Database("dipomoney");
-        MoneyMod.db.put("Players");
+        AccountWorldSavedData.Migration.run(event.world);
     }
 }

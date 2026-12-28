@@ -1,8 +1,8 @@
 package com.dipo33.moneymod;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-
+import com.dipo33.moneymod.init.ModItemGroups;
+import com.dipo33.moneymod.proxy.CommonProxy;
+import com.dipo33.moneymod.util.Reference;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
 import cpw.mods.fml.common.Mod.Instance;
@@ -10,10 +10,8 @@ import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import net.minecraft.creativetab.CreativeTabs;
-import com.dipo33.moneymod.database.Database;
-import com.dipo33.moneymod.init.ModItemGroups;
-import com.dipo33.moneymod.proxy.CommonProxy;
-import com.dipo33.moneymod.util.Reference;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 @Mod(modid = Reference.MODID, name = Reference.MOD_NAME, version = Reference.VERSION)
 public class MoneyMod {
@@ -25,8 +23,6 @@ public class MoneyMod {
     public static CommonProxy proxy;
 
     public static final Logger LOGGER = LogManager.getLogger(Reference.MODID);
-
-    public static Database db;
 
     public static CreativeTabs moneyTab = new ModItemGroups();
 

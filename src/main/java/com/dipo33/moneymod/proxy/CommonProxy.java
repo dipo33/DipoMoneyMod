@@ -1,11 +1,5 @@
 package com.dipo33.moneymod.proxy;
 
-import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
-import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.event.FMLServerStartingEvent;
-import cpw.mods.fml.common.network.simpleimpl.MessageContext;
-import net.minecraft.entity.player.EntityPlayer;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.init.ModBlocks;
@@ -14,6 +8,12 @@ import com.dipo33.moneymod.init.ModOreDictionary;
 import com.dipo33.moneymod.init.ModRecipes;
 import com.dipo33.moneymod.init.ModRegistration;
 import com.dipo33.moneymod.network.ModPacketHandler;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import net.minecraft.entity.player.EntityPlayer;
 
 public class CommonProxy {
 
@@ -31,7 +31,6 @@ public class CommonProxy {
         if (MoneyConfig.allowVillager)
             ModRegistration.registerVillagers();
         ModRegistration.registerHandlers();
-        ModRegistration.registerEventHandlers();
         ModRegistration.registerTileEntities();
         MoneyMod.LOGGER.info("FMLInitializationEvent on Server side");
     }

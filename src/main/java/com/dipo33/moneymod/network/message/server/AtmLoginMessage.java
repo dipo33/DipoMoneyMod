@@ -1,14 +1,14 @@
 package com.dipo33.moneymod.network.message.server;
 
+import com.dipo33.moneymod.item.CreditCardData;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 public class AtmLoginMessage implements IMessage {
 
@@ -44,10 +44,11 @@ public class AtmLoginMessage implements IMessage {
     public static class Handler extends AbstractServerMessageHandler<AtmLoginMessage> {
         @Override
         public IMessage handleServerMessage(EntityPlayer player, AtmLoginMessage message, MessageContext ctx) {
+            CreditCardData card = CreditCardData.get(player.getHeldItem());
+            AccountWorldSavedData data = AccountWorldSavedData.get(player.worldObj);
 
-            NBTTagCompound nbt = player.getHeldItem().getTagCompound();
-            if (nbt.getString("PIN").equalsIgnoreCase(message.PIN))
-                return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, MoneyMod.db.getInteger("Players", player.getUniqueID().toString() + ".Balance"));
+            if (message.PIN.equals(data.getCardPIN(card.getCardNumber())))
+                return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, data.getBalance(card.getOwner()));
             else {
                 AtmTileEntity atm = (AtmTileEntity) player.worldObj.getTileEntity(message.x, message.y, message.z);
                 atm.attempts--;

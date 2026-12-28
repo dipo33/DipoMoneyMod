@@ -1,13 +1,13 @@
 package com.dipo33.moneymod.network.message.server;
 
+import com.dipo33.moneymod.item.CreditCardData;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 public class AtmDepositMessage implements IMessage {
 
@@ -39,15 +39,13 @@ public class AtmDepositMessage implements IMessage {
     public static class Handler extends AbstractServerMessageHandler<AtmDepositMessage> {
         @Override
         public IMessage handleServerMessage(EntityPlayer player, AtmDepositMessage message, MessageContext ctx) {
-            NBTTagCompound nbt = player.getHeldItem().getTagCompound();
-
-            int balance = MoneyMod.db.getInteger("Players", nbt.getString("OwnerUUID") + ".Balance");
+            CreditCardData card = CreditCardData.get(player.getHeldItem());
+            AccountWorldSavedData data = AccountWorldSavedData.get(player.worldObj);
             AtmTileEntity atm = (AtmTileEntity) player.worldObj.getTileEntity(message.x, message.y, message.z);
 
-            balance += atm.depositMoney(player);
-            MoneyMod.db.set("Players", nbt.getString("OwnerUUID") + ".Balance", balance);
+            data.deposit(card.getOwner(), atm.depositMoney(player));
 
-            return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, balance);
+            return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, data.getBalance(card.getOwner()));
         }
     }
 }

@@ -1,5 +1,11 @@
 package com.dipo33.moneymod.tileentity;
 
+import com.dipo33.moneymod.item.CreditCardData;
+import com.dipo33.moneymod.migration.LegacyCreditCard;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -9,15 +15,12 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.network.play.server.S2FPacketSetSlot;
 import net.minecraft.tileentity.TileEntity;
-import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.util.MoneyUtils;
 
 public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
-    private static final int[] SLOTS_TOP = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 };
-    private static final int[] SLOTS_SIDE = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 };
-    private static final int[] SLOTS_BOTTOM = { 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 };
+    private static final int[] SLOTS_TOP = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
+    private static final int[] SLOTS_SIDE = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
+    private static final int[] SLOTS_BOTTOM = {18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35};
 
     public static final int INV_SIZE = 36;
     private ItemStack[] inventory = new ItemStack[INV_SIZE];
@@ -204,17 +207,18 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
     public void setUser(EntityPlayer user) {
         this.user = user;
         ItemStack creditCard = user.getHeldItem();
-        NBTTagCompound nbt = creditCard.getTagCompound();
+        LegacyCreditCard.upgrade(creditCard, user.worldObj);
 
-        if (nbt != null && nbt.hasKey("OwnerUUID")) {
-            if (nbt.hasKey("PIN")) {
-                String ownerName = nbt.getString("OwnerName");
-                ModPacketHandler.sendTo(new AtmMovingTextMessage("msg.atm.login", (short) 2, ownerName), (EntityPlayerMP) this.user);
-            } else {
-                ModPacketHandler.sendTo(new AtmMovingTextMessage("msg.atm.create_pin", (short) 1), (EntityPlayerMP) this.user);
-            }
-        } else {
-            ModPacketHandler.sendTo(new AtmMovingTextMessage("msg.atm.not_signed", (short) 0), (EntityPlayerMP) this.user);
-        }
+        ModPacketHandler.sendTo(getStartMessage(CreditCardData.get(creditCard)), (EntityPlayerMP) this.user);
+    }
+
+    private AtmMovingTextMessage getStartMessage(CreditCardData card) {
+        if (!card.hasOwner())
+            return new AtmMovingTextMessage("msg.atm.not_signed", (short) 0);
+
+        AccountWorldSavedData data = AccountWorldSavedData.get(user.worldObj);
+        if (data.getCardPIN(card.getCardNumber()) == null)
+            return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
+        return new AtmMovingTextMessage("msg.atm.login", (short) 2, data.getPlayerName(card.getOwner()));
     }
 }
