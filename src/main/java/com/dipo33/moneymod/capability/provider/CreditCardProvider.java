@@ -11,6 +11,8 @@ import net.minecraftforge.common.util.LazyOptional;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+import static com.dipo33.moneymod.util.ForgeInjection.injected;
+
 public class CreditCardProvider implements ICapabilitySerializable<INBT> {
 
     @CapabilityInject(ICreditCardInfo.class)
@@ -33,14 +35,5 @@ public class CreditCardProvider implements ICapabilitySerializable<INBT> {
     @Override
     public void deserializeNBT(INBT nbt) {
         CREDIT_CARD_CAPABILITY.readNBT(this.instance, null, nbt);
-    }
-
-    /**
-     * Placeholder: Forge sets the field through reflection.
-     */
-    @Nonnull
-    @SuppressWarnings("ConstantConditions")
-    private static <T> T injected() {
-        return null;
     }
 }
