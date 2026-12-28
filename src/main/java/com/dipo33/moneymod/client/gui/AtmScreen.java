@@ -1,14 +1,5 @@
 package com.dipo33.moneymod.client.gui;
 
-import org.lwjgl.opengl.GL11;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.util.ResourceLocation;
 import com.dipo33.moneymod.client.gui.widget.AtmButton;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.network.ModPacketHandler;
@@ -19,6 +10,14 @@ import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
 import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.Reference;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
 
 public class AtmScreen extends GuiContainer implements Runnable {
 
@@ -97,7 +96,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         this.fontRendererObj.drawString(this.inventoryATM.hasCustomInventoryName() ? this.inventoryATM.getInventoryName()
-                : I18n.format(this.inventoryATM.getInventoryName(), new Object[0]), 42, 5, 4210752);
+            : I18n.format(this.inventoryATM.getInventoryName(), new Object[0]), 42, 5, 4210752);
         this.fontRendererObj.drawString(translate(this.inventoryPlayer.getInventoryName()), 42, this.ySize - 93, 4210752);
         this.fontRendererObj.drawString(translate("container.atm_in"), 42, 31, 4210752);
         this.fontRendererObj.drawString(translate("container.atm_out"), 42, 81, 4210752);
@@ -153,18 +152,15 @@ public class AtmScreen extends GuiContainer implements Runnable {
 
     private void confirm() {
         if (phase == 0) {
-            System.out.println("Confirmed. Signing...");
             ModPacketHandler.sendToServer(new AtmSignCardMessage());
         } else if (phase == 1) {
             if (PIN.length() != 4)
                 return;
-            System.out.println("Creating PIN code");
             ModPacketHandler.sendToServer(new AtmCreatePinMessage(PIN));
             clear();
         } else if (phase == 2) {
             if (PIN.length() != 4)
                 return;
-            System.out.println("Logging in...");
             ModPacketHandler.sendToServer(new AtmLoginMessage(PIN, this.posX, this.posY, this.posZ));
             clear();
         } else if (phase == 3) {
@@ -175,7 +171,6 @@ public class AtmScreen extends GuiContainer implements Runnable {
     private void decline() {
         if (phase == 0 || phase == 1 || phase == 2) {
             Minecraft.getMinecraft().thePlayer.closeScreen();
-            System.out.println("Closing terminal...");
         } else if (phase == 3) {
             if (withdrawValue == 0)
                 return;
@@ -185,7 +180,6 @@ public class AtmScreen extends GuiContainer implements Runnable {
                 ModPacketHandler.sendToServer(new AtmWithdrawMessage(withdrawValue * 10, this.posX, this.posY, this.posZ));
             else if (dot && dotPos == 2)
                 ModPacketHandler.sendToServer(new AtmWithdrawMessage(withdrawValue, this.posX, this.posY, this.posZ));
-            System.out.println("Withdrawing...");
         }
     }
 
@@ -266,7 +260,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
                         temp += "        " + format(translate(message));
                 }
             } catch (InterruptedException e) {
-                e.printStackTrace();
+                return;
             }
     }
 

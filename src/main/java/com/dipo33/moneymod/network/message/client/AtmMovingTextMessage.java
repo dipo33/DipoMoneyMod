@@ -1,12 +1,12 @@
 package com.dipo33.moneymod.network.message.client;
 
+import com.dipo33.moneymod.client.gui.AtmScreen;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
-import com.dipo33.moneymod.client.gui.AtmScreen;
 
 public class AtmMovingTextMessage implements IMessage {
 
@@ -64,7 +64,6 @@ public class AtmMovingTextMessage implements IMessage {
     public static class Handler extends AbstractClientMessageHandler<AtmMovingTextMessage> {
         @Override
         public IMessage handleClientMessage(EntityPlayer player, AtmMovingTextMessage message, MessageContext ctx) {
-            System.out.println("PRISLA SPRAVA YEEE: " + message.text + " a typ je " + message.type + " a faza je " + message.phase);
             if (Minecraft.getMinecraft().currentScreen instanceof AtmScreen) {
                 ((AtmScreen) Minecraft.getMinecraft().currentScreen).setMessage(message.text);
                 if (message.type == 0)

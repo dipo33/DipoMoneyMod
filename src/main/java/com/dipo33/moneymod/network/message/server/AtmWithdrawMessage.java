@@ -60,8 +60,6 @@ public class AtmWithdrawMessage implements IMessage {
 
                 data.withdraw(card.getOwner(), message.value);
                 return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, data.getBalance(card.getOwner()));
-            } else {
-                System.out.println("NOT ENOUGH MONEY");
             }
             return null;
         }

@@ -236,8 +236,9 @@ public class AccountWorldSavedData extends WorldSavedData {
 
             if (oldFile.exists()) {
                 try {
-                    data.accounts.putAll(load(oldFile));
-                    LOGGER.info("Imported bank accounts from {}", oldFile);
+                    final Map<UUID, PlayerAccount> imported = load(oldFile);
+                    data.accounts.putAll(imported);
+                    LOGGER.info("Imported {} bank accounts from {}", imported.size(), oldFile);
                 } catch (Exception e) {
                     abort(oldFile, e);
                 }
