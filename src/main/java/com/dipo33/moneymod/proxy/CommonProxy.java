@@ -9,7 +9,6 @@ import com.dipo33.moneymod.init.ModRegistration;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import net.minecraft.entity.player.EntityPlayer;
 
@@ -29,9 +28,6 @@ public class CommonProxy {
             ModRegistration.registerVillagers();
         ModRegistration.registerHandlers();
         ModRegistration.registerTileEntities();
-    }
-
-    public void serverStarting(FMLServerStartingEvent event) {
     }
 
     public EntityPlayer getPlayerEntity(MessageContext ctx) {
