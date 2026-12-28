@@ -3,14 +3,25 @@ package com.dipo33.moneymod.init;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 
-public class ModItemGroups extends CreativeTabs {
+import java.util.function.Supplier;
 
-    public ModItemGroups() {
-        super("money_tab");
-    }
+public class ModItemGroups {
 
-    @Override
-    public Item getTabIconItem() {
-        return ModItems.euro2;
+    public static final CreativeTabs MOD_ITEM_GROUP = new ModItemGroup("money_tab",
+        () -> ModItems.euro2);
+
+    public static class ModItemGroup extends CreativeTabs {
+
+        private final Supplier<Item> iconSupplier;
+
+        public ModItemGroup(final String name, final Supplier<Item> iconSupplier) {
+            super(name);
+            this.iconSupplier = iconSupplier;
+        }
+
+        @Override
+        public Item getTabIconItem() {
+            return iconSupplier.get();
+        }
     }
 }
