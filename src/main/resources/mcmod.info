@@ -6,7 +6,6 @@
   "version": "${modVersion}",
   "mcversion": "${minecraftVersion}",
   "url": "https://www.curseforge.com/minecraft/mc-mods/dipos-money-mod",
-  "updateUrl": "",
   "authorList": ["dipo33", "DirtyFaced"],
   "credits": "Thanks to the Forge and FML teams",
   "logoFile": "assets/dipomoneymod/textures/gui/logo.png",
