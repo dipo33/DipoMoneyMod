@@ -37,7 +37,7 @@ public class AtmOpenCloseMessage implements IMessage {
 
     public static class Handler extends AbstractClientMessageHandler<AtmOpenCloseMessage> {
         @Override
-        public IMessage handleClientMessage(EntityPlayer player, AtmOpenCloseMessage message, MessageContext ctx) {
+        protected IMessage handle(EntityPlayer player, AtmOpenCloseMessage message, MessageContext ctx) {
             System.out.println("Is ATM openable ? " + message.isAtmOpenable);
             System.out.println("X: " + message.loc.getX());
             System.out.println("Y: " + message.loc.getY());

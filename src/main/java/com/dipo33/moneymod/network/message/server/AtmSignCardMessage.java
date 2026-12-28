@@ -38,7 +38,7 @@ public class AtmSignCardMessage implements IMessage {
 
     public static class Handler extends AbstractServerMessageHandler<AtmSignCardMessage> {
         @Override
-        public IMessage handleServerMessage(EntityPlayer player, AtmSignCardMessage message, MessageContext ctx) {
+        protected IMessage handle(EntityPlayer player, AtmSignCardMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
             NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
 
