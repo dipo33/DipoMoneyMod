@@ -1,9 +1,9 @@
 package com.dipo33.moneymod.item;
 
-import net.minecraft.item.Item;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.util.IHasModel;
+import net.minecraft.item.Item;
 
 public class MoneyItem extends Item implements IHasModel {
 

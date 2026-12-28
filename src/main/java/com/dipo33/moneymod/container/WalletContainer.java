@@ -1,5 +1,8 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.capability.provider.WalletProvider;
+import com.dipo33.moneymod.container.slot.WalletSlot;
+import com.dipo33.moneymod.init.ModItems;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.ClickType;
@@ -7,9 +10,6 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
-import com.dipo33.moneymod.capability.provider.WalletProvider;
-import com.dipo33.moneymod.container.slot.WalletSlot;
-import com.dipo33.moneymod.init.ModItems;
 
 public class WalletContainer extends Container {
 
@@ -85,7 +85,7 @@ public class WalletContainer extends Container {
     @Override
     public ItemStack slotClick(int slot, int dragType, ClickType clickType, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getHasStack() && !getSlot(slot).getStack().isEmpty()
-                && getSlot(slot).getStack().getItem() == ModItems.wallet) {
+            && getSlot(slot).getStack().getItem() == ModItems.wallet) {
             return ItemStack.EMPTY;
         }
         return super.slotClick(slot, dragType, clickType, player);

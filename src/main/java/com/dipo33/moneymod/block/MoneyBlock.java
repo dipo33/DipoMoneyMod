@@ -1,13 +1,13 @@
 package com.dipo33.moneymod.block;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.util.IHasModel;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 
 public class MoneyBlock extends Block implements IHasModel {
 

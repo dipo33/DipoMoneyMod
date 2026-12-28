@@ -1,9 +1,9 @@
 package com.dipo33.moneymod.container.slot;
 
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
-import com.dipo33.moneymod.util.MoneyUtils;
 
 public class WalletSlot extends SlotItemHandler {
 

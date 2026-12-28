@@ -1,12 +1,5 @@
 package com.dipo33.moneymod.network;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraftforge.fml.common.network.NetworkRegistry;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
-import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
-import net.minecraftforge.fml.relauncher.Side;
 import com.dipo33.moneymod.network.message.client.AbstractClientMessageHandler;
 import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
@@ -16,7 +9,14 @@ import com.dipo33.moneymod.network.message.server.AtmInitMessage;
 import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
 import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
 import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
-import com.dipo33.moneymod.util.Reference;;
+import com.dipo33.moneymod.util.Reference;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraftforge.fml.common.network.NetworkRegistry;
+import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
+import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
+import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
+import net.minecraftforge.fml.relauncher.Side;
 
 public class ModPacketHandler {
     private static byte packetId = 0;
@@ -35,7 +35,7 @@ public class ModPacketHandler {
     }
 
     private static final <REQ extends IMessage, REPLY extends IMessage> void registerMessage(Class<? extends IMessageHandler<REQ, REPLY>> handlerClass,
-            Class<REQ> messageClass) {
+                                                                                             Class<REQ> messageClass) {
         Side side = AbstractClientMessageHandler.class.isAssignableFrom(handlerClass) ? Side.CLIENT : Side.SERVER;
         ModPacketHandler.dispatcher.registerMessage(handlerClass, messageClass, packetId++, side);
     }

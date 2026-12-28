@@ -1,5 +1,11 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.container.slot.AtmInputSlot;
+import com.dipo33.moneymod.container.slot.AtmOutputSlot;
+import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.ClickType;
@@ -8,12 +14,6 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
-import com.dipo33.moneymod.container.slot.AtmInputSlot;
-import com.dipo33.moneymod.container.slot.AtmOutputSlot;
-import com.dipo33.moneymod.init.ModItems;
-import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 public class AtmContainer extends Container {
 
@@ -88,7 +88,7 @@ public class AtmContainer extends Container {
     @Override
     public ItemStack slotClick(int slot, int dragType, ClickType clickTypeIn, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getHasStack() && !getSlot(slot).getStack().isEmpty()
-                && getSlot(slot).getStack().getItem() == ModItems.creditCard) {
+            && getSlot(slot).getStack().getItem() == ModItems.creditCard) {
             return ItemStack.EMPTY;
         }
 
@@ -102,6 +102,6 @@ public class AtmContainer extends Container {
         this.atm.attempts = 3;
         if (!player.world.isRemote)
             ModPacketHandler.sendToDimension(new AtmOpenCloseMessage(true, this.atm.getPos().getX(), this.atm.getPos().getY(), this.atm.getPos().getZ()),
-                    player.world.provider.getDimension());
+                player.world.provider.getDimension());
     }
 }

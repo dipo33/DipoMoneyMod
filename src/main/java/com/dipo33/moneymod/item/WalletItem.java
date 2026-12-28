@@ -1,13 +1,13 @@
 package com.dipo33.moneymod.item;
 
+import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.network.GuiHandler;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.world.World;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.GuiHandler;
 
 public class WalletItem extends MoneyItem {
 
@@ -26,10 +26,10 @@ public class WalletItem extends MoneyItem {
         if (!world.isRemote) {
             if (hand == EnumHand.MAIN_HAND)
                 player.openGui(MoneyMod.instance, GuiHandler.GUI_WALLET_MAIN, world, player.getPosition().getX(), player.getPosition().getY(),
-                        player.getPosition().getZ());
+                    player.getPosition().getZ());
             else
                 player.openGui(MoneyMod.instance, GuiHandler.GUI_WALLET_OFF, world, player.getPosition().getX(), player.getPosition().getY(),
-                        player.getPosition().getZ());
+                    player.getPosition().getZ());
 
             return new ActionResult<ItemStack>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
         }

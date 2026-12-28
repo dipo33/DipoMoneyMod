@@ -1,5 +1,8 @@
 package com.dipo33.moneymod.init;
 
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.util.IHasModel;
+import com.dipo33.moneymod.util.Reference;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -8,9 +11,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 import net.minecraftforge.registries.IForgeRegistry;
-import com.dipo33.moneymod.config.MoneyConfig;
-import com.dipo33.moneymod.util.IHasModel;
-import com.dipo33.moneymod.util.Reference;
 
 @Mod.EventBusSubscriber(modid = Reference.MODID)
 public class ModRegistryHandler {
@@ -46,6 +46,6 @@ public class ModRegistryHandler {
 
         if (MoneyConfig.allowVillager)
             registry.register(new VillagerProfession(Reference.MODID + ":exchanger", Reference.MODID + ":textures/entity/exchanger.png",
-                    Reference.MODID + ":textures/entity/exchanger.png"));
+                Reference.MODID + ":textures/entity/exchanger.png"));
     }
 }

@@ -1,11 +1,11 @@
 package com.dipo33.moneymod.network.message.server;
 
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 public class AtmInitMessage implements IMessage {
 

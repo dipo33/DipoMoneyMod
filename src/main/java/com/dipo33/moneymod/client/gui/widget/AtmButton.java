@@ -1,13 +1,12 @@
 package com.dipo33.moneymod.client.gui.widget;
 
-import org.lwjgl.opengl.GL11;
-
+import com.dipo33.moneymod.util.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.util.ResourceLocation;
-import com.dipo33.moneymod.util.Reference;
+import org.lwjgl.opengl.GL11;
 
 public class AtmButton extends GuiButton {
 

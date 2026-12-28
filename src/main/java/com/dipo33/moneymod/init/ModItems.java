@@ -1,11 +1,11 @@
 package com.dipo33.moneymod.init;
 
-import java.util.ArrayList;
-
-import net.minecraft.item.Item;
 import com.dipo33.moneymod.item.CreditCardItem;
 import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.item.WalletItem;
+import net.minecraft.item.Item;
+
+import java.util.ArrayList;
 
 public class ModItems {
 
