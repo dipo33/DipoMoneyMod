@@ -3,6 +3,7 @@ package com.dipo33.moneymod.world;
 import com.dipo33.moneymod.util.Reference;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import com.google.gson.stream.JsonReader;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -98,7 +99,8 @@ public class AccountWorldSavedData extends WorldSavedData {
         this.markDirty();
     }
 
-    private <K, V> void readMap(NBTTagCompound nbt, String nbtKey, Map<K, V> map, Function<NBTTagCompound, K> keyReader, Function<NBTTagCompound, V> valueReader) {
+    private <K, V> void readMap(NBTTagCompound nbt, String nbtKey, Map<K, V> map,
+                                Function<NBTTagCompound, K> keyReader, Function<NBTTagCompound, V> valueReader) {
         map.clear();
         nbt.getTagList(nbtKey, Constants.NBT.TAG_COMPOUND).forEach(entry ->
             map.put(keyReader.apply((NBTTagCompound) entry), valueReader.apply((NBTTagCompound) entry))
@@ -260,7 +262,7 @@ public class AccountWorldSavedData extends WorldSavedData {
         private static Map<UUID, PlayerAccount> load(File file) throws IOException {
             final Map<UUID, PlayerAccount> loaded = new HashMap<>();
             try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
-                for (Map.Entry<String, JsonElement> entry : new JsonParser().parse(reader).getAsJsonObject().entrySet()) {
+                for (Map.Entry<String, JsonElement> entry : new JsonParser().parse(new JsonReader(reader)).getAsJsonObject().entrySet()) {
                     final String key = entry.getKey();
                     if (key.endsWith(BALANCE_SUFFIX)) {
                         final UUID player = UUID.fromString(key.substring(0, key.length() - BALANCE_SUFFIX.length()));
