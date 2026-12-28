@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.capability.provider;
 
 import com.dipo33.moneymod.capability.ICreditCardInfo;
-import javax.annotation.Nullable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.util.EnumFacing;
@@ -9,8 +8,10 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 
-import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import java.util.Objects;
+
+import static com.dipo33.moneymod.util.ForgeInjection.injected;
 
 public class CreditCardProvider implements ICapabilitySerializable<NBTBase> {
 
@@ -42,14 +43,5 @@ public class CreditCardProvider implements ICapabilitySerializable<NBTBase> {
     @Override
     public void deserializeNBT(NBTBase nbt) {
         CREDIT_CARD_CAPABILITY.readNBT(instance, null, nbt);
-    }
-
-    /**
-     * Placeholder: Forge sets the field through reflection.
-     */
-    @Nonnull
-    @SuppressWarnings("ConstantConditions")
-    private static <T> T injected() {
-        return null;
     }
 }
