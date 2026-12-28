@@ -1,13 +1,13 @@
 package com.dipo33.moneymod.init;
 
-import com.dipo33.moneymod.util.Reference;
+import com.dipo33.moneymod.MoneyMod;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = Reference.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModRegistryHandler {
 
     @SubscribeEvent
@@ -33,6 +33,6 @@ public class ModRegistryHandler {
 
     private static Item create(String name) {
         return new Item(new Item.Properties().group(ModItemGroups.MOD_ITEM_GROUP))
-            .setRegistryName(new ResourceLocation(Reference.MODID, name));
+            .setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, name));
     }
 }

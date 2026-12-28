@@ -1,12 +1,12 @@
 package com.dipo33.moneymod.init;
 
-import com.dipo33.moneymod.util.Reference;
+import com.dipo33.moneymod.MoneyMod;
 import net.minecraft.item.Item;
 import net.minecraftforge.registries.ObjectHolder;
 
 import static com.dipo33.moneymod.util.ForgeInjection.injected;
 
-@ObjectHolder(Reference.MODID)
+@ObjectHolder(MoneyMod.MOD_ID)
 public class ModItems {
 
     @ObjectHolder("cent1")
