@@ -1,13 +1,14 @@
 package com.dipo33.moneymod.network.message.server;
 
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.provider.CreditCardProvider;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 public class AtmSignCardMessage implements IMessage {
 
@@ -40,13 +41,11 @@ public class AtmSignCardMessage implements IMessage {
         @Override
         protected IMessage handle(EntityPlayer player, AtmSignCardMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
-            NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
+            ICreditCardInfo card = CreditCardProvider.get(player.getHeldItem(atm.getHand()));
+            if (card.hasOwner())
+                return null;
 
-            if (nbt == null)
-                nbt = new NBTTagCompound();
-            nbt.setString("OwnerUUID", player.getUniqueID().toString());
-            nbt.setString("OwnerName", player.getDisplayName().getFormattedText());
-            player.getHeldItem(atm.getHand()).setTagCompound(nbt);
+            card.init(player.getUniqueID(), player.world);
 
             return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
         }

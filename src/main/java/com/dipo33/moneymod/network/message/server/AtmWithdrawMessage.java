@@ -1,18 +1,19 @@
 package com.dipo33.moneymod.network.message.server;
 
-import java.util.ArrayList;
-
-import io.netty.buffer.ByteBuf;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.math.BlockPos;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
-import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockPos;
+import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
+import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+
+import java.util.ArrayList;
 
 public class AtmWithdrawMessage implements IMessage {
 
@@ -49,20 +50,18 @@ public class AtmWithdrawMessage implements IMessage {
         @Override
         protected IMessage handle(EntityPlayer player, AtmWithdrawMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
-            NBTTagCompound nbt = player.getHeldItem(atm.getHand()).getTagCompound();
+            ICreditCardInfo card = CreditCardProvider.get(player.getHeldItem(atm.getHand()));
+            AccountWorldSavedData data = AccountWorldSavedData.get(player.world);
 
-            int balance = MoneyMod.db.getInteger("Players", nbt.getString("OwnerUUID") + ".Balance");
-
-            if (balance >= message.value) {
+            if (data.getBalance(card.getOwner()) >= message.value) {
                 ArrayList<ItemStack> items = MoneyUtils.getItemStacksByValue(message.value);
 
                 for (ItemStack stack : items) {
                     atm.withdrawMoney(stack, player, message.x, message.y, message.z);
                 }
 
-                balance -= message.value;
-                MoneyMod.db.set("Players", nbt.getString("OwnerUUID") + ".Balance", balance);
-                return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, balance);
+                data.withdraw(card.getOwner(), message.value);
+                return new AtmMovingTextMessage("msg.atm.welcome", (short) 3, data.getBalance(card.getOwner()));
             } else {
                 System.out.println("NOT ENOUGH MONEY");
             }

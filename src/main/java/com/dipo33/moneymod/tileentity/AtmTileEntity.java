@@ -1,5 +1,11 @@
 package com.dipo33.moneymod.tileentity;
 
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.provider.CreditCardProvider;
+import com.dipo33.moneymod.migration.LegacyCreditCard;
+import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -15,8 +21,6 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
-import com.dipo33.moneymod.util.MoneyUtils;
 
 public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
@@ -119,18 +123,16 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
     public IMessage init() {
         ItemStack creditCard = user.getHeldItem(this.hand);
-        NBTTagCompound nbt = creditCard.getTagCompound();
+        LegacyCreditCard.upgrade(creditCard, user.world);
 
-        if (nbt != null && nbt.hasKey("OwnerUUID")) {
-            if (nbt.hasKey("PIN")) {
-                String ownerName = nbt.getString("OwnerName");
-                return new AtmMovingTextMessage("msg.atm.login", (short) 2, ownerName);
-            } else {
-                return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
-            }
-        } else {
+        ICreditCardInfo card = CreditCardProvider.get(creditCard);
+        if (!card.hasOwner())
             return new AtmMovingTextMessage("msg.atm.not_signed", (short) 0);
-        }
+
+        AccountWorldSavedData data = AccountWorldSavedData.get(user.world);
+        if (data.getCardPIN(card.getCardNumber()) == null)
+            return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
+        return new AtmMovingTextMessage("msg.atm.login", (short) 2, data.getPlayerName(card.getOwner()));
     }
 
     public String getCustomName() {
@@ -142,6 +144,6 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
     }
 
     public boolean hasCustomName() {
-        return customName != null && customName.length() > 0;
+        return customName != null && !customName.isEmpty();
     }
 }

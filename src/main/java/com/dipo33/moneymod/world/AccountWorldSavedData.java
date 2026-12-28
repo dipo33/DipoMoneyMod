@@ -1,0 +1,281 @@
+package com.dipo33.moneymod.world;
+
+import com.dipo33.moneymod.util.Reference;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
+import net.minecraft.world.World;
+import net.minecraft.world.storage.MapStorage;
+import net.minecraft.world.storage.WorldSavedData;
+import net.minecraftforge.common.util.Constants;
+import net.minecraftforge.fml.common.StartupQuery;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.util.TriConsumer;
+
+import javax.annotation.Nullable;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.function.Function;
+
+public class AccountWorldSavedData extends WorldSavedData {
+
+    private static final String DATA_NAME = Reference.MODID + "_AccountData";
+    private static final int STARTING_BALANCE = 50000;
+
+    private final Map<UUID, PlayerAccount> accounts = new HashMap<>();
+    private final Map<Integer, String> pinCodes = new HashMap<>();
+    private int nextCardID = 0;
+
+    private boolean oldBalancesImported;
+
+    /**
+     * The game loads saved data through this constructor.
+     */
+    public AccountWorldSavedData(String name) {
+        super(name);
+    }
+
+    public String getPlayerName(UUID player) {
+        return accounts.get(player).getPlayerName();
+    }
+
+    public int getBalance(UUID player) {
+        return accounts.get(player).getBalance();
+    }
+
+    public void setBalance(UUID player, int balance) {
+        accounts.get(player).setBalance(balance);
+        this.markDirty();
+    }
+
+    public void deposit(UUID player, int amount) {
+        accounts.get(player).deposit(amount);
+        this.markDirty();
+    }
+
+    public int withdraw(UUID player, int amount) {
+        final int withdrawal = accounts.get(player).withdraw(amount);
+        this.markDirty();
+        return withdrawal;
+    }
+
+    /**
+     * @return whether a new account was created
+     */
+    public boolean createAccount(UUID player, String name) {
+        if (accounts.containsKey(player)) {
+            Migration.nameImportedAccount(this, player, name);
+            return false;
+        }
+        accounts.put(player, new PlayerAccount(name));
+        this.markDirty();
+        return true;
+    }
+
+    public int getNextCardID() {
+        this.markDirty();
+        return this.nextCardID++;
+    }
+
+    @Nullable
+    public String getCardPIN(int cardNumber) {
+        return pinCodes.get(cardNumber);
+    }
+
+    public void setCardPIN(int cardNumber, String pinCode) {
+        this.pinCodes.put(cardNumber, pinCode);
+        this.markDirty();
+    }
+
+    private <K, V> void readMap(NBTTagCompound nbt, String nbtKey, Map<K, V> map, Function<NBTTagCompound, K> keyReader, Function<NBTTagCompound, V> valueReader) {
+        map.clear();
+        nbt.getTagList(nbtKey, Constants.NBT.TAG_COMPOUND).forEach(entry ->
+            map.put(keyReader.apply((NBTTagCompound) entry), valueReader.apply((NBTTagCompound) entry))
+        );
+    }
+
+    private <K, V> NBTTagList writeMap(Map<K, V> map, TriConsumer<NBTTagCompound, K, V> writer) {
+        NBTTagList list = new NBTTagList();
+        map.forEach((key, value) -> {
+            NBTTagCompound entry = new NBTTagCompound();
+            writer.accept(entry, key, value);
+            list.appendTag(entry);
+        });
+        return list;
+    }
+
+    @Override
+    public void readFromNBT(NBTTagCompound nbt) {
+        this.nextCardID = nbt.getInteger("NextCardID");
+        this.oldBalancesImported = nbt.getBoolean("OldBalancesImported");
+        readMap(nbt, "Accounts", accounts,
+            entry -> entry.getUniqueId("Player"),
+            entry -> new PlayerAccount(entry.getString("PlayerName"), entry.getInteger("Balance"))
+        );
+        readMap(nbt, "PinCodes", pinCodes,
+            entry -> entry.getInteger("CardNumber"),
+            entry -> entry.getString("PIN")
+        );
+    }
+
+    @Override
+    public NBTTagCompound writeToNBT(NBTTagCompound compound) {
+        compound.setInteger("NextCardID", this.nextCardID);
+        compound.setTag("Accounts", writeMap(accounts, (entry, player, account) -> {
+            entry.setUniqueId("Player", player);
+            entry.setString("PlayerName", account.getPlayerName());
+            entry.setInteger("Balance", account.getBalance());
+        }));
+        compound.setTag("PinCodes", writeMap(pinCodes, (entry, cardNumber, pinCode) -> {
+            entry.setInteger("CardNumber", cardNumber);
+            entry.setString("PIN", pinCode);
+        }));
+        compound.setBoolean("OldBalancesImported", this.oldBalancesImported);
+        return compound;
+    }
+
+    /**
+     * The map storage is shared by all dimensions.
+     */
+    public static AccountWorldSavedData get(World world) {
+        final MapStorage storage = Objects.requireNonNull(world.getMapStorage());
+        AccountWorldSavedData data = (AccountWorldSavedData) storage.getOrLoadData(AccountWorldSavedData.class, DATA_NAME);
+        if (data == null) {
+            data = new AccountWorldSavedData(DATA_NAME);
+            storage.setData(DATA_NAME, data);
+        }
+        return data;
+    }
+
+    static class PlayerAccount {
+        private String playerName;
+        private int balance;
+
+        public PlayerAccount(String playerName, int balance) {
+            this.playerName = playerName;
+            this.balance = balance;
+        }
+
+        public PlayerAccount(String playerName) {
+            this(playerName, STARTING_BALANCE);
+        }
+
+        public String getPlayerName() {
+            return playerName;
+        }
+
+        public void setPlayerName(String playerName) {
+            this.playerName = playerName;
+        }
+
+        public int getBalance() {
+            return balance;
+        }
+
+        public void setBalance(int balance) {
+            this.balance = balance;
+        }
+
+        public void deposit(int amount) {
+            this.balance += amount;
+        }
+
+        public int withdraw(int amount) {
+            final int withdrawn = Math.min(amount, balance);
+            balance -= withdrawn;
+            return withdrawn;
+        }
+    }
+
+    /**
+     * One-time import of the balances that older versions kept in a JSON file.
+     */
+    public static final class Migration {
+
+        private static final String BALANCE_SUFFIX = ".Balance";
+        private static final Logger LOGGER = LogManager.getLogger();
+
+        private Migration() {
+        }
+
+        /**
+         * Imports the old balances once and leaves the file in place as a backup.
+         * Stops the world from loading if the accounts can't be read, so that nobody starts over by accident.
+         */
+        public static void run(World world) {
+            final File worldFolder = world.getSaveHandler().getWorldDirectory();
+            final File dataFile = new File(new File(worldFolder, "data"), DATA_NAME + ".dat");
+            final File oldFile = new File(new File(worldFolder, "dipomoney"), "Players.json");
+
+            // The game replaces an unreadable file with empty data, so check it before loading.
+            if (dataFile.exists()) {
+                try (InputStream in = Files.newInputStream(dataFile.toPath())) {
+                    CompressedStreamTools.readCompressed(in);
+                } catch (Exception e) {
+                    abort(dataFile, e);
+                }
+            }
+
+            final AccountWorldSavedData data = get(world);
+            if (data.oldBalancesImported)
+                return;
+
+            if (oldFile.exists()) {
+                try {
+                    data.accounts.putAll(load(oldFile));
+                    LOGGER.info("Imported bank accounts from {}", oldFile);
+                } catch (Exception e) {
+                    abort(oldFile, e);
+                }
+            }
+            data.oldBalancesImported = true;
+            data.markDirty();
+        }
+
+        /**
+         * The old file had no names, so an imported account gets one when its owner is next seen.
+         */
+        private static void nameImportedAccount(AccountWorldSavedData data, UUID player, String name) {
+            final PlayerAccount account = data.accounts.get(player);
+            if (account.getPlayerName().isEmpty()) {
+                account.setPlayerName(name);
+                data.markDirty();
+            }
+        }
+
+        /**
+         * The file is a flat JSON object with "<player id>.Balance" keys.
+         */
+        private static Map<UUID, PlayerAccount> load(File file) throws IOException {
+            final Map<UUID, PlayerAccount> loaded = new HashMap<>();
+            try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
+                for (Map.Entry<String, JsonElement> entry : new JsonParser().parse(reader).getAsJsonObject().entrySet()) {
+                    final String key = entry.getKey();
+                    if (key.endsWith(BALANCE_SUFFIX)) {
+                        final UUID player = UUID.fromString(key.substring(0, key.length() - BALANCE_SUFFIX.length()));
+                        loaded.put(player, new PlayerAccount("", entry.getValue().getAsInt()));
+                    }
+                }
+            }
+            return loaded;
+        }
+
+        private static void abort(File file, Exception e) {
+            LOGGER.error("Could not read bank accounts from {}", file, e);
+            StartupQuery.notify("Dipo's Money Mod could not read the bank accounts from:\n" + file.getAbsolutePath()
+                + "\n\nThe world was not loaded. Repair the file, or move it away to give up the accounts in it.");
+            StartupQuery.abort();
+        }
+    }
+}

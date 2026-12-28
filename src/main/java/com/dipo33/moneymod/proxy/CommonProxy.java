@@ -1,15 +1,19 @@
 package com.dipo33.moneymod.proxy;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
-import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import com.dipo33.moneymod.capability.CreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.storage.CreditCardStorage;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.MoneyVillager;
 import com.dipo33.moneymod.init.ModOreDictionary;
 import com.dipo33.moneymod.init.ModRegistration;
 import com.dipo33.moneymod.network.ModPacketHandler;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraftforge.common.capabilities.CapabilityManager;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
 public class CommonProxy {
 
@@ -17,6 +21,7 @@ public class CommonProxy {
     }
 
     public void preInit(FMLPreInitializationEvent event) {
+        CapabilityManager.INSTANCE.register(ICreditCardInfo.class, new CreditCardStorage(), CreditCardInfo::new);
         ModPacketHandler.registerPackets();
         ModRegistration.registerTileEntities();
         MoneyConfig.loadConfiguration(event);
