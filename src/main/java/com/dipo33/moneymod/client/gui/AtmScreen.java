@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.client.gui;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.client.gui.widget.AtmButton;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.network.ModPacketHandler;
@@ -9,7 +10,7 @@ import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
 import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
 import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import com.dipo33.moneymod.util.Reference;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
@@ -23,7 +24,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
 
     private int posX, posY, posZ;
 
-    private static final ResourceLocation atmGuiTexture = new ResourceLocation(Reference.MODID, "textures/gui/container/atm.png");
+    private static final ResourceLocation atmGuiTexture = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
     private final IInventory inventoryATM;
     private String message;
@@ -216,24 +217,24 @@ public class AtmScreen extends GuiContainer implements Runnable {
                     dotPos++;
                     withdrawValue = Integer.parseInt((withdrawValue + "") + number);
                     String temp = (withdrawValue + "").substring(0, (withdrawValue + "").length() - dotPos);
-                    pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + Reference.CURRENCY_SYMBOL;
+                    pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + MoneyUtils.CURRENCY_SYMBOL;
                 } else {
                     withdrawValue = Integer.parseInt((withdrawValue + "") + number);
-                    pinCode = withdrawValue + Reference.CURRENCY_SYMBOL;
+                    pinCode = withdrawValue + MoneyUtils.CURRENCY_SYMBOL;
                 }
             } else {
                 if (dot) {
                     dotPos++;
                     withdrawValue = Integer.parseInt((withdrawValue + "") + number);
                     if (withdrawValue < 10 && dotPos == 2) {
-                        pinCode = "0.0" + withdrawValue + Reference.CURRENCY_SYMBOL;
+                        pinCode = "0.0" + withdrawValue + MoneyUtils.CURRENCY_SYMBOL;
                     } else {
                         String temp = (withdrawValue + "").substring(0, (withdrawValue + "").length() - dotPos);
-                        pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + Reference.CURRENCY_SYMBOL;
+                        pinCode = (temp.length() == 0 ? "0" : temp) + "." + (withdrawValue + "").substring((withdrawValue + "").length() - dotPos) + MoneyUtils.CURRENCY_SYMBOL;
                     }
                 } else {
                     withdrawValue = number;
-                    pinCode = number + Reference.CURRENCY_SYMBOL;
+                    pinCode = number + MoneyUtils.CURRENCY_SYMBOL;
                 }
             }
         }

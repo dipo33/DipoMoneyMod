@@ -12,6 +12,8 @@ import java.util.Random;
 
 public class MoneyUtils {
 
+    public static final String CURRENCY_SYMBOL = "€";
+
     public static Item getCoinByValue(int value) {
         switch (value) {
             case 1:

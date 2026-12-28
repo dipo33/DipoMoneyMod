@@ -7,7 +7,6 @@ import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.event.EventHandler;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import com.dipo33.moneymod.util.Reference;
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -30,7 +29,7 @@ public class ModRegistration {
     }
 
     public static void registerTileEntities() {
-        GameRegistry.registerTileEntity(AtmTileEntity.class, Reference.MODID + ":te_atm");
+        GameRegistry.registerTileEntity(AtmTileEntity.class, MoneyMod.MOD_ID + ":te_atm");
     }
 
     public static void registerVillagers() {
@@ -38,7 +37,7 @@ public class ModRegistration {
             new ModVillagerTrades());
         VillagerRegistry.instance().registerVillagerId(ModVillagerTrades.VILLAGER_EXCHANGER_ID);
         VillagerRegistry.instance().registerVillagerSkin(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
-            new ResourceLocation(Reference.MODID, "textures/entity/exchanger.png"));
+            new ResourceLocation(MoneyMod.MOD_ID, "textures/entity/exchanger.png"));
     }
 
     public static void registerRenderers() {

@@ -1,6 +1,6 @@
 package com.dipo33.moneymod.client.gui.widget;
 
-import com.dipo33.moneymod.util.Reference;
+import com.dipo33.moneymod.MoneyMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
@@ -10,7 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 public class AtmButton extends GuiButton {
 
-    private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(Reference.MODID,
+    private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(MoneyMod.MOD_ID,
         "textures/gui/container/atm.png");
     private final short type;
 

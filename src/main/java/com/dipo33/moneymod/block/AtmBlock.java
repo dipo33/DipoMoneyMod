@@ -23,7 +23,7 @@ public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
 
     @Override
     public void registerBlockIcons(IIconRegister icon) {
-        this.blockIcon = icon.registerIcon("minecraft:quartz_block_side");// Reference.MODID + ":" + "atm"
+        this.blockIcon = icon.registerIcon("minecraft:quartz_block_side");// MoneyMod.MOD_ID + ":" + "atm"
     }
 
     @Override

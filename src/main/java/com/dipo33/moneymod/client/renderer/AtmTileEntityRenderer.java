@@ -1,7 +1,7 @@
 package com.dipo33.moneymod.client.renderer;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.client.model.AtmModel;
-import com.dipo33.moneymod.util.Reference;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL11;
 public class AtmTileEntityRenderer extends TileEntitySpecialRenderer {
 
     private AtmModel model;
-    private ResourceLocation texture = new ResourceLocation(Reference.MODID, "textures/model/atm.png");
+    private ResourceLocation texture = new ResourceLocation(MoneyMod.MOD_ID, "textures/model/atm.png");
 
     public AtmTileEntityRenderer() {
         this.model = new AtmModel();

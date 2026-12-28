@@ -1,7 +1,7 @@
 package com.dipo33.moneymod.world;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.util.NbtUtils;
-import com.dipo33.moneymod.util.Reference;
 import com.dipo33.moneymod.util.TriConsumer;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
@@ -31,7 +31,7 @@ import java.util.function.Function;
 
 public class AccountWorldSavedData extends WorldSavedData {
 
-    private static final String DATA_NAME = Reference.MODID + "_AccountData";
+    private static final String DATA_NAME = MoneyMod.MOD_ID + "_AccountData";
     private static final int STARTING_BALANCE = 50000;
 
     private final Map<UUID, PlayerAccount> accounts = new HashMap<>();
