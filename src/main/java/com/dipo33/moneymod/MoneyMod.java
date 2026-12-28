@@ -17,8 +17,8 @@ public class MoneyMod {
     @SidedProxy(serverSide = Reference.PROXY_COMMON, clientSide = Reference.PROXY_CLIENT)
     public static CommonProxy proxy;
 
-    @Instance
-    public static MoneyMod instance = new MoneyMod();
+    @Instance(Reference.MODID)
+    public static MoneyMod instance;
 
     public static CreativeTabs moneyTab = new ModItemGroups();
 
