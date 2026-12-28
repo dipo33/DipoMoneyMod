@@ -24,7 +24,7 @@ import org.lwjgl.opengl.GL11;
 
 public class AtmScreen extends ContainerScreen<AtmContainer> {
 
-    private static final ResourceLocation GUI = new ResourceLocation(MoneyMod.MODID, "textures/gui/container/atm.png");
+    private static final ResourceLocation GUI = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
 
     public AtmPinTextComponent displayPIN = new AtmPinTextComponent();
     public AtmTextComponent displayMain;

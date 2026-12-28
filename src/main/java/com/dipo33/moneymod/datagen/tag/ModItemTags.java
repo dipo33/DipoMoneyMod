@@ -11,6 +11,6 @@ public class ModItemTags {
     public static final Tag<Item> MONEY = tag("money");
 
     private static Tag<Item> tag(String name) {
-        return new ItemTags.Wrapper(new ResourceLocation(MoneyMod.MODID, name));
+        return new ItemTags.Wrapper(new ResourceLocation(MoneyMod.MOD_ID, name));
     }
 }

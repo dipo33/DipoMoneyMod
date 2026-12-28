@@ -33,7 +33,7 @@ import java.util.function.Function;
 
 public class AccountWorldSavedData extends WorldSavedData {
 
-    private static final String DATA_NAME = MoneyMod.MODID + "_AccountData";
+    private static final String DATA_NAME = MoneyMod.MOD_ID + "_AccountData";
     private static final int STARTING_BALANCE = 50000;
 
     private final Map<UUID, PlayerAccount> accounts = new HashMap<>();

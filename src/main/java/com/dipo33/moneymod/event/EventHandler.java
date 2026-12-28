@@ -27,7 +27,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = MoneyMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandler {
 
     @SubscribeEvent

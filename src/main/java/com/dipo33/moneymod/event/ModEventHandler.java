@@ -13,7 +13,7 @@ import net.minecraftforge.registries.IForgeRegistry;
 
 import java.util.Objects;
 
-@Mod.EventBusSubscriber(modid = MoneyMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModEventHandler {
 
     @SubscribeEvent

@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 
 public class ModItemGroups {
 
-    public static final ItemGroup MOD_ITEM_GROUP = new ModItemGroup(MoneyMod.MODID,
+    public static final ItemGroup MOD_ITEM_GROUP = new ModItemGroup(MoneyMod.MOD_ID,
         () -> new ItemStack(ModItems.EURO_2.get()));
 
     public static class ModItemGroup extends ItemGroup {

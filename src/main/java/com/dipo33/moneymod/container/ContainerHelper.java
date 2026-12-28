@@ -16,6 +16,6 @@ public class ContainerHelper {
     }
 
     public static String getUnlocalizedText(String text) {
-        return String.format("container.%s.%s", MoneyMod.MODID, text);
+        return String.format("container.%s.%s", MoneyMod.MOD_ID, text);
     }
 }

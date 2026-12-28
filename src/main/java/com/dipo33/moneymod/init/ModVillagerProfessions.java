@@ -10,7 +10,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class ModVillagerProfessions {
 
-    public static final DeferredRegister<VillagerProfession> PROFESSIONS = new DeferredRegister<>(ForgeRegistries.PROFESSIONS, MoneyMod.MODID);
+    public static final DeferredRegister<VillagerProfession> PROFESSIONS = new DeferredRegister<>(ForgeRegistries.PROFESSIONS, MoneyMod.MOD_ID);
 
     public static RegistryObject<VillagerProfession> EXCHANGER = PROFESSIONS.register("exchanger", () -> new VillagerProfession("exchanger", ModPOITypes.ATM.get(), ImmutableSet.of(), ImmutableSet.of(), SoundEvents.ENTITY_VILLAGER_WORK_ARMORER));
 }
