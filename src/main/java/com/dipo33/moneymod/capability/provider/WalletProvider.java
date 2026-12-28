@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.capability.provider;
 
+import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
@@ -9,7 +10,6 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
-import com.dipo33.moneymod.datagen.tag.ModItemTags;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

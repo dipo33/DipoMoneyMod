@@ -1,8 +1,8 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.MoneyMod;
 import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.ContainerType;
-import com.dipo33.moneymod.MoneyMod;
 
 import java.util.Objects;
 
@@ -10,8 +10,8 @@ public class ContainerHelper {
 
     public static <T extends Container> String getUnlocalizedText(ContainerType<T> containerType) {
         return String.format("container.%s.%s",
-                Objects.requireNonNull(containerType.getRegistryName()).getNamespace(),
-                containerType.getRegistryName().getPath()
+            Objects.requireNonNull(containerType.getRegistryName()).getNamespace(),
+            containerType.getRegistryName().getPath()
         );
     }
 

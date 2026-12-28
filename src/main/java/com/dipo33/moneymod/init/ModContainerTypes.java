@@ -1,14 +1,14 @@
 package com.dipo33.moneymod.init;
 
+import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.container.AtmContainer;
+import com.dipo33.moneymod.container.WalletContainer;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.util.Hand;
 import net.minecraftforge.common.extensions.IForgeContainerType;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.container.AtmContainer;
-import com.dipo33.moneymod.container.WalletContainer;
 
 public class ModContainerTypes {
 

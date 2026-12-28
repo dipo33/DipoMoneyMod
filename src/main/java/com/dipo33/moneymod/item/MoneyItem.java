@@ -1,13 +1,12 @@
 package com.dipo33.moneymod.item;
 
+import com.dipo33.moneymod.init.ModItemGroups;
+import com.dipo33.moneymod.init.ModItems;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
-import com.dipo33.moneymod.datagen.tag.ModItemTags;
-import com.dipo33.moneymod.init.ModItemGroups;
-import com.dipo33.moneymod.init.ModItems;
 
 import java.util.Random;
 
@@ -16,7 +15,7 @@ public class MoneyItem extends Item {
     private final int value;
 
     private static final int[] COIN_VALUES = {
-            50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1
+        50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1
     };
 
     public MoneyItem(Properties properties, int value) {

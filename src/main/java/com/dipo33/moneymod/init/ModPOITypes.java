@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.init;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -7,7 +8,6 @@ import net.minecraft.village.PointOfInterestType;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import com.dipo33.moneymod.MoneyMod;
 
 import java.util.Set;
 

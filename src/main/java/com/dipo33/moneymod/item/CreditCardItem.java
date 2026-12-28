@@ -1,5 +1,8 @@
 package com.dipo33.moneymod.item;
 
+import com.dipo33.moneymod.container.ContainerHelper;
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.Item;
@@ -8,9 +11,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.fml.network.NetworkHooks;
-import com.dipo33.moneymod.container.ContainerHelper;
-import com.dipo33.moneymod.init.ModBlocks;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 import java.util.Objects;
 
@@ -18,7 +18,7 @@ public class CreditCardItem extends Item {
 
     public CreditCardItem(Properties properties) {
         super(properties
-                .maxStackSize(1)
+            .maxStackSize(1)
         );
     }
 
@@ -41,9 +41,9 @@ public class CreditCardItem extends Item {
             }
             atmTileEntity.hand = context.getHand();
             NetworkHooks.openGui((ServerPlayerEntity) Objects.requireNonNull(context.getPlayer()), atmTileEntity, packet -> {
-                        packet.writeBlockPos(context.getPos());
-                        packet.writeByte(context.getHand().ordinal());
-                    }
+                    packet.writeBlockPos(context.getPos());
+                    packet.writeByte(context.getHand().ordinal());
+                }
             );
         }
 

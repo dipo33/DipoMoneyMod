@@ -1,12 +1,12 @@
 package com.dipo33.moneymod.client.gui;
 
+import com.dipo33.moneymod.container.WalletContainer;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
-import com.dipo33.moneymod.container.WalletContainer;
 
 public class WalletScreen extends ContainerScreen<WalletContainer> {
 

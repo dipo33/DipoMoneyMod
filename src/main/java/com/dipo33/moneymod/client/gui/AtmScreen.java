@@ -1,15 +1,5 @@
 package com.dipo33.moneymod.client.gui;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
-import net.minecraft.client.gui.widget.button.Button;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TranslationTextComponent;
-import org.apache.logging.log4j.LogManager;
-import org.lwjgl.opengl.GL11;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.client.gui.widget.AtmButton;
 import com.dipo33.moneymod.client.gui.widget.AtmNumericButton;
@@ -23,6 +13,15 @@ import com.dipo33.moneymod.network.message.server.AtmInitSessionMessage;
 import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
 import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
 import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
+import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.gui.screen.inventory.ContainerScreen;
+import net.minecraft.client.gui.widget.button.Button;
+import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
+import org.lwjgl.opengl.GL11;
 
 public class AtmScreen extends ContainerScreen<AtmContainer> {
 
@@ -59,7 +58,7 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
         final double height = this.getMinecraft().getMainWindow().getFramebufferHeight();
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
         GL11.glScissor((int) ((this.guiLeft + 34 + 10) * scale), (int) (height - (this.guiTop + 28) * scale),
-                (int) (156 * scale), (int) (14 * scale));
+            (int) (156 * scale), (int) (14 * scale));
         displayMain.tick();
         this.font.drawString(matrixStack, displayMain.getFormattedText(), 44 - displayMain.getOffset(), 17, 16777215);
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
@@ -103,33 +102,33 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
         this.addButton(new AtmNumericButton(this.width / 2 + 95, this.height / 2 - 7, 16, 16, 0, onPressNum));
 
         this.addButton(new AtmButton(this.width / 2 + 113, this.height / 2 - 7, 16, 16, ".", 0,
-                (button) -> {
-                    if (keyPadMode == KeyPadMode.Balance)
-                        displayPIN.appendDot();
-                }));
+            (button) -> {
+                if (keyPadMode == KeyPadMode.Balance)
+                    displayPIN.appendDot();
+            }));
         this.addButton(new AtmButton(this.width / 2 + 131, this.height / 2 - 7, 16, 16, "C", 1,
-                (button) -> displayPIN.clear()));
+            (button) -> displayPIN.clear()));
         this.addButton(new AtmButton(this.width / 2 + 95, this.height / 2 + 11, 23, 16, Character.toString((char) 0x2B06), 2,
-                (button) -> {
-                    switch (keyPadMode) {
-                        case SetPin:
-                            if (displayPIN.isPinFull())
-                                ModPacketHandler.INSTANCE.sendToServer(new AtmSignCardMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
-                            break;
-                        case Login:
-                            if (displayPIN.isPinFull())
-                                ModPacketHandler.INSTANCE.sendToServer(new AtmLoginMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
-                            break;
-                        case Balance:
-                            ModPacketHandler.INSTANCE.sendToServer(new AtmDepositMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos()));
-                            break;
-                    }
-                }));
+            (button) -> {
+                switch (keyPadMode) {
+                    case SetPin:
+                        if (displayPIN.isPinFull())
+                            ModPacketHandler.INSTANCE.sendToServer(new AtmSignCardMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
+                        break;
+                    case Login:
+                        if (displayPIN.isPinFull())
+                            ModPacketHandler.INSTANCE.sendToServer(new AtmLoginMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
+                        break;
+                    case Balance:
+                        ModPacketHandler.INSTANCE.sendToServer(new AtmDepositMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos()));
+                        break;
+                }
+            }));
         this.addButton(new AtmButton(this.width / 2 + 124, this.height / 2 + 11, 23, 16, Character.toString((char) 0x2B07), 3,
-                (button) -> {
-                    if (keyPadMode == KeyPadMode.Balance)
-                        ModPacketHandler.INSTANCE.sendToServer(new AtmWithdrawMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos(), displayPIN.getValue()));
-                }));
+            (button) -> {
+                if (keyPadMode == KeyPadMode.Balance)
+                    ModPacketHandler.INSTANCE.sendToServer(new AtmWithdrawMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos(), displayPIN.getValue()));
+            }));
     }
 
     public enum KeyPadMode {

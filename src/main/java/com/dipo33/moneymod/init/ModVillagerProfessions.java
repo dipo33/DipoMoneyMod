@@ -1,12 +1,12 @@
 package com.dipo33.moneymod.init;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.entity.merchant.villager.VillagerProfession;
 import net.minecraft.util.SoundEvents;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import com.dipo33.moneymod.MoneyMod;
 
 public class ModVillagerProfessions {
 

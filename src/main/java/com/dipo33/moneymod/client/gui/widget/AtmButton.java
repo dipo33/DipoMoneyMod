@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.client.gui.widget;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -9,12 +10,11 @@ import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.StringTextComponent;
-import com.dipo33.moneymod.MoneyMod;
 
 public class AtmButton extends Button {
 
     private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(MoneyMod.MODID,
-            "textures/gui/container/atm.png");
+        "textures/gui/container/atm.png");
 
     private final int offset;
     private boolean isClicked = false;

@@ -1,15 +1,15 @@
 package com.dipo33.moneymod.init;
 
+import com.dipo33.moneymod.MoneyMod;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
-import com.dipo33.moneymod.MoneyMod;
 
 import java.util.function.Supplier;
 
 public class ModItemGroups {
 
     public static final ItemGroup MOD_ITEM_GROUP = new ModItemGroup(MoneyMod.MODID,
-            () -> new ItemStack(ModItems.EURO_2.get()));
+        () -> new ItemStack(ModItems.EURO_2.get()));
 
     public static class ModItemGroup extends ItemGroup {
 

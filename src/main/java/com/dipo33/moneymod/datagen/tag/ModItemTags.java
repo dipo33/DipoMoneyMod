@@ -1,9 +1,9 @@
 package com.dipo33.moneymod.datagen.tag;
 
+import com.dipo33.moneymod.MoneyMod;
 import net.minecraft.item.Item;
 import net.minecraft.tags.ITag;
 import net.minecraft.tags.ItemTags;
-import com.dipo33.moneymod.MoneyMod;
 
 public class ModItemTags {
 
