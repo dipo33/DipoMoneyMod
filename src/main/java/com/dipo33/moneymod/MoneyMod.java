@@ -1,6 +1,5 @@
 package com.dipo33.moneymod;
 
-import com.dipo33.moneymod.capability.CapabilityHandler;
 import com.dipo33.moneymod.capability.CreditCardInfo;
 import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.storage.CreditCardStorage;
@@ -13,7 +12,6 @@ import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.init.ModVillagerProfessions;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import net.minecraft.village.PointOfInterestType;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -33,9 +31,6 @@ public class MoneyMod {
         modEventBus.addListener(this::setup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, MoneyConfig.CLIENT_SPEC);
-
-        MinecraftForge.EVENT_BUS.register(this);
-        MinecraftForge.EVENT_BUS.register(new CapabilityHandler());
 
         instance = this;
 
