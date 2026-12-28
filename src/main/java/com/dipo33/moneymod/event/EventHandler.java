@@ -3,6 +3,7 @@ package com.dipo33.moneymod.event;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.Reference;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
@@ -37,6 +38,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.world.WorldEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
@@ -44,10 +46,11 @@ import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.ArrayList;
 
+@Mod.EventBusSubscriber(modid = Reference.MODID)
 public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
-    public void onEntityDropEvent(LivingDropsEvent event) {
+    public static void onEntityDropEvent(LivingDropsEvent event) {
         if (!MoneyConfig.shouldMobsDropMoney)
             return;
 
@@ -157,7 +160,7 @@ public class EventHandler {
     }
 
     @SubscribeEvent
-    public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         final EntityPlayer player = event.player;
         if (AccountWorldSavedData.get(player.world).createAccount(player.getUniqueID(), player.getGameProfile().getName())) {
             ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.creditCard));
@@ -165,7 +168,7 @@ public class EventHandler {
     }
 
     @SubscribeEvent
-    public void onWorldLoad(WorldEvent.Load event) {
+    public static void onWorldLoad(WorldEvent.Load event) {
         // The overworld loads first, and the accounts are shared by all dimensions.
         if (event.getWorld().isRemote || event.getWorld().provider.getDimension() != 0)
             return;
