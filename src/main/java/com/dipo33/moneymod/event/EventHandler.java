@@ -1,5 +1,12 @@
 package com.dipo33.moneymod.event;
 
+import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
+import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.init.ModVillagerProfessions;
+import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.merchant.villager.VillagerTrades;
 import net.minecraft.entity.monster.SlimeEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -13,15 +20,9 @@ import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.server.FMLServerStartingEvent;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.config.MoneyConfig;
-import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
-import com.dipo33.moneymod.init.ModItems;
-import com.dipo33.moneymod.init.ModVillagerProfessions;
-import com.dipo33.moneymod.item.MoneyItem;
-import com.dipo33.moneymod.world.AccountWorldSavedData;
 
 import java.util.List;
 
@@ -38,7 +39,7 @@ public class EventHandler {
         for (int i = 0; i < 36 && remainder != ItemStack.EMPTY; i++) {
             if (inv.mainInventory.get(i).getItem() == ModItems.WALLET.get()) {
                 IItemHandler walletInventory = inv.mainInventory.get(i).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
-                        () -> new NullPointerException("Null WALLET capability")
+                    () -> new NullPointerException("Null WALLET capability")
                 );
                 for (int j = 0; j < 27 && remainder != ItemStack.EMPTY; j++) {
                     remainder = walletInventory.insertItem(j, remainder, false);
@@ -76,6 +77,11 @@ public class EventHandler {
         }
     }/*
      */
+
+    @SubscribeEvent
+    public static void onServerStarting(FMLServerStartingEvent event) {
+        AccountWorldSavedData.Migration.run(event.getServer());
+    }
 
     @SubscribeEvent
     public static void onPlayerJoin(EntityJoinWorldEvent event) {

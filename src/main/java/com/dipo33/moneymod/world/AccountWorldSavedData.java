@@ -1,27 +1,47 @@
 package com.dipo33.moneymod.world;
 
+import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.util.LegacyNbt;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.ListNBT;
-import net.minecraft.util.Tuple;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraft.world.storage.FolderName;
 import net.minecraft.world.storage.WorldSavedData;
+import net.minecraftforge.common.util.Constants;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.TriConsumer;
-import com.dipo33.moneymod.MoneyMod;
 
 import javax.annotation.Nullable;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 
 public class AccountWorldSavedData extends WorldSavedData {
 
     private static final String DATA_NAME = MoneyMod.MODID + "_AccountData";
+    private static final int STARTING_BALANCE = 50000;
 
     private final Map<UUID, PlayerAccount> accounts;
     private final Map<Integer, String> pinCodes;
     private int nextCardID;
+
+    private boolean dimensionsMerged;
 
     public AccountWorldSavedData() {
         super(DATA_NAME);
@@ -71,21 +91,20 @@ public class AccountWorldSavedData extends WorldSavedData {
         this.markDirty();
     }
 
+    @Nullable
     public String getCardPIN(int cardNumber) {
         return pinCodes.get(cardNumber);
     }
 
     public void setCardPIN(int cardNumber, String pinCode) {
         this.pinCodes.put(cardNumber, pinCode);
+        this.markDirty();
     }
 
-    private <K, V> void readMap(@Nullable ListNBT listNBT, Map<K, V> map, Function<CompoundNBT, Tuple<K, V>> reader) {
+    private <K, V> void readMap(CompoundNBT nbt, String nbtKey, Map<K, V> map, Function<CompoundNBT, K> keyReader, Function<CompoundNBT, V> valueReader) {
         map.clear();
-        if (listNBT == null)
-            return;
-        listNBT.forEach((nbt) -> {
-            Tuple<K, V> entry = reader.apply((CompoundNBT) nbt);
-            map.put(entry.getA(), entry.getB());
+        nbt.getList(nbtKey, Constants.NBT.TAG_COMPOUND).forEach(entry -> {
+            map.put(keyReader.apply((CompoundNBT) entry), valueReader.apply((CompoundNBT) entry));
         });
     }
 
@@ -102,17 +121,15 @@ public class AccountWorldSavedData extends WorldSavedData {
     @Override
     public void read(CompoundNBT nbt) {
         this.nextCardID = nbt.getInt("NextCardID");
-        readMap((ListNBT) nbt.get("Accounts"), accounts, (compoundNBT) -> {
-            final UUID player = compoundNBT.getUniqueId("Player");
-            final String name = compoundNBT.getString("PlayerName");
-            final int balance = compoundNBT.getInt("Balance");
-            return new Tuple<>(player, new PlayerAccount(name, balance));
-        });
-        readMap((ListNBT) nbt.get("PinCodes"), pinCodes, (compoundNBT -> {
-            final int cardNumber = compoundNBT.getInt("CardNumber");
-            final String pinCode = compoundNBT.getString("PIN");
-            return new Tuple<>(cardNumber, pinCode);
-        }));
+        this.dimensionsMerged = nbt.getBoolean("DimensionsMerged");
+        readMap(nbt, "Accounts", accounts,
+            entry -> LegacyNbt.readUniqueId(entry, "Player"),
+            entry -> new PlayerAccount(entry.getString("PlayerName"), entry.getInt("Balance"))
+        );
+        readMap(nbt, "PinCodes", pinCodes,
+            entry -> entry.getInt("CardNumber"),
+            entry -> entry.getString("PIN")
+        );
     }
 
     @Override
@@ -127,6 +144,7 @@ public class AccountWorldSavedData extends WorldSavedData {
             compoundNBT.putInt("CardNumber", cardNumber);
             compoundNBT.putString("PIN", pinCode);
         }));
+        compound.putBoolean("DimensionsMerged", this.dimensionsMerged);
         return compound;
     }
 
@@ -134,8 +152,15 @@ public class AccountWorldSavedData extends WorldSavedData {
         return get((ServerWorld) world);
     }
 
+    /**
+     * Accounts are shared by all dimensions, so they live in the overworld's data.
+     */
     public static AccountWorldSavedData get(ServerWorld world) {
-        return world.getSavedData().getOrCreate(AccountWorldSavedData::new, DATA_NAME);
+        return get(world.getServer());
+    }
+
+    private static AccountWorldSavedData get(MinecraftServer server) {
+        return server.func_241755_D_().getSavedData().getOrCreate(AccountWorldSavedData::new, DATA_NAME);
     }
 
     static class PlayerAccount {
@@ -149,7 +174,7 @@ public class AccountWorldSavedData extends WorldSavedData {
         }
 
         public PlayerAccount(String playerName) {
-            this(playerName, 50000);
+            this(playerName, STARTING_BALANCE);
         }
 
         public String getPlayerName() {
@@ -180,6 +205,107 @@ public class AccountWorldSavedData extends WorldSavedData {
             }
             balance -= amount;
             return amount;
+        }
+    }
+
+    /**
+     * One-time move from a separate set of accounts per dimension to a single shared one.
+     */
+    public static final class Migration {
+
+        private static final Logger LOGGER = LogManager.getLogger();
+
+        private Migration() {
+        }
+
+        /**
+         * Older versions kept a separate set of accounts in every dimension. Adds them to the overworld's once.
+         * The old files are left in place as a backup.
+         */
+        public static void run(MinecraftServer server) {
+            final AccountWorldSavedData data = get(server);
+            if (data.dimensionsMerged)
+                return;
+
+            final Path worldFolder = server.func_240776_a_(FolderName.DOT).normalize();
+            final Path overworldFile = worldFolder.resolve("data").resolve(DATA_NAME + ".dat");
+            final List<AccountWorldSavedData> others = new ArrayList<>();
+            try {
+                // The game replaces an unreadable file with empty data, so check the overworld's too.
+                if (Files.exists(overworldFile))
+                    load(overworldFile);
+                for (Path file : findDataFiles(worldFolder)) {
+                    if (!file.equals(overworldFile)) {
+                        others.add(load(file));
+                        LOGGER.info("Merging bank accounts from {}", file);
+                    }
+                }
+            } catch (Exception e) {
+                LOGGER.error("Could not read all bank account files, nothing was merged. Will retry on the next start.", e);
+                return;
+            }
+
+            merge(data, others);
+            data.dimensionsMerged = true;
+            data.markDirty();
+        }
+
+        private static List<Path> findDataFiles(Path worldFolder) throws IOException {
+            final List<Path> files = new ArrayList<>();
+            Files.walkFileTree(worldFolder, new SimpleFileVisitor<Path>() {
+                @Override
+                public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
+                    // A folder with its own level.dat is a copy of a world, not a dimension.
+                    return !dir.equals(worldFolder) && Files.exists(dir.resolve("level.dat"))
+                        ? FileVisitResult.SKIP_SUBTREE
+                        : FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+                    if (file.getFileName().toString().equals(DATA_NAME + ".dat"))
+                        files.add(file);
+                    return FileVisitResult.CONTINUE;
+                }
+            });
+            return files;
+        }
+
+        private static AccountWorldSavedData load(Path file) throws IOException {
+            try (InputStream in = Files.newInputStream(file)) {
+                final AccountWorldSavedData data = new AccountWorldSavedData();
+                data.read(CompressedStreamTools.readCompressed(in).getCompound("data"));
+                return data;
+            }
+        }
+
+        /**
+         * Sums the balances, skipping untouched accounts outside the overworld.
+         * A card number with different PINs loses its PIN, so the card has to be signed again.
+         */
+        private static void merge(AccountWorldSavedData data, List<AccountWorldSavedData> others) {
+            final Map<UUID, Long> totals = new HashMap<>();
+            data.accounts.forEach((player, account) -> totals.put(player, (long) account.getBalance()));
+
+            final Set<Integer> clashingCards = new HashSet<>();
+
+            for (AccountWorldSavedData other : others) {
+                other.accounts.forEach((player, account) -> {
+                    data.accounts.putIfAbsent(player, new PlayerAccount(account.getPlayerName()));
+                    if (account.getBalance() != STARTING_BALANCE)
+                        totals.merge(player, (long) account.getBalance(), Long::sum);
+                });
+                other.pinCodes.forEach((cardNumber, pinCode) -> {
+                    final String existing = data.pinCodes.putIfAbsent(cardNumber, pinCode);
+                    if (existing != null && !existing.equals(pinCode))
+                        clashingCards.add(cardNumber);
+                });
+                data.nextCardID = Math.max(data.nextCardID, other.nextCardID);
+            }
+
+            data.pinCodes.keySet().removeAll(clashingCards);
+            data.accounts.forEach((player, account) -> account.setBalance(
+                (int) Math.min(totals.getOrDefault(player, (long) STARTING_BALANCE), Integer.MAX_VALUE)));
         }
     }
 }
