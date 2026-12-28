@@ -42,3 +42,14 @@ tasks.withType<RunMinecraftTask>().configureEach {
     setWorkingDir(dir)
     doFirst { dir.mkdirs() }
 }
+
+repositories {
+    maven("https://cursemaven.com") {
+        content { includeGroup("curse.maven") }
+    }
+}
+
+// In-game NBT editor for debugging (/nbtedit). Not part of the built mod.
+dependencies {
+    runtimeOnly(rfg.deobf("curse.maven:nbtedit-247580:2448708"))
+}
