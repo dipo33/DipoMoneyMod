@@ -75,6 +75,7 @@ public class CreditCardItem extends MoneyItem {
      * the client send its copy back to replace the server's, which would give a blank card.
      */
     @Override
+    @Nullable
     public NBTTagCompound getNBTShareTag(ItemStack stack) {
         if (!stack.hasCapability(CreditCardProvider.CREDIT_CARD_CAPABILITY, null))
             return stack.getTagCompound();

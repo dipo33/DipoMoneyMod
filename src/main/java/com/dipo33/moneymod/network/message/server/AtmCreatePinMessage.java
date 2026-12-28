@@ -6,6 +6,7 @@ import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import io.netty.buffer.ByteBuf;
+import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
@@ -45,6 +46,7 @@ public class AtmCreatePinMessage implements IMessage {
 
     public static class Handler extends AbstractServerMessageHandler<AtmCreatePinMessage> {
         @Override
+        @Nullable
         protected IMessage handle(EntityPlayer player, AtmCreatePinMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
             ICreditCardInfo card = CreditCardProvider.get(player.getHeldItem(atm.getHand()));

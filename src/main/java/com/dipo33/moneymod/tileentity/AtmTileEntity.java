@@ -6,6 +6,8 @@ import com.dipo33.moneymod.migration.LegacyCreditCard;
 import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
+import java.util.Objects;
+import javax.annotation.Nullable;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -38,7 +40,7 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
     }
 
     public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
-        IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
         for (int i = 18; i < 36; i++) {
             if (stack.isEmpty())
                 return;
@@ -55,7 +57,7 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
     public int depositMoney(EntityPlayer player) {
         int balance = 0;
-        IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
         for (int i = 0; i < 18; i++) {
             balance += MoneyUtils.getValueByMoney(inventory.getStackInSlot(i));
@@ -102,12 +104,13 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
     }
 
     @Override
-    public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
+    public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
         return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY;
     }
 
     @Override
-    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
+    @Nullable
+    public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
         return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
     }
 

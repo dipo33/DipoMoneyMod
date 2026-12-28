@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.block;
 
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import java.util.Objects;
 import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
@@ -117,7 +118,7 @@ public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
         if (world.getTileEntity(pos) instanceof AtmTileEntity) {
             AtmTileEntity te = (AtmTileEntity) world.getTileEntity(pos);
-            IItemHandler cap = te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+            IItemHandler cap = Objects.requireNonNull(te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
             for (int i = 0; i < cap.getSlots(); ++i) {
                 ItemStack itemstack = cap.getStackInSlot(i);

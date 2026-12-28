@@ -2,6 +2,7 @@ package com.dipo33.moneymod.network.message.client;
 
 import com.dipo33.moneymod.client.gui.AtmScreen;
 import io.netty.buffer.ByteBuf;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
@@ -63,6 +64,7 @@ public class AtmMovingTextMessage implements IMessage {
 
     public static class Handler extends AbstractClientMessageHandler<AtmMovingTextMessage> {
         @Override
+        @Nullable
         protected IMessage handle(EntityPlayer player, AtmMovingTextMessage message, MessageContext ctx) {
             if (Minecraft.getMinecraft().currentScreen instanceof AtmScreen) {
                 ((AtmScreen) Minecraft.getMinecraft().currentScreen).setMessage(message.text);

@@ -2,6 +2,7 @@ package com.dipo33.moneymod.network.message.client;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.network.ModPacketHandler;
+import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
@@ -15,9 +16,11 @@ public abstract class AbstractClientMessageHandler<T extends IMessage> implement
      *
      * @return the reply to the server, or null for none
      */
+    @Nullable
     protected abstract IMessage handle(EntityPlayer player, T message, MessageContext ctx);
 
     @Override
+    @Nullable
     public final IMessage onMessage(T message, MessageContext ctx) {
         // Messages arrive on the network thread, but the game may only be changed on the main thread.
         FMLCommonHandler.instance().getWorldThread(ctx.netHandler).addScheduledTask(() -> {

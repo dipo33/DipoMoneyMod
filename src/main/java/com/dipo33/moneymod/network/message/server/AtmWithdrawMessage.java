@@ -7,6 +7,7 @@ import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import io.netty.buffer.ByteBuf;
+import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
@@ -48,6 +49,7 @@ public class AtmWithdrawMessage implements IMessage {
 
     public static class Handler extends AbstractServerMessageHandler<AtmWithdrawMessage> {
         @Override
+        @Nullable
         protected IMessage handle(EntityPlayer player, AtmWithdrawMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));
             ICreditCardInfo card = CreditCardProvider.get(player.getHeldItem(atm.getHand()));

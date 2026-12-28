@@ -1,12 +1,14 @@
 package com.dipo33.moneymod.util;
 
+import javax.annotation.Nullable;
 import net.minecraft.world.World;
 
 public class Location {
     private int x, y, z;
+    @Nullable
     private World world;
 
-    public Location(World world, int x, int y, int z) {
+    public Location(@Nullable World world, int x, int y, int z) {
         this.world = world;
         this.x = x;
         this.y = y;
@@ -25,6 +27,7 @@ public class Location {
         return z;
     }
 
+    @Nullable
     public World getWorld() {
         return world;
     }

@@ -4,6 +4,7 @@ import com.dipo33.moneymod.network.message.ByteBufferUtils;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.Location;
 import io.netty.buffer.ByteBuf;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
@@ -37,6 +38,7 @@ public class AtmOpenCloseMessage implements IMessage {
 
     public static class Handler extends AbstractClientMessageHandler<AtmOpenCloseMessage> {
         @Override
+        @Nullable
         protected IMessage handle(EntityPlayer player, AtmOpenCloseMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) Minecraft.getMinecraft().world
                 .getTileEntity(new BlockPos(message.loc.getX(), message.loc.getY(), message.loc.getZ()));

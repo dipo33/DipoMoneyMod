@@ -2,6 +2,7 @@ package com.dipo33.moneymod.util;
 
 import com.dipo33.moneymod.init.ModItems;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
@@ -57,7 +58,7 @@ public class MoneyUtils {
                 return ModItems.euro500;
         }
 
-        return null;
+        return Items.AIR;
     }
 
     public static ArrayList<EntityItem> randomCoinValue(LivingDropsEvent event, int low, int high) {

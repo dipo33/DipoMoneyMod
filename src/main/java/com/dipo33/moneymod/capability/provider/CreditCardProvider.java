@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.capability.provider;
 
 import com.dipo33.moneymod.capability.ICreditCardInfo;
+import javax.annotation.Nullable;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.util.EnumFacing;
@@ -23,12 +24,13 @@ public class CreditCardProvider implements ICapabilitySerializable<NBTBase> {
     }
 
     @Override
-    public boolean hasCapability(Capability<?> capability, EnumFacing facing) {
+    public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
         return capability == CREDIT_CARD_CAPABILITY;
     }
 
     @Override
-    public <T> T getCapability(Capability<T> capability, EnumFacing facing) {
+    @Nullable
+    public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
         return capability == CREDIT_CARD_CAPABILITY ? CREDIT_CARD_CAPABILITY.<T>cast(instance) : null;
     }
 
