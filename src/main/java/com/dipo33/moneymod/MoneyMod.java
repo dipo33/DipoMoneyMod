@@ -5,7 +5,6 @@ import com.dipo33.moneymod.util.Reference;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -17,8 +16,6 @@ public class MoneyMod {
 
     public MoneyMod() {
         instance = this;
-
-        MinecraftForge.EVENT_BUS.register(this);
     }
 
     @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
