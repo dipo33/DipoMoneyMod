@@ -13,8 +13,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Tuple;
-import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -84,13 +85,10 @@ public class EventHandler {
     }
 
     @SubscribeEvent
-    public static void onPlayerJoin(EntityJoinWorldEvent event) {
-        if (event.getWorld().isRemote)
-            return;
-        if (!(event.getEntity() instanceof PlayerEntity))
-            return;
-
-        final PlayerEntity player = (PlayerEntity) event.getEntity();
-        AccountWorldSavedData.get(event.getWorld()).createAccount(player.getUniqueID(), player.getGameProfile().getName());
+    public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        final PlayerEntity player = event.getPlayer();
+        if (AccountWorldSavedData.get(player.world).createAccount(player.getUniqueID(), player.getGameProfile().getName())) {
+            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.CREDIT_CARD.get()));
+        }
     }
 }

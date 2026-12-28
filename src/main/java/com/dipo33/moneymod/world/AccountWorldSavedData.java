@@ -37,17 +37,14 @@ public class AccountWorldSavedData extends WorldSavedData {
     private static final String DATA_NAME = MoneyMod.MODID + "_AccountData";
     private static final int STARTING_BALANCE = 50000;
 
-    private final Map<UUID, PlayerAccount> accounts;
-    private final Map<Integer, String> pinCodes;
-    private int nextCardID;
+    private final Map<UUID, PlayerAccount> accounts = new HashMap<>();
+    private final Map<Integer, String> pinCodes = new HashMap<>();
+    private int nextCardID = 0;
 
     private boolean dimensionsMerged;
 
     public AccountWorldSavedData() {
         super(DATA_NAME);
-        accounts = new HashMap<>();
-        pinCodes = new HashMap<>();
-        nextCardID = 0;
     }
 
     public String getPlayerName(UUID player) {
@@ -74,11 +71,15 @@ public class AccountWorldSavedData extends WorldSavedData {
         return withdrawal;
     }
 
-    public void createAccount(UUID player, String name) {
+    /**
+     * @return whether a new account was created
+     */
+    public boolean createAccount(UUID player, String name) {
         if (accounts.containsKey(player))
-            return;
+            return false;
         accounts.put(player, new PlayerAccount(name));
         this.markDirty();
+        return true;
     }
 
     public int getNextCardID() {
