@@ -2,7 +2,6 @@ package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.util.Reference;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -33,7 +32,7 @@ public class ModRegistryHandler {
     }
 
     private static Item create(String name) {
-        return new Item(new Item.Properties().group(ItemGroup.MISC))
+        return new Item(new Item.Properties().group(ModItemGroups.MOD_ITEM_GROUP))
             .setRegistryName(new ResourceLocation(Reference.MODID, name));
     }
 }
