@@ -12,8 +12,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class AtmLoginMessage implements IMessage {
+
+    private static final Logger LOGGER = LogManager.getLogger();
 
     private String PIN;
     private int x, y, z;
@@ -57,6 +61,7 @@ public class AtmLoginMessage implements IMessage {
                 atm.attempts--;
 
                 if (atm.attempts < 1) {
+                    LOGGER.info("{} lost card {} to an ATM after too many wrong PINs", player.getGameProfile().getName(), card.getCardNumber());
                     player.inventory.setInventorySlotContents(player.inventory.currentItem, ItemStack.EMPTY);
                     return new AtmMovingTextMessage("msg.atm.card_eaten", (short) 4);
                 } else

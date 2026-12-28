@@ -38,7 +38,6 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
     }
 
     public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
-        System.out.println(getTileData().toString());
         IItemHandler inventory = this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
         for (int i = 18; i < 36; i++) {
             if (stack.isEmpty())
