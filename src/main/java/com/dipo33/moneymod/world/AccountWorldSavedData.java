@@ -98,7 +98,8 @@ public class AccountWorldSavedData extends WorldSavedData {
         this.markDirty();
     }
 
-    private <K, V> void readMap(CompoundNBT nbt, String nbtKey, Map<K, V> map, Function<CompoundNBT, K> keyReader, Function<CompoundNBT, V> valueReader) {
+    private <K, V> void readMap(CompoundNBT nbt, String nbtKey, Map<K, V> map,
+                                Function<CompoundNBT, K> keyReader, Function<CompoundNBT, V> valueReader) {
         map.clear();
         nbt.getList(nbtKey, Constants.NBT.TAG_COMPOUND).forEach(entry ->
             map.put(keyReader.apply((CompoundNBT) entry), valueReader.apply((CompoundNBT) entry))
