@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.init.ModContainerTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.ClickType;
@@ -9,7 +10,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
-import com.dipo33.moneymod.init.ModContainerTypes;
 
 public class WalletContainer extends Container {
 
@@ -20,7 +20,7 @@ public class WalletContainer extends Container {
         this.WALLET = wallet;
 
         IItemHandler walletInventory = this.WALLET.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
-                () -> new NullPointerException("Null WALLET capability")
+            () -> new NullPointerException("Null WALLET capability")
         );
         for (int j = 0; j < 3; ++j) {
             for (int k = 0; k < 9; ++k) {

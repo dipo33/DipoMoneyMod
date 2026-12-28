@@ -1,5 +1,8 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.init.ModContainerTypes;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.ClickType;
@@ -11,9 +14,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.IWorldPosCallable;
 import net.minecraftforge.items.SlotItemHandler;
-import com.dipo33.moneymod.init.ModBlocks;
-import com.dipo33.moneymod.init.ModContainerTypes;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 import java.util.Objects;
 

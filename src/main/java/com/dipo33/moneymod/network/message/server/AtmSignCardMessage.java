@@ -1,16 +1,16 @@
 package com.dipo33.moneymod.network.message.server;
 
-import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.network.PacketBuffer;
-import net.minecraft.util.Hand;
-import net.minecraftforge.fml.network.NetworkEvent;
-import net.minecraftforge.fml.network.PacketDistributor;
 import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.client.AtmCardSignedMessage;
 import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.util.Hand;
+import net.minecraftforge.fml.network.NetworkEvent;
+import net.minecraftforge.fml.network.PacketDistributor;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -38,12 +38,12 @@ public class AtmSignCardMessage {
         ctx.get().enqueueWork(() -> {
             final ServerPlayerEntity sender = Objects.requireNonNull(ctx.get().getSender());
             final ICreditCardInfo cap = sender.getHeldItem(this.hand).getCapability(CreditCardProvider.CREDIT_CARD_CAPABILITY).orElseThrow(
-                    () -> new NullPointerException("Null CreditCard capability")
+                () -> new NullPointerException("Null CreditCard capability")
             );
 
             if (cap.hasOwner()) {
                 ModPacketHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
+                    PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
                 );
                 return;
             }
@@ -51,8 +51,8 @@ public class AtmSignCardMessage {
             cap.init(sender.getGameProfile().getId(), Objects.requireNonNull(ctx.get().getSender()).getServerWorld());
             AccountWorldSavedData.get(sender.getServerWorld()).setCardPIN(cap.getCardNumber(), this.pinCode);
             ModPacketHandler.INSTANCE.send(
-                    PacketDistributor.PLAYER.with(() -> ctx.get().getSender()),
-                    new AtmCardSignedMessage(true, Objects.requireNonNull(ctx.get().getSender()).getGameProfile().getName())
+                PacketDistributor.PLAYER.with(() -> ctx.get().getSender()),
+                new AtmCardSignedMessage(true, Objects.requireNonNull(ctx.get().getSender()).getGameProfile().getName())
             );
         });
         ctx.get().setPacketHandled(true);

@@ -1,11 +1,11 @@
 package com.dipo33.moneymod.capability.storage;
 
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.Capability.IStorage;
-import com.dipo33.moneymod.capability.ICreditCardInfo;
 
 import javax.annotation.Nullable;
 

@@ -1,5 +1,10 @@
 package com.dipo33.moneymod.tileentity;
 
+import com.dipo33.moneymod.container.AtmContainer;
+import com.dipo33.moneymod.datagen.tag.ModItemTags;
+import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.init.ModTileEntityTypes;
+import com.dipo33.moneymod.item.MoneyItem;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.Container;
@@ -11,11 +16,6 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
-import com.dipo33.moneymod.container.AtmContainer;
-import com.dipo33.moneymod.datagen.tag.ModItemTags;
-import com.dipo33.moneymod.init.ModBlocks;
-import com.dipo33.moneymod.init.ModTileEntityTypes;
-import com.dipo33.moneymod.item.MoneyItem;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;

@@ -1,19 +1,18 @@
 package com.dipo33.moneymod.network.message.server;
 
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.provider.CreditCardProvider;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmBalanceMessage;
+import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.network.NetworkEvent;
 import net.minecraftforge.fml.network.PacketDistributor;
-import com.dipo33.moneymod.capability.ICreditCardInfo;
-import com.dipo33.moneymod.capability.provider.CreditCardProvider;
-import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.message.client.AtmBalanceMessage;
-import com.dipo33.moneymod.network.message.client.AtmErrorMessage;
-import com.dipo33.moneymod.network.message.client.AtmWrongPasswordMessage;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import com.dipo33.moneymod.world.AccountWorldSavedData;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -41,12 +40,12 @@ public class AtmDepositMessage {
         ctx.get().enqueueWork(() -> {
             final ServerPlayerEntity sender = Objects.requireNonNull(ctx.get().getSender());
             final ICreditCardInfo cap = sender.getHeldItem(this.hand).getCapability(CreditCardProvider.CREDIT_CARD_CAPABILITY).orElseThrow(
-                    () -> new NullPointerException("Null CreditCard capability")
+                () -> new NullPointerException("Null CreditCard capability")
             );
 
             if (!cap.hasOwner()) {
                 ModPacketHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
+                    PacketDistributor.PLAYER.with(() -> sender), new AtmErrorMessage()
                 );
                 return;
             }
@@ -56,8 +55,8 @@ public class AtmDepositMessage {
             if (atmTileEntity != null) {
                 accountData.deposit(cap.getOwner(), atmTileEntity.deposit());
                 ModPacketHandler.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> sender),
-                        new AtmBalanceMessage(accountData.getBalance(cap.getOwner()))
+                    PacketDistributor.PLAYER.with(() -> sender),
+                    new AtmBalanceMessage(accountData.getBalance(cap.getOwner()))
                 );
             }
         });

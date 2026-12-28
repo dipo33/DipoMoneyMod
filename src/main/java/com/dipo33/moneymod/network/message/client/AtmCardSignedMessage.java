@@ -1,12 +1,12 @@
 package com.dipo33.moneymod.network.message.client;
 
+import com.dipo33.moneymod.client.gui.AtmScreen;
+import com.dipo33.moneymod.client.gui.widget.AtmTextComponent;
+import com.dipo33.moneymod.container.ContainerHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fml.network.NetworkEvent;
-import com.dipo33.moneymod.client.gui.AtmScreen;
-import com.dipo33.moneymod.client.gui.widget.AtmTextComponent;
-import com.dipo33.moneymod.container.ContainerHelper;
 
 import java.util.function.Supplier;
 
@@ -38,12 +38,12 @@ public class AtmCardSignedMessage {
                 atmScreen.displayPIN.clear();
                 if (cardSigned)
                     atmScreen.displayMain = new AtmTextComponent(
-                            ContainerHelper.getUnlocalizedText("atm_login"),
-                            this.owner
+                        ContainerHelper.getUnlocalizedText("atm_login"),
+                        this.owner
                     );
                 else
                     atmScreen.displayMain = new AtmTextComponent(
-                            ContainerHelper.getUnlocalizedText("card_not_signed")
+                        ContainerHelper.getUnlocalizedText("card_not_signed")
                     );
             }
         });

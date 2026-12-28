@@ -1,13 +1,13 @@
 package com.dipo33.moneymod.capability;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.capability.provider.WalletProvider;
 import com.dipo33.moneymod.init.ModItems;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class CapabilityHandler {
     public static final ResourceLocation WALLET_CAP = new ResourceLocation(MoneyMod.MODID, "wallet");

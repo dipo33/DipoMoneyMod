@@ -1,13 +1,12 @@
 package com.dipo33.moneymod.entity.villager;
 
+import com.dipo33.moneymod.config.MoneyConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.merchant.villager.VillagerTrades;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.MerchantOffer;
-import com.dipo33.moneymod.config.MoneyConfig;
 
-import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -19,12 +18,12 @@ public class ModVillagerTrades {
 
     static {
         EXCHANGER_TRADES.put(1, Arrays.asList(
-                new VillagerTrades.ITrade[]{
-                        new VillagerTrade(new ItemStack(Items.EMERALD), MoneyConfig.emeraldValue, 16, 0),
-                        new VillagerTrade(MoneyConfig.emeraldValue, new ItemStack(Items.EMERALD), 16, 0),
-                        new VillagerTrade(new ItemStack(Items.GOLD_INGOT), MoneyConfig.goldValue, 16, 0),
-                        new VillagerTrade(MoneyConfig.goldValue, new ItemStack(Items.GOLD_INGOT), 16, 0)
-                })
+            new VillagerTrades.ITrade[]{
+                new VillagerTrade(new ItemStack(Items.EMERALD), MoneyConfig.emeraldValue, 16, 0),
+                new VillagerTrade(MoneyConfig.emeraldValue, new ItemStack(Items.EMERALD), 16, 0),
+                new VillagerTrade(new ItemStack(Items.GOLD_INGOT), MoneyConfig.goldValue, 16, 0),
+                new VillagerTrade(MoneyConfig.goldValue, new ItemStack(Items.GOLD_INGOT), 16, 0)
+            })
         );
     }
 

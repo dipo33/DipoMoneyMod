@@ -1,5 +1,7 @@
 package com.dipo33.moneymod.block;
 
+import com.dipo33.moneymod.init.ModTileEntityTypes;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.HorizontalBlock;
@@ -12,8 +14,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.World;
 import net.minecraftforge.items.ItemStackHandler;
-import com.dipo33.moneymod.init.ModTileEntityTypes;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 import javax.annotation.Nullable;
 
@@ -22,7 +22,7 @@ public class AtmBlock extends HorizontalBlock {
     public AtmBlock(Properties properties) {
         super(properties.lightValue(15));
         super.setDefaultState(this.getDefaultState()
-                .with(HORIZONTAL_FACING, Direction.NORTH)
+            .with(HORIZONTAL_FACING, Direction.NORTH)
         );
     }
 

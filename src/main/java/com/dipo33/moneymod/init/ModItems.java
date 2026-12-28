@@ -1,13 +1,13 @@
 package com.dipo33.moneymod.init;
 
-import net.minecraft.item.Item;
-import net.minecraftforge.fml.RegistryObject;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.item.CreditCardItem;
 import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.item.WalletItem;
+import net.minecraft.item.Item;
+import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class ModItems {
     public static final DeferredRegister<Item> ITEMS = new DeferredRegister<>(ForgeRegistries.ITEMS, MoneyMod.MODID);
