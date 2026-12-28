@@ -23,9 +23,9 @@ public class CreditCardStorage implements IStorage<ICreditCardInfo> {
 
     @Override
     public void readNBT(Capability<ICreditCardInfo> capability, ICreditCardInfo instance, Direction side, INBT nbt) {
-        CompoundNBT compoundNBT = (CompoundNBT) nbt;
-        instance.setHasOwner(compoundNBT.getBoolean("HasOwner"));
-        instance.setOwner(compoundNBT.getUniqueId("Owner"));
-        instance.setCardNumber(compoundNBT.getInt("Number"));
+        CompoundNBT compound = (CompoundNBT) nbt;
+        instance.setHasOwner(compound.getBoolean("HasOwner"));
+        instance.setOwner(compound.getUniqueId("Owner"));
+        instance.setCardNumber(compound.getInt("Number"));
     }
 }

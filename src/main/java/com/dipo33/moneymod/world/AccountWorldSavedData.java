@@ -74,8 +74,9 @@ public class AccountWorldSavedData extends WorldSavedData {
      * @return whether a new account was created
      */
     public boolean createAccount(UUID player, String name) {
-        if (accounts.containsKey(player))
+        if (accounts.containsKey(player)) {
             return false;
+        }
         accounts.put(player, new PlayerAccount(name));
         this.markDirty();
         return true;
@@ -84,11 +85,6 @@ public class AccountWorldSavedData extends WorldSavedData {
     public int getNextCardID() {
         this.markDirty();
         return this.nextCardID++;
-    }
-
-    public void setNextCardID(int nextCardID) {
-        this.nextCardID = nextCardID;
-        this.markDirty();
     }
 
     @Nullable
@@ -103,19 +99,19 @@ public class AccountWorldSavedData extends WorldSavedData {
 
     private <K, V> void readMap(CompoundNBT nbt, String nbtKey, Map<K, V> map, Function<CompoundNBT, K> keyReader, Function<CompoundNBT, V> valueReader) {
         map.clear();
-        nbt.getList(nbtKey, Constants.NBT.TAG_COMPOUND).forEach(entry -> {
-            map.put(keyReader.apply((CompoundNBT) entry), valueReader.apply((CompoundNBT) entry));
-        });
+        nbt.getList(nbtKey, Constants.NBT.TAG_COMPOUND).forEach(entry ->
+            map.put(keyReader.apply((CompoundNBT) entry), valueReader.apply((CompoundNBT) entry))
+        );
     }
 
     private <K, V> ListNBT writeMap(Map<K, V> map, TriConsumer<CompoundNBT, K, V> writer) {
-        ListNBT listNBT = new ListNBT();
+        ListNBT list = new ListNBT();
         map.forEach((key, value) -> {
-            CompoundNBT compoundNBT = new CompoundNBT();
-            writer.accept(compoundNBT, key, value);
-            listNBT.add(compoundNBT);
+            CompoundNBT entry = new CompoundNBT();
+            writer.accept(entry, key, value);
+            list.add(entry);
         });
-        return listNBT;
+        return list;
     }
 
     @Override
@@ -135,14 +131,14 @@ public class AccountWorldSavedData extends WorldSavedData {
     @Override
     public CompoundNBT write(CompoundNBT compound) {
         compound.putInt("NextCardID", this.nextCardID);
-        compound.put("Accounts", writeMap(accounts, (compoundNBT, player, account) -> {
-            compoundNBT.putUniqueId("Player", player);
-            compoundNBT.putString("PlayerName", account.getPlayerName());
-            compoundNBT.putInt("Balance", account.getBalance());
+        compound.put("Accounts", writeMap(accounts, (entry, player, account) -> {
+            entry.putUniqueId("Player", player);
+            entry.putString("PlayerName", account.getPlayerName());
+            entry.putInt("Balance", account.getBalance());
         }));
-        compound.put("PinCodes", writeMap(pinCodes, (compoundNBT, cardNumber, pinCode) -> {
-            compoundNBT.putInt("CardNumber", cardNumber);
-            compoundNBT.putString("PIN", pinCode);
+        compound.put("PinCodes", writeMap(pinCodes, (entry, cardNumber, pinCode) -> {
+            entry.putInt("CardNumber", cardNumber);
+            entry.putString("PIN", pinCode);
         }));
         compound.putBoolean("DimensionsMerged", this.dimensionsMerged);
         return compound;
@@ -164,7 +160,6 @@ public class AccountWorldSavedData extends WorldSavedData {
     }
 
     static class PlayerAccount {
-
         private String playerName;
         private int balance;
 
@@ -198,13 +193,9 @@ public class AccountWorldSavedData extends WorldSavedData {
         }
 
         public int withdraw(int amount) {
-            if (amount > balance) {
-                amount = balance;
-                balance = 0;
-                return amount;
-            }
-            balance -= amount;
-            return amount;
+            final int withdrawn = Math.min(amount, balance);
+            balance -= withdrawn;
+            return withdrawn;
         }
     }
 
