@@ -25,12 +25,12 @@ public class WalletProvider implements ICapabilitySerializable<NBTBase> {
 
     @Override
     public NBTBase serializeNBT() {
-        return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.getStorage().writeNBT(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.inventory, null);
+        return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.writeNBT(this.inventory, null);
     }
 
     @Override
     public void deserializeNBT(NBTBase nbt) {
-        CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.getStorage().readNBT(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.inventory, null, nbt);
+        CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.readNBT(this.inventory, null, nbt);
     }
 
 }
