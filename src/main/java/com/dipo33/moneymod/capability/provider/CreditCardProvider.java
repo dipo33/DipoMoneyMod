@@ -1,13 +1,12 @@
 package com.dipo33.moneymod.capability.provider;
 
+import com.dipo33.moneymod.capability.ICreditCardInfo;
 import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
-import com.dipo33.moneymod.capability.CreditCardInfo;
-import com.dipo33.moneymod.capability.ICreditCardInfo;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -15,9 +14,9 @@ import javax.annotation.Nullable;
 public class CreditCardProvider implements ICapabilitySerializable<INBT> {
 
     @CapabilityInject(ICreditCardInfo.class)
-    public static final Capability<ICreditCardInfo> CREDIT_CARD_CAPABILITY = null;
+    public static final Capability<ICreditCardInfo> CREDIT_CARD_CAPABILITY = injected();
 
-    private final ICreditCardInfo instance = new CreditCardInfo();
+    private final ICreditCardInfo instance = CREDIT_CARD_CAPABILITY.getDefaultInstance();
     private final LazyOptional<ICreditCardInfo> lazyOptional = LazyOptional.of(() -> instance);
 
     @Nonnull
@@ -28,11 +27,20 @@ public class CreditCardProvider implements ICapabilitySerializable<INBT> {
 
     @Override
     public INBT serializeNBT() {
-        return CREDIT_CARD_CAPABILITY.getStorage().writeNBT(CREDIT_CARD_CAPABILITY, this.instance, null);
+        return CREDIT_CARD_CAPABILITY.writeNBT(this.instance, null);
     }
 
     @Override
     public void deserializeNBT(INBT nbt) {
-        CREDIT_CARD_CAPABILITY.getStorage().readNBT(CREDIT_CARD_CAPABILITY, this.instance, null, nbt);
+        CREDIT_CARD_CAPABILITY.readNBT(this.instance, null, nbt);
+    }
+
+    /**
+     * Placeholder: Forge sets the field through reflection.
+     */
+    @Nonnull
+    @SuppressWarnings("ConstantConditions")
+    private static <T> T injected() {
+        return null;
     }
 }
