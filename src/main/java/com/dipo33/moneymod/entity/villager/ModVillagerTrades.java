@@ -1,15 +1,15 @@
 package com.dipo33.moneymod.entity.villager;
 
-import java.util.Random;
-
+import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.util.MoneyUtils;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
-import com.dipo33.moneymod.config.MoneyConfig;
-import com.dipo33.moneymod.util.MoneyUtils;
+
+import java.util.Random;
 
 public class ModVillagerTrades implements VillagerRegistry.IVillageTradeHandler {
 

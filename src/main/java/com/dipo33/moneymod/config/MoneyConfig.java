@@ -73,9 +73,9 @@ public class MoneyConfig {
         creeperDropMax = config.getInt("creeperDropMax", "Mobs.Creeper", 2, 0, 500000, "Maximum amount of money dropped by creeper (value is in cents)");
 
         silverfishDropMin = config.getInt("silverfishDropMin", "Mobs.Silverfish", 1, 0, 500000,
-                "Minimum amount of money dropped by silverfish (value is in cents)");
+            "Minimum amount of money dropped by silverfish (value is in cents)");
         silverfishDropMax = config.getInt("silverfishDropMax", "Mobs.Silverfish", 2, 0, 500000,
-                "Maximum amount of money dropped by silverfish (value is in cents)");
+            "Maximum amount of money dropped by silverfish (value is in cents)");
 
         slimeSDropMin = config.getInt("slimeSDropMin", "Mobs.Slime", 1, 0, 500000, "Minimum amount of money dropped by small slime (value is in cents)");
         slimeSDropMax = config.getInt("slimeSDropMax", "Mobs.Slime", 2, 0, 500000, "Maximum amount of money dropped by small slime (value is in cents)");
@@ -85,9 +85,9 @@ public class MoneyConfig {
         slimeLDropMax = config.getInt("slimeLDropMax", "Mobs.Slime", 5, 0, 500000, "Maximum amount of money dropped by large slime (value is in cents)");
 
         caveSpiderDropMin = config.getInt("caveSpiderDropMin", "Mobs.CaveSpider", 2, 0, 500000,
-                "Minimum amount of money dropped by cave spider (value is in cents)");
+            "Minimum amount of money dropped by cave spider (value is in cents)");
         caveSpiderDropMax = config.getInt("caveSpiderDropMax", "Mobs.CaveSpider", 5, 0, 500000,
-                "Maximum amount of money dropped by cave spider (value is in cents)");
+            "Maximum amount of money dropped by cave spider (value is in cents)");
 
         ghastDropMin = config.getInt("ghastDropMin", "Mobs.Ghast", 5, 0, 500000, "Minimum amount of money dropped by ghast (value is in cents)");
         ghastDropMax = config.getInt("ghastDropMax", "Mobs.Ghast", 10, 0, 500000, "Maximum amount of money dropped by ghast (value is in cents)");
@@ -96,9 +96,9 @@ public class MoneyConfig {
         blazeDropMax = config.getInt("blazeDropMax", "Mobs.Blaze", 10, 0, 500000, "Maximum amount of money dropped by blaze (value is in cents)");
 
         pigZombieDropMin = config.getInt("pigZombieDropMin", "Mobs.PigZombie", 5, 0, 500000,
-                "Minimum amount of money dropped by pig zombie (value is in cents)");
+            "Minimum amount of money dropped by pig zombie (value is in cents)");
         pigZombieDropMax = config.getInt("pigZombieDropMax", "Mobs.PigZombie", 10, 0, 500000,
-                "Maximum amount of money dropped by pig zombie (value is in cents)");
+            "Maximum amount of money dropped by pig zombie (value is in cents)");
 
         endermanDropMin = config.getInt("endermanDropMin", "Mobs.Enderman", 10, 0, 500000, "Minimum amount of money dropped by enderman (value is in cents)");
         endermanDropMax = config.getInt("endermanDropMax", "Mobs.Enderman", 20, 0, 500000, "Maximum amount of money dropped by enderman (value is in cents)");
@@ -107,35 +107,35 @@ public class MoneyConfig {
         witchDropMax = config.getInt("witchDropMax", "Mobs.Witch", 20, 0, 500000, "Maximum amount of money dropped by witch (value is in cents)");
 
         magmaCubeSDropMin = config.getInt("magmaCubeSDropMin", "Mobs.MagmaCube", 10, 0, 500000,
-                "Minimum amount of money dropped by small magma cube (value is in cents)");
+            "Minimum amount of money dropped by small magma cube (value is in cents)");
         magmaCubeSDropMax = config.getInt("magmaCubeSDropMax", "Mobs.MagmaCube", 12, 0, 500000,
-                "Maximum amount of money dropped by small magma cube (value is in cents)");
+            "Maximum amount of money dropped by small magma cube (value is in cents)");
         magmaCubeMDropMin = config.getInt("magmaCubeMDropMin", "Mobs.MagmaCube", 12, 0, 500000,
-                "Minimum amount of money dropped by middle magma cube (value is in cents)");
+            "Minimum amount of money dropped by middle magma cube (value is in cents)");
         magmaCubeMDropMax = config.getInt("magmaCubeMDropMax", "Mobs.MagmaCube", 15, 0, 500000,
-                "Maximum amount of money dropped by middle magma cube (value is in cents)");
+            "Maximum amount of money dropped by middle magma cube (value is in cents)");
         magmaCubeLDropMin = config.getInt("magmaCubeLDropMin", "Mobs.MagmaCube", 15, 0, 500000,
-                "Minimum amount of money dropped by large magma cube (value is in cents)");
+            "Minimum amount of money dropped by large magma cube (value is in cents)");
         magmaCubeLDropMax = config.getInt("magmaCubeLDropMax", "Mobs.MagmaCube", 20, 0, 500000,
-                "Maximum amount of money dropped by large magma cube (value is in cents)");
+            "Maximum amount of money dropped by large magma cube (value is in cents)");
 
         zombieVillagerDropMin = config.getInt("zombieVillagerDropMin", "Mobs.ZombieVillager", 10, 0, 500000,
-                "Minimum amount of money dropped by zombie villager (value is in cents)");
+            "Minimum amount of money dropped by zombie villager (value is in cents)");
         zombieVillagerDropMax = config.getInt("zombieVillagerDropMax", "Mobs.ZombieVillager", 20, 0, 500000,
-                "Maximum amount of money dropped by zombie villager (value is in cents)");
+            "Maximum amount of money dropped by zombie villager (value is in cents)");
 
         witherSkeletonDropMin = config.getInt("witherSkeletonDropMin", "Mobs.WitherSkeleton", 10, 0, 500000,
-                "Minimum amount of money dropped by wither skeleton (value is in cents)");
+            "Minimum amount of money dropped by wither skeleton (value is in cents)");
         witherSkeletonDropMax = config.getInt("witherSkeletonDropMax", "Mobs.WitherSkeleton", 20, 0, 500000,
-                "Maximum amount of money dropped by wither skeleton (value is in cents)");
+            "Maximum amount of money dropped by wither skeleton (value is in cents)");
 
         witherDropMin = config.getInt("witherDropMin", "Mobs.Wither", 20, 0, 500000, "Minimum amount of money dropped by wither (value is in cents)");
         witherDropMax = config.getInt("witherDropMax", "Mobs.Wither", 50, 0, 500000, "Maximum amount of money dropped by wither (value is in cents)");
 
         enderDragonDropMin = config.getInt("enderDragonDropMin", "Mobs.EnderDragon", 50, 0, 500000,
-                "Minimum amount of money dropped by ender dragon (value is in cents)");
+            "Minimum amount of money dropped by ender dragon (value is in cents)");
         enderDragonDropMax = config.getInt("enderDragonDropMax", "Mobs.EnderDragon", 100, 0, 500000,
-                "Maximum amount of money dropped by ender dragon (value is in cents)");
+            "Maximum amount of money dropped by ender dragon (value is in cents)");
 
         config.save();
     }

@@ -1,18 +1,17 @@
 package com.dipo33.moneymod.client.gui.widget;
 
-import org.lwjgl.opengl.GL11;
-
+import com.dipo33.moneymod.util.Reference;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.util.ResourceLocation;
-import com.dipo33.moneymod.util.Reference;
+import org.lwjgl.opengl.GL11;
 
 public class AtmButton extends GuiButton {
 
     private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(Reference.MODID,
-            "textures/gui/container/atm.png");
+        "textures/gui/container/atm.png");
     private final short type;
 
     public AtmButton(int id, int xPos, int yPos, String displayString, short type) {
@@ -27,7 +26,7 @@ public class AtmButton extends GuiButton {
             minecraft.getTextureManager().bindTexture(BUTTON_TEXTURES);
             GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             this.field_146123_n = mouseX >= this.xPosition && mouseY >= this.yPosition
-                    && mouseX < this.xPosition + this.width && mouseY < this.yPosition + this.height;
+                && mouseX < this.xPosition + this.width && mouseY < this.yPosition + this.height;
             int k = this.getHoverState(this.field_146123_n);
             GL11.glEnable(GL11.GL_BLEND);
             OpenGlHelper.glBlendFunc(770, 771, 1, 0);
@@ -52,7 +51,7 @@ public class AtmButton extends GuiButton {
             }
 
             this.drawCenteredString(fontrenderer, this.displayString, this.xPosition + this.width / 2,
-                    this.yPosition + (this.height - 8) / 2, l);
+                this.yPosition + (this.height - 8) / 2, l);
         }
     }
 }

@@ -1,8 +1,8 @@
 package com.dipo33.moneymod.init;
 
-import net.minecraft.block.Block;
-import cpw.mods.fml.common.registry.GameRegistry;
 import com.dipo33.moneymod.block.AtmBlock;
+import cpw.mods.fml.common.registry.GameRegistry;
+import net.minecraft.block.Block;
 
 public class ModBlocks {
     public static AtmBlock atm = new AtmBlock("atm");

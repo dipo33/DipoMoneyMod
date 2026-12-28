@@ -1,8 +1,8 @@
 package com.dipo33.moneymod.util;
 
-import java.util.UUID;
-
 import net.minecraft.nbt.NBTTagCompound;
+
+import java.util.UUID;
 
 /**
  * UUIDs in NBT, stored the way later versions of the game store them.

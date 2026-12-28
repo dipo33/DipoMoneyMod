@@ -1,10 +1,10 @@
 package com.dipo33.moneymod.item;
 
+import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.network.GuiHandler;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.network.GuiHandler;
 
 public class WalletItem extends MoneyItem {
 

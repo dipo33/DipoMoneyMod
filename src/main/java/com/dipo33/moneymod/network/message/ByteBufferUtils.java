@@ -1,7 +1,7 @@
 package com.dipo33.moneymod.network.message;
 
-import io.netty.buffer.ByteBuf;
 import com.dipo33.moneymod.util.Location;
+import io.netty.buffer.ByteBuf;
 
 public class ByteBufferUtils {
 

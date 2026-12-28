@@ -1,10 +1,10 @@
 package com.dipo33.moneymod.init;
 
-import cpw.mods.fml.common.registry.GameRegistry;
-import net.minecraft.item.Item;
 import com.dipo33.moneymod.item.CreditCardItem;
 import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.item.WalletItem;
+import cpw.mods.fml.common.registry.GameRegistry;
+import net.minecraft.item.Item;
 
 public class ModItems {
 

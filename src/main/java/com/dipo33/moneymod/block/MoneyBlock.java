@@ -1,9 +1,9 @@
 package com.dipo33.moneymod.block;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.util.Reference;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 
 public class MoneyBlock extends Block {
 

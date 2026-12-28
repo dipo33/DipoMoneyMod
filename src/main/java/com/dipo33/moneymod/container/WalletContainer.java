@@ -1,20 +1,20 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.container.slot.WalletSlot;
+import com.dipo33.moneymod.inventory.WalletInventory;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import com.dipo33.moneymod.container.slot.WalletSlot;
-import com.dipo33.moneymod.inventory.WalletInventory;
 
 public class WalletContainer extends Container {
 
     private final IInventory walletInventory;
 
     private static final int INV_START = WalletInventory.INV_SIZE, INV_END = INV_START + 26, HOTBAR_START = INV_END + 1,
-            HOTBAR_END = HOTBAR_START + 8;
+        HOTBAR_END = HOTBAR_START + 8;
 
     public WalletContainer(InventoryPlayer playerInventory, IInventory inventory) {
         walletInventory = inventory;

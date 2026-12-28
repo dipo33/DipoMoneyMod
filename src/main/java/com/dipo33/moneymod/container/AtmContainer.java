@@ -1,17 +1,17 @@
 package com.dipo33.moneymod.container;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.IInventory;
-import net.minecraft.inventory.Slot;
-import net.minecraft.item.ItemStack;
 import com.dipo33.moneymod.container.slot.AtmInputSlot;
 import com.dipo33.moneymod.container.slot.AtmOutputSlot;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
 
 public class AtmContainer extends Container {
 
@@ -94,7 +94,7 @@ public class AtmContainer extends Container {
     @Override
     public ItemStack slotClick(int slot, int button, int flag, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getStack() == player.getHeldItem() && getSlot(slot).getStack() != null
-                && getSlot(slot).getStack().getItem() == ModItems.creditCard) {
+            && getSlot(slot).getStack().getItem() == ModItems.creditCard) {
             return null;
         }
 
@@ -108,6 +108,6 @@ public class AtmContainer extends Container {
         this.te.attempts = 3;
         if (!player.worldObj.isRemote)
             ModPacketHandler.sendToDimension(new AtmOpenCloseMessage(true, this.te.xCoord, this.te.yCoord, this.te.zCoord),
-                    player.worldObj.provider.dimensionId);
+                player.worldObj.provider.dimensionId);
     }
 }

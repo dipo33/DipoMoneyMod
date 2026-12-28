@@ -1,13 +1,12 @@
 package com.dipo33.moneymod.client.renderer;
 
-import org.lwjgl.opengl.GL11;
-
+import com.dipo33.moneymod.client.model.AtmModel;
+import com.dipo33.moneymod.util.Reference;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import com.dipo33.moneymod.client.model.AtmModel;
-import com.dipo33.moneymod.util.Reference;
+import org.lwjgl.opengl.GL11;
 
 public class AtmTileEntityRenderer extends TileEntitySpecialRenderer {
 

@@ -1,9 +1,9 @@
 package com.dipo33.moneymod.client.renderer;
 
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
-import com.dipo33.moneymod.tileentity.AtmTileEntity;
 
 public class AtmItemRenderer implements IItemRenderer {
 
