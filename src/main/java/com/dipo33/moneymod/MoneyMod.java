@@ -23,7 +23,6 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 @Mod(MoneyMod.MODID)
 public class MoneyMod {
     public static final String MODID = "dipomoneymod";
-    public static MoneyMod instance;
 
     public MoneyMod() {
         final IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -31,8 +30,6 @@ public class MoneyMod {
         modEventBus.addListener(this::setup);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, MoneyConfig.CLIENT_SPEC);
-
-        instance = this;
 
         ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
