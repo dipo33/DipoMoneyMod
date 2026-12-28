@@ -1,6 +1,6 @@
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
-package com.dipo33.moneymod.item;
+package com.dipo33.moneymod.init;
 
 import mcp.MethodsReturnNonnullByDefault;
 
