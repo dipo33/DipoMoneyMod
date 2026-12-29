@@ -38,9 +38,9 @@ public class MoneyItem extends Item {
         return Items.AIR;
     }
 
-    public static int getCoinValue(Item item) {
-        if (item instanceof MoneyItem)
-            return ((MoneyItem) item).value;
+    public static int getValueInCents(ItemStack stack) {
+        if (stack.getItem() instanceof MoneyItem)
+            return ((MoneyItem) stack.getItem()).value * stack.getCount();
         return 0;
     }
 
