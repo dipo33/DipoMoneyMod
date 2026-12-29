@@ -12,8 +12,8 @@ public class WalletInventory implements IInventory {
     public static final int INV_SIZE = 27;
 
     private final ItemStack base;
-    private String walletCustomName;
     private final ItemStack[] inventory = new ItemStack[INV_SIZE];
+    private String walletCustomName;
 
     public WalletInventory(ItemStack stack) {
         this.base = stack;
