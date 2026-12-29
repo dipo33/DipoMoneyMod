@@ -13,6 +13,6 @@ public class ModBlocks {
     }
 
     private static void registerBlock(Block block) {
-        GameRegistry.registerBlock(block, block.getUnlocalizedName().substring(5));
+        GameRegistry.registerBlock(block, block.getUnlocalizedName().substring("tile.".length()));
     }
 }
