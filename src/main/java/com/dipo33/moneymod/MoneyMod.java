@@ -22,6 +22,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 @Mod(MoneyMod.MOD_ID)
 public class MoneyMod {
+
     public static final String MOD_ID = "dipomoneymod";
 
     public MoneyMod() {

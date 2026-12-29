@@ -162,6 +162,7 @@ public class AccountWorldSavedData extends WorldSavedData {
     }
 
     static class PlayerAccount {
+
         private String playerName;
         private int balance;
 
