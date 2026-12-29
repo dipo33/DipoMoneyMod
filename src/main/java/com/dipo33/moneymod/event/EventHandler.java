@@ -6,6 +6,7 @@ import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.init.ModVillagerProfessions;
 import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.merchant.villager.VillagerTrades;
 import net.minecraft.entity.monster.SlimeEntity;
@@ -59,11 +60,11 @@ public class EventHandler {
             return;
         if (MoneyConfig.ENTITIES.containsKey(event.getEntity().getType())) {
             Tuple<Integer, Integer> values = MoneyConfig.ENTITIES.get(event.getEntity().getType());
-            MoneyItem.addRandomMoneyDrop(event, values.getA(), values.getB());
+            MoneyUtils.addRandomMoneyDrop(event, values.getA(), values.getB());
         } else if (event.getEntity() instanceof SlimeEntity && MoneyConfig.SLIMES.containsKey(event.getEntity().getType())) {
             final SlimeEntity slime = (SlimeEntity) event.getEntity();
             Tuple<Integer, Integer> values = MoneyConfig.SLIMES.get(event.getEntity().getType()).get(slime.getSlimeSize());
-            MoneyItem.addRandomMoneyDrop(event, values.getA(), values.getB());
+            MoneyUtils.addRandomMoneyDrop(event, values.getA(), values.getB());
         }
     }
 

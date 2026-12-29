@@ -5,6 +5,7 @@ import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.Container;
@@ -67,19 +68,14 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     }
 
     public int withdraw(int value) {
-        while (value > 0) {
-            int max = MoneyItem.getMaxCoinValue(value);
-            ItemStack stack = new ItemStack(MoneyItem.getCoinByValue(max), value / max);
-            value -= (value / max) * max;
+        int leftover = 0;
+        for (ItemStack stack : MoneyUtils.getStacksForValue(value)) {
             for (int i = 18; i < 36 && !stack.isEmpty(); i++) {
                 stack = insertItemForce(i, stack, false);
             }
-            if (!stack.isEmpty()) {
-                value += MoneyItem.getValueInCents(stack);
-                return value;
-            }
+            leftover += MoneyItem.getValueInCents(stack);
         }
-        return 0;
+        return leftover;
     }
 
     public ItemStack insertItemForce(int slot, @Nonnull ItemStack stack, boolean simulate) {

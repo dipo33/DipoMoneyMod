@@ -1,61 +1,31 @@
 package com.dipo33.moneymod.item;
 
-import com.dipo33.moneymod.datagen.tag.ModItemTags;
-import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
-import java.util.Random;
+import java.util.Collections;
+import java.util.NavigableMap;
+import java.util.TreeMap;
 
 public class MoneyItem extends Item {
 
-    private static final int[] COIN_VALUES = {
-        50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1
-    };
+    private static final NavigableMap<Integer, MoneyItem> BY_VALUE = new TreeMap<>();
 
     private final int value;
 
     public MoneyItem(Properties properties, int value) {
         super(properties);
         this.value = value;
+        BY_VALUE.put(value, this);
     }
 
-    public static int getMaxCoinValue(int value) {
-        for (int coin : COIN_VALUES) {
-            if (value / coin > 0)
-                return coin;
-        }
-        return 0;
-    }
-
-    public static Item getCoinByValue(int value) {
-        for (Item item : ModItemTags.MONEY.getAllElements()) {
-            if (((MoneyItem) item).value == value)
-                return item;
-        }
-        return Items.AIR;
+    public static NavigableMap<Integer, MoneyItem> getByValue() {
+        return Collections.unmodifiableNavigableMap(BY_VALUE);
     }
 
     public static int getValueInCents(ItemStack stack) {
         if (stack.getItem() instanceof MoneyItem)
             return ((MoneyItem) stack.getItem()).value * stack.getCount();
         return 0;
-    }
-
-    public static void addRandomMoneyDrop(LivingDropsEvent event, int low, int high) {
-        int value = new Random().nextInt(high - low + 1) + low;
-
-        for (int coin : COIN_VALUES) {
-            int amount = value / coin;
-            value = value % coin;
-
-            if (amount > 0) {
-                ItemStack drop = new ItemStack(getCoinByValue(coin), amount);
-                ItemEntity entity = new ItemEntity(event.getEntity().getEntityWorld(), event.getEntity().getPosX(), event.getEntity().getPosY(), event.getEntity().getPosZ(), drop);
-                event.getDrops().add(entity);
-            }
-        }
     }
 }
