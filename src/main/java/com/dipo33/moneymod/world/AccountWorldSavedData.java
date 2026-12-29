@@ -47,6 +47,19 @@ public class AccountWorldSavedData extends WorldSavedData {
         super(name);
     }
 
+    /**
+     * The map storage is shared by all dimensions.
+     */
+    public static AccountWorldSavedData get(World world) {
+        final MapStorage storage = world.mapStorage;
+        AccountWorldSavedData data = (AccountWorldSavedData) storage.loadData(AccountWorldSavedData.class, DATA_NAME);
+        if (data == null) {
+            data = new AccountWorldSavedData(DATA_NAME);
+            storage.setData(DATA_NAME, data);
+        }
+        return data;
+    }
+
     public String getPlayerName(UUID player) {
         return accounts.get(player).getPlayerName();
     }
@@ -146,19 +159,6 @@ public class AccountWorldSavedData extends WorldSavedData {
             entry.setString("PIN", pinCode);
         }));
         compound.setBoolean("OldBalancesImported", this.oldBalancesImported);
-    }
-
-    /**
-     * The map storage is shared by all dimensions.
-     */
-    public static AccountWorldSavedData get(World world) {
-        final MapStorage storage = world.mapStorage;
-        AccountWorldSavedData data = (AccountWorldSavedData) storage.loadData(AccountWorldSavedData.class, DATA_NAME);
-        if (data == null) {
-            data = new AccountWorldSavedData(DATA_NAME);
-            storage.setData(DATA_NAME, data);
-        }
-        return data;
     }
 
     static class PlayerAccount {

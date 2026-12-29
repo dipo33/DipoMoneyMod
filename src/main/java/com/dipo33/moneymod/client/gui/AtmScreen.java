@@ -22,11 +22,10 @@ import org.lwjgl.opengl.GL11;
 
 public class AtmScreen extends GuiContainer implements Runnable {
 
-    private int posX, posY, posZ;
-
     private static final ResourceLocation atmGuiTexture = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
     private final IInventory inventoryATM;
+    private int posX, posY, posZ;
     private String message;
     private short messageType;
     private int money;
@@ -51,6 +50,20 @@ public class AtmScreen extends GuiContainer implements Runnable {
     private String movingText;
     private Thread thread;
     // private final AtmTileEntity te;
+
+    public AtmScreen(InventoryPlayer inventoryPlayer, AtmTileEntity inventoryATM) {
+        super(new AtmContainer(inventoryPlayer, inventoryATM));
+        this.inventoryPlayer = inventoryPlayer;
+        this.posX = inventoryATM.xCoord;
+        this.posY = inventoryATM.yCoord;
+        this.posZ = inventoryATM.zCoord;
+        this.inventoryATM = inventoryATM;
+        this.xSize = 243;
+        this.ySize = 222;
+        message = "";
+        movingText = "";
+        phase = -1;
+    }
 
     @SuppressWarnings("deprecation")
     public void setMessage(String message) {
@@ -78,20 +91,6 @@ public class AtmScreen extends GuiContainer implements Runnable {
         this.phase = phase;
         this.messageType = 2;
         this.name = name;
-    }
-
-    public AtmScreen(InventoryPlayer inventoryPlayer, AtmTileEntity inventoryATM) {
-        super(new AtmContainer(inventoryPlayer, inventoryATM));
-        this.inventoryPlayer = inventoryPlayer;
-        this.posX = inventoryATM.xCoord;
-        this.posY = inventoryATM.yCoord;
-        this.posZ = inventoryATM.zCoord;
-        this.inventoryATM = inventoryATM;
-        this.xSize = 243;
-        this.ySize = 222;
-        message = "";
-        movingText = "";
-        phase = -1;
     }
 
     @Override

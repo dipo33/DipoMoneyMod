@@ -9,9 +9,9 @@ import net.minecraft.nbt.NBTTagList;
 
 public class WalletInventory implements IInventory {
 
-    private final ItemStack base;
     public static final int INV_SIZE = 27;
 
+    private final ItemStack base;
     private String walletCustomName;
     private ItemStack[] inventory = new ItemStack[INV_SIZE];
 
