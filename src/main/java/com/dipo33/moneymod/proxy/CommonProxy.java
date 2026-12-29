@@ -22,7 +22,7 @@ public class CommonProxy {
     }
 
     public void init(FMLInitializationEvent event) {
-        ModOreDictionary.registerOreDicts();
+        ModOreDictionary.registerEntries();
         ModRecipes.registerRecipes();
         if (MoneyConfig.allowVillager)
             ModRegistration.registerVillagers();
