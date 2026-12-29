@@ -2,9 +2,9 @@ package com.dipo33.moneymod.tileentity;
 
 import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
-import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.migration.LegacyCreditCard;
 import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -61,7 +61,7 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
         IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
         for (int i = 0; i < 18; i++) {
-            balance += MoneyItem.getValueInCents(inventory.getStackInSlot(i));
+            balance += MoneyUtils.getValueInCents(inventory.getStackInSlot(i));
             inventory.extractItem(i, 64, false);
             ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, ItemStack.EMPTY));
         }
