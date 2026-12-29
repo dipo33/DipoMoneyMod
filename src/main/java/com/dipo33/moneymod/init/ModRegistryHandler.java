@@ -2,22 +2,47 @@ package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.config.MoneyConfig;
-import com.dipo33.moneymod.util.IHasModel;
+import com.dipo33.moneymod.item.CreditCardItem;
+import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.item.WalletItem;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 import net.minecraftforge.registries.IForgeRegistry;
+
+import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public class ModRegistryHandler {
 
     @SubscribeEvent
     public static void onItemRegister(RegistryEvent.Register<Item> event) {
-        event.getRegistry().registerAll(ModItems.ITEMS.toArray(new Item[0]));
+        event.getRegistry().registerAll(
+            new MoneyItem("cent1"),
+            new MoneyItem("cent2"),
+            new MoneyItem("cent5"),
+            new MoneyItem("cent10"),
+            new MoneyItem("cent20"),
+            new MoneyItem("cent50"),
+            new MoneyItem("euro1"),
+            new MoneyItem("euro2"),
+            new MoneyItem("euro5"),
+            new MoneyItem("euro10"),
+            new MoneyItem("euro20"),
+            new MoneyItem("euro50"),
+            new MoneyItem("euro100"),
+            new MoneyItem("euro200"),
+            new MoneyItem("euro500"),
+            new WalletItem("wallet"),
+            new CreditCardItem("credit_card"),
+            new ItemBlock(ModBlocks.atm).setRegistryName(Objects.requireNonNull(ModBlocks.atm.getRegistryName()))
+        );
     }
 
     @SubscribeEvent
@@ -27,16 +52,9 @@ public class ModRegistryHandler {
 
     @SubscribeEvent
     public static void onModelRegister(ModelRegistryEvent event) {
-        for (Item item : ModItems.ITEMS) {
-            if (item instanceof IHasModel) {
-                ((IHasModel) item).registerModels();
-            }
-        }
-
-        for (Block block : ModBlocks.BLOCKS) {
-            if (block instanceof IHasModel) {
-                ((IHasModel) block).registerModels();
-            }
+        for (Item item : ForgeRegistries.ITEMS) {
+            if (MoneyMod.MOD_ID.equals(Objects.requireNonNull(item.getRegistryName()).getNamespace()))
+                MoneyMod.proxy.registerItemRenderer(item, 0, "inventory");
         }
     }
 
