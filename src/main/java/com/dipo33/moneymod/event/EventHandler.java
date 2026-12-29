@@ -7,7 +7,6 @@ import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityBlaze;
 import net.minecraft.entity.monster.EntityCaveSpider;
 import net.minecraft.entity.monster.EntityCreeper;
@@ -44,8 +43,6 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
 
-import java.util.ArrayList;
-
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public class EventHandler {
 
@@ -55,107 +52,75 @@ public class EventHandler {
             return;
 
         if (event.getEntity() instanceof EntityZombie) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.zombieDropMin, MoneyConfig.zombieDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieDropMin, MoneyConfig.zombieDropMax);
         } else if (event.getEntity() instanceof EntityZombieVillager) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.zombieVillagerDropMin, MoneyConfig.zombieVillagerDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieVillagerDropMin, MoneyConfig.zombieVillagerDropMax);
         } else if (event.getEntity() instanceof EntitySkeleton) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.skeletonDropMin, MoneyConfig.skeletonDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.skeletonDropMin, MoneyConfig.skeletonDropMax);
         } else if (event.getEntity() instanceof EntityWitherSkeleton) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.witherSkeletonDropMin, MoneyConfig.witherSkeletonDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witherSkeletonDropMin, MoneyConfig.witherSkeletonDropMax);
         } else if (event.getEntity() instanceof EntitySpider) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.spiderDropMin, MoneyConfig.spiderDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.spiderDropMin, MoneyConfig.spiderDropMax);
         } else if (event.getEntity() instanceof EntityCreeper) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.creeperDropMin, MoneyConfig.creeperDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.creeperDropMin, MoneyConfig.creeperDropMax);
         } else if (event.getEntity() instanceof EntitySilverfish) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.silverfishDropMin, MoneyConfig.silverfishDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.silverfishDropMin, MoneyConfig.silverfishDropMax);
         } else if (event.getEntity() instanceof EntitySlime) {
             if (event.getEntity() instanceof EntityMagmaCube) {
                 if (((EntityMagmaCube) event.getEntity()).getSlimeSize() == 1) {
-                    ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.magmaCubeSDropMin, MoneyConfig.magmaCubeSDropMax);
-                    event.getDrops().addAll(itemsToDrop);
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeSDropMin, MoneyConfig.magmaCubeSDropMax);
                 } else if (((EntityMagmaCube) event.getEntity()).getSlimeSize() == 4) {
-                    ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.magmaCubeLDropMin, MoneyConfig.magmaCubeLDropMax);
-                    event.getDrops().addAll(itemsToDrop);
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeLDropMin, MoneyConfig.magmaCubeLDropMax);
                 } else {
-                    ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.magmaCubeMDropMin, MoneyConfig.magmaCubeMDropMax);
-                    event.getDrops().addAll(itemsToDrop);
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeMDropMin, MoneyConfig.magmaCubeMDropMax);
                 }
             } else {
                 if (((EntitySlime) event.getEntity()).getSlimeSize() == 1) {
-                    ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.slimeSDropMin, MoneyConfig.slimeSDropMax);
-                    event.getDrops().addAll(itemsToDrop);
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeSDropMin, MoneyConfig.slimeSDropMax);
                 } else if (((EntitySlime) event.getEntity()).getSlimeSize() == 4) {
-                    ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.slimeLDropMin, MoneyConfig.slimeLDropMax);
-                    event.getDrops().addAll(itemsToDrop);
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeLDropMin, MoneyConfig.slimeLDropMax);
                 } else {
-                    ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.slimeMDropMin, MoneyConfig.slimeMDropMax);
-                    event.getDrops().addAll(itemsToDrop);
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeMDropMin, MoneyConfig.slimeMDropMax);
                 }
             }
         } else if (event.getEntity() instanceof EntityCaveSpider) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
         } else if (event.getEntity() instanceof EntityGhast) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.ghastDropMin, MoneyConfig.ghastDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.ghastDropMin, MoneyConfig.ghastDropMax);
         } else if (event.getEntity() instanceof EntityBlaze) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.blazeDropMin, MoneyConfig.blazeDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.blazeDropMin, MoneyConfig.blazeDropMax);
         } else if (event.getEntity() instanceof EntityPigZombie) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
         } else if (event.getEntity() instanceof EntityEnderman) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.endermanDropMin, MoneyConfig.endermanDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.endermanDropMin, MoneyConfig.endermanDropMax);
         } else if (event.getEntity() instanceof EntityWitch) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.witchDropMin, MoneyConfig.witchDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witchDropMin, MoneyConfig.witchDropMax);
         } else if (event.getEntity() instanceof EntityWither) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.witherDropMin, MoneyConfig.witherDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witherDropMin, MoneyConfig.witherDropMax);
         } else if (event.getEntity() instanceof EntityDragon) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.enderDragonDropMin, MoneyConfig.enderDragonDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.enderDragonDropMin, MoneyConfig.enderDragonDropMax);
         } else if (event.getEntity() instanceof EntityElderGuardian) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.elderGuardianDropMin, MoneyConfig.elderGuardianDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.elderGuardianDropMin, MoneyConfig.elderGuardianDropMax);
         } else if (event.getEntity() instanceof EntityEndermite) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.endermiteDropMin, MoneyConfig.endermiteDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.endermiteDropMin, MoneyConfig.endermiteDropMax);
         } else if (event.getEntity() instanceof EntityEvoker) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.evokerDropMin, MoneyConfig.evokerDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.evokerDropMin, MoneyConfig.evokerDropMax);
         } else if (event.getEntity() instanceof EntityGuardian) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.guardianDropMin, MoneyConfig.guardianDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.guardianDropMin, MoneyConfig.guardianDropMax);
         } else if (event.getEntity() instanceof EntityHusk) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.huskDropMin, MoneyConfig.huskDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.huskDropMin, MoneyConfig.huskDropMax);
         } else if (event.getEntity() instanceof EntityPolarBear) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.polarBearDropMin, MoneyConfig.polarBearDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.polarBearDropMin, MoneyConfig.polarBearDropMax);
         } else if (event.getEntity() instanceof EntityShulker) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.shulkerDropMin, MoneyConfig.shulkerDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.shulkerDropMin, MoneyConfig.shulkerDropMax);
         } else if (event.getEntity() instanceof EntitySkeletonHorse) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.skeletonHorseDropMin, MoneyConfig.skeletonHorseDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.skeletonHorseDropMin, MoneyConfig.skeletonHorseDropMax);
         } else if (event.getEntity() instanceof EntityStray) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.strayDropMin, MoneyConfig.strayDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.strayDropMin, MoneyConfig.strayDropMax);
         } else if (event.getEntity() instanceof EntityVex) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.vexDropMin, MoneyConfig.vexDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.vexDropMin, MoneyConfig.vexDropMax);
         } else if (event.getEntity() instanceof EntityZombieHorse) {
-            ArrayList<EntityItem> itemsToDrop = MoneyUtils.randomCoinValue(event, MoneyConfig.zombieHorseDropMin, MoneyConfig.zombieHorseDropMax);
-            event.getDrops().addAll(itemsToDrop);
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieHorseDropMin, MoneyConfig.zombieHorseDropMax);
         }
     }
 

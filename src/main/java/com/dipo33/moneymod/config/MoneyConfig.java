@@ -82,7 +82,7 @@ public class MoneyConfig {
 
         allowVillager = config.getBoolean("allowVillager", Configuration.CATEGORY_GENERAL, true, "Allow custom villager to trade emerald for money");
         emeraldValue = config.getInt("emeraldValue", Configuration.CATEGORY_GENERAL, 500, 1, 50000,
-            "Value of emerald in cents when trading with villager [ALLOWED VALUES: 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000]");
+            "Value of emerald in cents when trading with villager");
 
         shouldMobsDropMoney = config.getBoolean("shouldMobsDropMoney", "Mobs", true, "Allow mobs to drop money when killed");
         zombieDropMin = config.getInt("zombieDropMin", "Mobs.Zombie", 1, 0, 500000, "Minimum amount of money dropped by zombie (value is in cents)");

@@ -31,7 +31,7 @@ public class MoneyVillager {
         public ItemStack stack;
 
         public TradeEmeraldsForMoney() {
-            stack = new ItemStack(MoneyUtils.getCoinByValue(MoneyConfig.emeraldValue));
+            stack = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
         }
 
         @Override

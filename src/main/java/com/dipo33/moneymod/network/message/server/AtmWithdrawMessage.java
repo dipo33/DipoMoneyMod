@@ -14,7 +14,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
+import java.util.List;
 
 public class AtmWithdrawMessage implements IMessage {
 
@@ -57,7 +57,7 @@ public class AtmWithdrawMessage implements IMessage {
             AccountWorldSavedData data = AccountWorldSavedData.get(player.world);
 
             if (data.getBalance(card.getOwner()) >= message.value) {
-                ArrayList<ItemStack> items = MoneyUtils.getItemStacksByValue(message.value);
+                List<ItemStack> items = MoneyUtils.getStacksForValue(message.value);
 
                 for (ItemStack stack : items) {
                     atm.withdrawMoney(stack, player, message.x, message.y, message.z);
