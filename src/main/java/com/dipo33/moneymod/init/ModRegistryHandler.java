@@ -1,8 +1,6 @@
-package com.dipo33.moneymod.event;
+package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.init.ModBlocks;
-import com.dipo33.moneymod.init.ModItemGroups;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraftforge.event.RegistryEvent;
@@ -14,10 +12,10 @@ import net.minecraftforge.registries.IForgeRegistry;
 import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-public class ModEventHandler {
+public class ModRegistryHandler {
 
     @SubscribeEvent
-    public static void onRegisterItemEvent(final RegistryEvent.Register<Item> event) {
+    public static void onItemRegister(final RegistryEvent.Register<Item> event) {
         final IForgeRegistry<Item> registry = event.getRegistry();
         ModBlocks.BLOCKS.getEntries().stream()
             .map(RegistryObject::get)
