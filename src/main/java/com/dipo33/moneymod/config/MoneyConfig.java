@@ -1,7 +1,7 @@
 package com.dipo33.moneymod.config;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Tuple;
@@ -119,10 +119,8 @@ public class MoneyConfig {
         doMobsDropMoney = CLIENT.doMobsDropMoney.get();
         allowVillager = CLIENT.allowVillager.get();
 
-        int maxCoinValue = MoneyItem.getMaxCoinValue(CLIENT.emeraldValue.get());
-        emeraldValue = new ItemStack(MoneyItem.getCoinByValue(maxCoinValue), CLIENT.emeraldValue.get() / maxCoinValue);
-        maxCoinValue = MoneyItem.getMaxCoinValue(CLIENT.goldValue.get());
-        goldValue = new ItemStack(MoneyItem.getCoinByValue(maxCoinValue), CLIENT.goldValue.get() / maxCoinValue);
+        emeraldValue = MoneyUtils.getStackForValue(CLIENT.emeraldValue.get());
+        goldValue = MoneyUtils.getStackForValue(CLIENT.goldValue.get());
 
         CLIENT.ENTITIES.forEach((k, v) ->
             ENTITIES.put(k, new Tuple<>(v.getA().get(), v.getB().get()))
@@ -166,11 +164,11 @@ public class MoneyConfig {
             emeraldValue = builder
                 .comment("Value of one emerald in cents")
                 .translation(MoneyMod.MOD_ID + ".config." + "emeraldValue")
-                .defineInRange("emeraldValue", 500, 0, 3200000);
+                .defineInRange("emeraldValue", 500, 1, 3200000);
             goldValue = builder
                 .comment("Value of one gold ingot in cents")
                 .translation(MoneyMod.MOD_ID + ".config." + "goldValue")
-                .defineInRange("goldValue", 100, 0, 3200000);
+                .defineInRange("goldValue", 100, 1, 3200000);
             builder.pop();
 
             builder.push("Mob Drops");
