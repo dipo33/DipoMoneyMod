@@ -31,13 +31,13 @@ public class AtmLoginMessage {
         this.pinCode = pinCode;
     }
 
+    public static AtmLoginMessage decode(PacketBuffer buffer) {
+        return new AtmLoginMessage(buffer.readEnumValue(Hand.class), buffer.readString());
+    }
+
     public void encode(PacketBuffer buffer) {
         buffer.writeEnumValue(hand);
         buffer.writeString(pinCode);
-    }
-
-    public static AtmLoginMessage decode(PacketBuffer buffer) {
-        return new AtmLoginMessage(buffer.readEnumValue(Hand.class), buffer.readString());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

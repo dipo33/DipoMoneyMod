@@ -20,13 +20,13 @@ public class AtmCardSignedMessage {
         this.owner = owner;
     }
 
+    public static AtmCardSignedMessage decode(PacketBuffer buffer) {
+        return new AtmCardSignedMessage(buffer.readBoolean(), buffer.readString());
+    }
+
     public void encode(PacketBuffer buffer) {
         buffer.writeBoolean(cardSigned);
         buffer.writeString(owner);
-    }
-
-    public static AtmCardSignedMessage decode(PacketBuffer buffer) {
-        return new AtmCardSignedMessage(buffer.readBoolean(), buffer.readString());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

@@ -12,11 +12,11 @@ import java.util.function.Supplier;
 
 public class AtmCardBlockedMessage {
 
-    public void encode(PacketBuffer buffer) {
-    }
-
     public static AtmCardBlockedMessage decode(PacketBuffer buffer) {
         return new AtmCardBlockedMessage();
+    }
+
+    public void encode(PacketBuffer buffer) {
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

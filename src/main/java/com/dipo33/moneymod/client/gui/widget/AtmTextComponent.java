@@ -8,12 +8,12 @@ import java.util.List;
 
 public class AtmTextComponent {
 
-    private String text;
+    private static final int MAX_SENTENCE_LENGTH = 156;
+
     private final List<String> formats;
     private final int width;
+    private String text;
     private int offset = 0;
-
-    private static final int MAX_SENTENCE_LENGTH = 156;
 
     public AtmTextComponent(String unlocalizedName, Object... args) {
         this.formats = new ArrayList<>();

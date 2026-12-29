@@ -46,6 +46,21 @@ public class AccountWorldSavedData extends WorldSavedData {
         super(DATA_NAME);
     }
 
+    public static AccountWorldSavedData get(World world) {
+        return get((ServerWorld) world);
+    }
+
+    /**
+     * Accounts are shared by all dimensions, so they live in the overworld's data.
+     */
+    public static AccountWorldSavedData get(ServerWorld world) {
+        return get(world.getServer());
+    }
+
+    private static AccountWorldSavedData get(MinecraftServer server) {
+        return server.getWorld(DimensionType.OVERWORLD).getSavedData().getOrCreate(AccountWorldSavedData::new, DATA_NAME);
+    }
+
     public String getPlayerName(UUID player) {
         return accounts.get(player).getPlayerName();
     }
@@ -143,21 +158,6 @@ public class AccountWorldSavedData extends WorldSavedData {
         }));
         compound.putBoolean("DimensionsMerged", this.dimensionsMerged);
         return compound;
-    }
-
-    public static AccountWorldSavedData get(World world) {
-        return get((ServerWorld) world);
-    }
-
-    /**
-     * Accounts are shared by all dimensions, so they live in the overworld's data.
-     */
-    public static AccountWorldSavedData get(ServerWorld world) {
-        return get(world.getServer());
-    }
-
-    private static AccountWorldSavedData get(MinecraftServer server) {
-        return server.getWorld(DimensionType.OVERWORLD).getSavedData().getOrCreate(AccountWorldSavedData::new, DATA_NAME);
     }
 
     static class PlayerAccount {
