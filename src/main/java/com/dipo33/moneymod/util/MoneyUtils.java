@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.util;
 
+import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.item.MoneyItem;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.ItemEntity;
@@ -54,11 +55,26 @@ public class MoneyUtils {
         return best;
     }
 
+    public static int getValueInCents(ItemStack stack) {
+        return getUnitValueInCents(stack) * stack.getCount();
+    }
+
     public static void addRandomMoneyDrop(LivingDropsEvent event, int low, int high) {
         int value = new Random().nextInt(high - low + 1) + low;
         Entity entity = event.getEntity();
         for (ItemStack stack : getStacksForValue(value)) {
             event.getDrops().add(new ItemEntity(entity.getEntityWorld(), entity.getPosX(), entity.getPosY(), entity.getPosZ(), stack));
         }
+    }
+
+    private static int getUnitValueInCents(ItemStack stack) {
+        if (stack.getItem() instanceof MoneyItem)
+            return ((MoneyItem) stack.getItem()).getValue();
+
+        for (int cents : DENOMINATIONS) {
+            if (ModItemTags.denomination(cents).contains(stack.getItem()))
+                return cents;
+        }
+        return 0;
     }
 }
