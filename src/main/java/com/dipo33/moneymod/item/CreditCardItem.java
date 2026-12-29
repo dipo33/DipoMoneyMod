@@ -62,7 +62,7 @@ public class CreditCardItem extends Item {
         AtmTileEntity atm = (AtmTileEntity) world.getTileEntity(pos);
 
         if (!atm.openable) {
-            player.sendMessage(new TextComponentTranslation("msg.atm.in_use", new Object[0]));
+            player.sendMessage(new TextComponentTranslation("msg.atm.in_use"));
             return EnumActionResult.SUCCESS;
         }
 

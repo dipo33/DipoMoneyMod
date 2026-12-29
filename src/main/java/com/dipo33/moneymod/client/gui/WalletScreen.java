@@ -28,7 +28,7 @@ public class WalletScreen extends GuiContainer {
                 wallet = inventoryPlayer.player.getHeldItemOffhand();
 
         this.fontRenderer.drawString(wallet.getDisplayName(), 8, 5, 4210752);
-        this.fontRenderer.drawString(I18n.format(this.inventoryPlayer.getName(), new Object[0]), 8, this.ySize - 93, 4210752);
+        this.fontRenderer.drawString(I18n.format(this.inventoryPlayer.getName()), 8, this.ySize - 93, 4210752);
     }
 
     @Override

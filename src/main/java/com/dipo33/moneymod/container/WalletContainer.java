@@ -45,7 +45,7 @@ public class WalletContainer extends Container {
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         ItemStack itemstack = ItemStack.EMPTY;
-        Slot slot = (Slot) this.inventorySlots.get(index);
+        Slot slot = this.inventorySlots.get(index);
 
         if (slot != null && slot.getHasStack() && !slot.getStack().isEmpty()) {
             ItemStack itemstack1 = slot.getStack();

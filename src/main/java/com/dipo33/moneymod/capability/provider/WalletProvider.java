@@ -13,7 +13,7 @@ public class WalletProvider implements ICapabilitySerializable<NBTBase> {
 
     public static final int INV_SIZE = 27;
 
-    private ItemStackHandler inventory = new ItemStackHandler(INV_SIZE);
+    private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE);
 
     @Override
     public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
@@ -23,7 +23,7 @@ public class WalletProvider implements ICapabilitySerializable<NBTBase> {
     @Override
     @Nullable
     public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
-        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(inventory) : null;
     }
 
     @Override

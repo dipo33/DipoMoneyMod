@@ -26,7 +26,9 @@ public class AtmScreen extends GuiContainer implements Runnable {
     private static final ResourceLocation atmGuiTexture = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
     private final AtmTileEntity atm;
-    private int posX, posY, posZ;
+    private final int posX;
+    private final int posY;
+    private final int posZ;
     // private final IItemHandler inventoryATM;
     private String message;
     private short messageType;
@@ -220,7 +222,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
                         + translate("char.atm.euro");
                 } else {
                     withdrawValue = Integer.parseInt((withdrawValue + "") + number);
-                    pinCode = withdrawValue + "" + translate("char.atm.euro");
+                    pinCode = withdrawValue + translate("char.atm.euro");
                 }
             } else {
                 if (dot) {
@@ -235,7 +237,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
                     }
                 } else {
                     withdrawValue = number;
-                    pinCode = number + "" + translate("char.atm.euro");
+                    pinCode = number + translate("char.atm.euro");
                 }
             }
         }
@@ -301,7 +303,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
     }
 
     private String translate(String str) {
-        return I18n.format(str, new Object[0]);
+        return I18n.format(str);
     }
 
     @SuppressWarnings("deprecation")

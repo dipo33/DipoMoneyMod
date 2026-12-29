@@ -31,7 +31,7 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
     public boolean openable = true;
     public int attempts = 3;
-    private ItemStackHandler inventory;
+    private final ItemStackHandler inventory;
     private String customName;
     private EntityPlayer user;
     private EnumHand hand;
@@ -112,7 +112,7 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
     @Override
     @Nullable
     public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
-        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.<T>cast(inventory) : null;
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(inventory) : null;
     }
 
     public void setUser(EntityPlayer user, EnumHand hand) {

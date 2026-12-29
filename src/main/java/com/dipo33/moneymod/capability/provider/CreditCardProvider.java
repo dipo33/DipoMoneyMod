@@ -32,7 +32,7 @@ public class CreditCardProvider implements ICapabilitySerializable<NBTBase> {
     @Override
     @Nullable
     public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
-        return capability == CREDIT_CARD_CAPABILITY ? CREDIT_CARD_CAPABILITY.<T>cast(instance) : null;
+        return capability == CREDIT_CARD_CAPABILITY ? CREDIT_CARD_CAPABILITY.cast(instance) : null;
     }
 
     @Override

@@ -6,9 +6,11 @@ import javax.annotation.Nullable;
 
 public class Location {
 
-    private int x, y, z;
+    private final int x;
+    private final int y;
+    private final int z;
     @Nullable
-    private World world;
+    private final World world;
 
     public Location(@Nullable World world, int x, int y, int z) {
         this.world = world;
