@@ -3,7 +3,6 @@ package com.dipo33.moneymod.item;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.init.ModItemGroups;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 
 import java.util.Collections;
 import java.util.NavigableMap;
@@ -27,9 +26,7 @@ public class MoneyItem extends Item {
         return Collections.unmodifiableNavigableMap(BY_VALUE);
     }
 
-    public static int getValueInCents(ItemStack stack) {
-        if (stack != null && stack.getItem() instanceof MoneyItem)
-            return ((MoneyItem) stack.getItem()).value * stack.stackSize;
-        return 0;
+    public int getValue() {
+        return value;
     }
 }

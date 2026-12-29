@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.tileentity;
 
 import com.dipo33.moneymod.item.CreditCardData;
-import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.migration.LegacyCreditCard;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
@@ -87,7 +86,7 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
         int balance = 0;
 
         for (int i = 0; i < 18; i++) {
-            balance += MoneyItem.getValueInCents(getStackInSlot(i));
+            balance += MoneyUtils.getValueInCents(getStackInSlot(i));
             setInventorySlotContents(i, null);
             ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, null));
         }

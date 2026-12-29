@@ -7,6 +7,7 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.oredict.OreDictionary;
+import org.apache.commons.lang3.ArrayUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -68,11 +69,29 @@ public class MoneyUtils {
         return best;
     }
 
+    public static int getValueInCents(ItemStack stack) {
+        if (stack == null)
+            return 0;
+        return getUnitValueInCents(stack) * stack.stackSize;
+    }
+
     public static void addRandomMoneyDrop(LivingDropsEvent event, int low, int high) {
         int value = new Random().nextInt(high - low + 1) + low;
         Entity entity = event.entity;
         for (ItemStack stack : getStacksForValue(value)) {
             event.drops.add(new EntityItem(entity.worldObj, entity.posX, entity.posY, entity.posZ, stack));
         }
+    }
+
+    private static int getUnitValueInCents(ItemStack stack) {
+        if (stack.getItem() instanceof MoneyItem)
+            return ((MoneyItem) stack.getItem()).getValue();
+
+        int[] oreIds = OreDictionary.getOreIDs(stack);
+        for (int cents : DENOMINATIONS) {
+            if (ArrayUtils.contains(oreIds, OreDictionary.getOreID(ModOreDictionary.denomination(cents))))
+                return cents;
+        }
+        return 0;
     }
 }
