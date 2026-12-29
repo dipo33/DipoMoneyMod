@@ -18,11 +18,11 @@ public class MoneyMod {
     public static final String CLIENT_PROXY = "com.dipo33.moneymod.proxy.ClientProxy";
     public static final String SERVER_PROXY = "com.dipo33.moneymod.proxy.CommonProxy";
 
-    @SidedProxy(clientSide = CLIENT_PROXY, serverSide = SERVER_PROXY)
-    public static CommonProxy proxy;
-
     @Instance(MOD_ID)
     public static MoneyMod instance;
+
+    @SidedProxy(clientSide = CLIENT_PROXY, serverSide = SERVER_PROXY)
+    public static CommonProxy proxy;
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent event) {
