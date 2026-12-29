@@ -5,14 +5,15 @@ import com.dipo33.moneymod.client.gui.WalletScreen;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import java.util.Objects;
-import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.IGuiHandler;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
+
+import javax.annotation.Nullable;
+import java.util.Objects;
 
 public class GuiHandler implements IGuiHandler {
 

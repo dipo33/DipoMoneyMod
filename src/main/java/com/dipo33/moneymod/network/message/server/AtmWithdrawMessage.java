@@ -7,13 +7,13 @@ import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import io.netty.buffer.ByteBuf;
-import javax.annotation.Nullable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 
 public class AtmWithdrawMessage implements IMessage {

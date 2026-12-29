@@ -2,12 +2,13 @@ package com.dipo33.moneymod.network.message.client;
 
 import com.dipo33.moneymod.client.gui.AtmScreen;
 import io.netty.buffer.ByteBuf;
-import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+
+import javax.annotation.Nullable;
 
 public class AtmMovingTextMessage implements IMessage {
 

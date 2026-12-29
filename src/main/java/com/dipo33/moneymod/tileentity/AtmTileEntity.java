@@ -6,8 +6,6 @@ import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.migration.LegacyCreditCard;
 import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
-import java.util.Objects;
-import javax.annotation.Nullable;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -23,6 +21,9 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
+
+import javax.annotation.Nullable;
+import java.util.Objects;
 
 public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 

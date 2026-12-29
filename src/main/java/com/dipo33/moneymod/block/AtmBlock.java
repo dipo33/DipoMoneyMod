@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.block;
 
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import java.util.Objects;
 import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
@@ -20,6 +19,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
+
+import java.util.Objects;
 
 public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
 

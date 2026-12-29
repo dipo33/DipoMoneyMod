@@ -6,7 +6,6 @@ import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import java.util.Objects;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.ClickType;
@@ -15,6 +14,8 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
+
+import java.util.Objects;
 
 public class AtmContainer extends Container {
 

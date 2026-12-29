@@ -1,7 +1,8 @@
 package com.dipo33.moneymod.util;
 
-import javax.annotation.Nullable;
 import net.minecraft.world.World;
+
+import javax.annotation.Nullable;
 
 public class Location {
 
