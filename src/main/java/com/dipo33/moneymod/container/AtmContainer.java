@@ -94,7 +94,7 @@ public class AtmContainer extends Container {
     @Override
     public ItemStack slotClick(int slot, int button, int flag, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getStack() == player.getHeldItem() && getSlot(slot).getStack() != null
-            && getSlot(slot).getStack().getItem() == ModItems.creditCard) {
+            && getSlot(slot).getStack().getItem() == ModItems.CREDIT_CARD) {
             return null;
         }
 

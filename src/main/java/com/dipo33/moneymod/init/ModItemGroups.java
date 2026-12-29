@@ -8,7 +8,7 @@ import java.util.function.Supplier;
 public class ModItemGroups {
 
     public static final CreativeTabs MOD_ITEM_GROUP = new ModItemGroup("money_tab",
-        () -> ModItems.euro2);
+        () -> ModItems.EURO_2);
 
     public static class ModItemGroup extends CreativeTabs {
 

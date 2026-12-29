@@ -8,43 +8,43 @@ import net.minecraft.item.Item;
 
 public class ModItems {
 
-    public static final Item cent1 = new MoneyItem("cent1");
-    public static final Item cent2 = new MoneyItem("cent2");
-    public static final Item cent5 = new MoneyItem("cent5");
-    public static final Item cent10 = new MoneyItem("cent10");
-    public static final Item cent20 = new MoneyItem("cent20");
-    public static final Item cent50 = new MoneyItem("cent50");
-    public static final Item euro1 = new MoneyItem("euro1");
-    public static final Item euro2 = new MoneyItem("euro2");
-    public static final Item euro5 = new MoneyItem("euro5");
-    public static final Item euro10 = new MoneyItem("euro10");
-    public static final Item euro20 = new MoneyItem("euro20");
-    public static final Item euro50 = new MoneyItem("euro50");
-    public static final Item euro100 = new MoneyItem("euro100");
-    public static final Item euro200 = new MoneyItem("euro200");
-    public static final Item euro500 = new MoneyItem("euro500");
+    public static final Item CENT_1 = new MoneyItem("cent1");
+    public static final Item CENT_2 = new MoneyItem("cent2");
+    public static final Item CENT_5 = new MoneyItem("cent5");
+    public static final Item CENT_10 = new MoneyItem("cent10");
+    public static final Item CENT_20 = new MoneyItem("cent20");
+    public static final Item CENT_50 = new MoneyItem("cent50");
+    public static final Item EURO_1 = new MoneyItem("euro1");
+    public static final Item EURO_2 = new MoneyItem("euro2");
+    public static final Item EURO_5 = new MoneyItem("euro5");
+    public static final Item EURO_10 = new MoneyItem("euro10");
+    public static final Item EURO_20 = new MoneyItem("euro20");
+    public static final Item EURO_50 = new MoneyItem("euro50");
+    public static final Item EURO_100 = new MoneyItem("euro100");
+    public static final Item EURO_200 = new MoneyItem("euro200");
+    public static final Item EURO_500 = new MoneyItem("euro500");
 
-    public static final Item wallet = new WalletItem("wallet");
-    public static final Item creditCard = new CreditCardItem("credit_card");
+    public static final Item WALLET = new WalletItem("wallet");
+    public static final Item CREDIT_CARD = new CreditCardItem("credit_card");
 
     public static void register() {
-        registerItem(cent1);
-        registerItem(cent2);
-        registerItem(cent5);
-        registerItem(cent10);
-        registerItem(cent20);
-        registerItem(cent50);
-        registerItem(euro1);
-        registerItem(euro2);
-        registerItem(euro5);
-        registerItem(euro10);
-        registerItem(euro20);
-        registerItem(euro50);
-        registerItem(euro100);
-        registerItem(euro200);
-        registerItem(euro500);
-        registerItem(wallet);
-        registerItem(creditCard);
+        registerItem(CENT_1);
+        registerItem(CENT_2);
+        registerItem(CENT_5);
+        registerItem(CENT_10);
+        registerItem(CENT_20);
+        registerItem(CENT_50);
+        registerItem(EURO_1);
+        registerItem(EURO_2);
+        registerItem(EURO_5);
+        registerItem(EURO_10);
+        registerItem(EURO_20);
+        registerItem(EURO_50);
+        registerItem(EURO_100);
+        registerItem(EURO_200);
+        registerItem(EURO_500);
+        registerItem(WALLET);
+        registerItem(CREDIT_CARD);
     }
 
     private static void registerItem(Item item) {
