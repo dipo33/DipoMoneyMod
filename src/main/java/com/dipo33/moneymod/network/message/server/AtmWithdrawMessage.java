@@ -11,7 +11,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class AtmWithdrawMessage implements IMessage {
 
@@ -53,7 +53,7 @@ public class AtmWithdrawMessage implements IMessage {
 
             if (data.getBalance(card.getOwner()) >= message.value) {
                 AtmTileEntity atm = (AtmTileEntity) player.worldObj.getTileEntity(message.x, message.y, message.z);
-                ArrayList<ItemStack> items = MoneyUtils.getItemStacksByValue(message.value);
+                List<ItemStack> items = MoneyUtils.getStacksForValue(message.value);
 
                 for (ItemStack stack : items) {
                     atm.withdrawMoney(stack, player, message.x, message.y, message.z);

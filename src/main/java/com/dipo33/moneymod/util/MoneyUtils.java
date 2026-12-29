@@ -1,55 +1,20 @@
 package com.dipo33.moneymod.util;
 
-import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.item.MoneyItem;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class MoneyUtils {
 
     public static final String CURRENCY_SYMBOL = "€";
-
-    public static Item getCoinByValue(int value) {
-        switch (value) {
-            case 1:
-                return ModItems.CENT_1;
-            case 2:
-                return ModItems.CENT_2;
-            case 5:
-                return ModItems.CENT_5;
-            case 10:
-                return ModItems.CENT_10;
-            case 20:
-                return ModItems.CENT_20;
-            case 50:
-                return ModItems.CENT_50;
-            case 100:
-                return ModItems.EURO_1;
-            case 200:
-                return ModItems.EURO_2;
-            case 500:
-                return ModItems.EURO_5;
-            case 1000:
-                return ModItems.EURO_10;
-            case 2000:
-                return ModItems.EURO_20;
-            case 5000:
-                return ModItems.EURO_50;
-            case 10000:
-                return ModItems.EURO_100;
-            case 20000:
-                return ModItems.EURO_200;
-            case 50000:
-                return ModItems.EURO_500;
-        }
-
-        return null;
-    }
 
     public static boolean isItemMoney(ItemStack stack) {
         ArrayList<ItemStack> moneys = OreDictionary.getOres("moneyDipo");
@@ -61,45 +26,43 @@ public class MoneyUtils {
         return false;
     }
 
-    public static ArrayList<ItemStack> getItemStacksByValue(int value) {
-        ArrayList<ItemStack> items = new ArrayList<ItemStack>();
-        int[] coins = {50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
+    public static List<ItemStack> getStacksForValue(int cents) {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (Map.Entry<Integer, MoneyItem> entry : MoneyItem.getByValue().descendingMap().entrySet()) {
+            int count = cents / entry.getKey();
+            cents %= entry.getKey();
 
-        for (int coin : coins) {
-            int temp = 0;
-            while (true) {
-                if (coin <= value) {
-                    value -= coin;
-                    temp++;
-                } else {
-                    if (temp != 0) {
-                        ItemStack stack = new ItemStack(getCoinByValue(coin), temp);
-                        items.add(stack);
-                    }
-                    break;
-                }
+            int maxStackSize = new ItemStack(entry.getValue()).getMaxStackSize();
+            while (count > 0) {
+                int stackSize = Math.min(count, maxStackSize);
+                stacks.add(new ItemStack(entry.getValue(), stackSize));
+                count -= stackSize;
             }
         }
-
-        return items;
+        return stacks;
     }
 
-    public static ArrayList<EntityItem> randomCoinValue(LivingDropsEvent event, int low, int high) {
-        ArrayList<EntityItem> itemsToDrop = new ArrayList<EntityItem>();
-        int value = new Random().nextInt(high - low + 1);
-        value += low;
-        int[] coins = {50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
-        while (value > 0) {
-            for (int coin : coins) {
-                if (coin <= value) {
-                    value -= coin;
-                    ItemStack drop = new ItemStack(getCoinByValue(coin), 1);
-                    itemsToDrop.add(new EntityItem(event.entity.worldObj, event.entity.posX, event.entity.posY, event.entity.posZ, drop));
-                    break;
-                }
+    /**
+     * Returns the single stack of one denomination that comes closest to the value without exceeding it.
+     */
+    public static ItemStack getStackForValue(int cents) {
+        ItemStack best = null;
+        int bestValue = 0;
+        for (Map.Entry<Integer, MoneyItem> entry : MoneyItem.getByValue().descendingMap().entrySet()) {
+            int count = Math.min(cents / entry.getKey(), new ItemStack(entry.getValue()).getMaxStackSize());
+            if (count * entry.getKey() > bestValue) {
+                best = new ItemStack(entry.getValue(), count);
+                bestValue = count * entry.getKey();
             }
         }
+        return best;
+    }
 
-        return itemsToDrop;
+    public static void addRandomMoneyDrop(LivingDropsEvent event, int low, int high) {
+        int value = new Random().nextInt(high - low + 1) + low;
+        Entity entity = event.entity;
+        for (ItemStack stack : getStacksForValue(value)) {
+            event.drops.add(new EntityItem(entity.worldObj, entity.posX, entity.posY, entity.posZ, stack));
+        }
     }
 }
