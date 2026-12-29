@@ -2,9 +2,12 @@ package com.dipo33.moneymod.datagen;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.datagen.tag.ModItemTags;
-import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.ItemTagsProvider;
+import net.minecraft.item.Item;
+import net.minecraft.tags.ITag;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.common.data.ForgeBlockTagsProvider;
 
@@ -16,10 +19,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void registerTags() {
-        super.registerTags();
-        getOrCreateBuilder(ModItemTags.MONEY).add(ModItems.CENT_1.get(), ModItems.CENT_2.get(), ModItems.CENT_5.get(),
-            ModItems.CENT_10.get(), ModItems.CENT_20.get(), ModItems.CENT_50.get(), ModItems.EURO_1.get(),
-            ModItems.EURO_2.get(), ModItems.EURO_5.get(), ModItems.EURO_10.get(), ModItems.EURO_20.get(),
-            ModItems.EURO_50.get(), ModItems.EURO_100.get(), ModItems.EURO_200.get(), ModItems.EURO_500.get());
+        for (int cents : MoneyUtils.DENOMINATIONS) {
+            ITag.INamedTag<Item> tag = ModItemTags.denomination(cents);
+            Builder<Item> builder = getOrCreateBuilder(tag);
+            MoneyItem item = MoneyItem.getByValue().get(cents);
+            if (item != null) {
+                builder.add(item);
+            }
+            getOrCreateBuilder(ModItemTags.MONEY).addTag(tag);
+        }
     }
 }

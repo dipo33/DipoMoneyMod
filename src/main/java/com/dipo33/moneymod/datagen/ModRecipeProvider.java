@@ -16,8 +16,8 @@ import java.util.function.Consumer;
 
 public class ModRecipeProvider extends RecipeProvider {
 
-    public ModRecipeProvider(DataGenerator generatorIn) {
-        super(generatorIn);
+    public ModRecipeProvider(DataGenerator generator) {
+        super(generator);
     }
 
     @Override
