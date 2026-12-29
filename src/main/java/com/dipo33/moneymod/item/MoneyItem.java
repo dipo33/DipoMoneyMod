@@ -11,11 +11,11 @@ import java.util.Random;
 
 public class MoneyItem extends Item {
 
-    private final int value;
-
     private static final int[] COIN_VALUES = {
         50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1
     };
+
+    private final int value;
 
     public MoneyItem(Properties properties, int value) {
         super(properties);

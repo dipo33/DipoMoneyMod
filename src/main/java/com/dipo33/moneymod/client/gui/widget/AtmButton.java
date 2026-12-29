@@ -24,6 +24,21 @@ public class AtmButton extends Button {
         this.offset = getButtonOffset(buttonType);
     }
 
+    private static int getButtonOffset(int buttonType) {
+        switch (buttonType) {
+            case 0:
+                return 0;
+            case 1:
+                return 48;
+            case 2:
+                return 96;
+            case 3:
+                return 165;
+        }
+
+        return 0;
+    }
+
     @Override
     public void renderWidget(MatrixStack matrixStack, int p_230431_2_, int p_230431_3_, float p_230431_4_) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -61,20 +76,5 @@ public class AtmButton extends Button {
                 return 2;
         isClicked = false;
         return 1;
-    }
-
-    private static int getButtonOffset(int buttonType) {
-        switch (buttonType) {
-            case 0:
-                return 0;
-            case 1:
-                return 48;
-            case 2:
-                return 96;
-            case 3:
-                return 165;
-        }
-
-        return 0;
     }
 }

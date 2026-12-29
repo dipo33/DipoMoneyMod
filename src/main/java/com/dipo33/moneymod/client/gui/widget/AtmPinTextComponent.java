@@ -2,14 +2,12 @@ package com.dipo33.moneymod.client.gui.widget;
 
 public class AtmPinTextComponent {
 
+    private final char EURO = (char) 0x20AC;
     private String pinCode = "";
     private int value = 0;
     private String text = "";
     private boolean hasDot = false;
     private int charsAfterDot = 0;
-    private final char EURO = (char) 0x20AC;
-
-
     private DisplayMode displayMode = DisplayMode.PIN;
 
     public void appendPinDigit(int digit) {

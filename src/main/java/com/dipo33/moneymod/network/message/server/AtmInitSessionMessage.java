@@ -22,12 +22,12 @@ public class AtmInitSessionMessage {
         this.hand = hand;
     }
 
-    public void encode(PacketBuffer buffer) {
-        buffer.writeEnumValue(hand);
-    }
-
     public static AtmInitSessionMessage decode(PacketBuffer buffer) {
         return new AtmInitSessionMessage(buffer.readEnumValue(Hand.class));
+    }
+
+    public void encode(PacketBuffer buffer) {
+        buffer.writeEnumValue(hand);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

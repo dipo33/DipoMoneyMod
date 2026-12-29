@@ -27,13 +27,13 @@ public class AtmDepositMessage {
         this.blockPos = blockPos;
     }
 
+    public static AtmDepositMessage decode(PacketBuffer buffer) {
+        return new AtmDepositMessage(buffer.readEnumValue(Hand.class), buffer.readBlockPos());
+    }
+
     public void encode(PacketBuffer buffer) {
         buffer.writeEnumValue(hand);
         buffer.writeBlockPos(blockPos);
-    }
-
-    public static AtmDepositMessage decode(PacketBuffer buffer) {
-        return new AtmDepositMessage(buffer.readEnumValue(Hand.class), buffer.readBlockPos());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

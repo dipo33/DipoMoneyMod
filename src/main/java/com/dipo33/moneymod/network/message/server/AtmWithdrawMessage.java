@@ -29,14 +29,14 @@ public class AtmWithdrawMessage {
         this.value = value;
     }
 
+    public static AtmWithdrawMessage decode(PacketBuffer buffer) {
+        return new AtmWithdrawMessage(buffer.readEnumValue(Hand.class), buffer.readBlockPos(), buffer.readInt());
+    }
+
     public void encode(PacketBuffer buffer) {
         buffer.writeEnumValue(hand);
         buffer.writeBlockPos(blockPos);
         buffer.writeInt(value);
-    }
-
-    public static AtmWithdrawMessage decode(PacketBuffer buffer) {
-        return new AtmWithdrawMessage(buffer.readEnumValue(Hand.class), buffer.readBlockPos(), buffer.readInt());
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

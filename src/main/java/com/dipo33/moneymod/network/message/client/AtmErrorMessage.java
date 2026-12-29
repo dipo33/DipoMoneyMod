@@ -12,12 +12,12 @@ import java.util.function.Supplier;
 
 public class AtmErrorMessage {
 
-    public void encode(PacketBuffer buffer) {
-
-    }
-
     public static AtmErrorMessage decode(PacketBuffer buffer) {
         return new AtmErrorMessage();
+    }
+
+    public void encode(PacketBuffer buffer) {
+
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

@@ -25,13 +25,13 @@ public class AtmSignCardMessage {
         this.pinCode = pinCode;
     }
 
+    public static AtmSignCardMessage decode(PacketBuffer buffer) {
+        return new AtmSignCardMessage(buffer.readEnumValue(Hand.class), buffer.readString(4));
+    }
+
     public void encode(PacketBuffer buffer) {
         buffer.writeEnumValue(hand);
         buffer.writeString(pinCode, 4);
-    }
-
-    public static AtmSignCardMessage decode(PacketBuffer buffer) {
-        return new AtmSignCardMessage(buffer.readEnumValue(Hand.class), buffer.readString(4));
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

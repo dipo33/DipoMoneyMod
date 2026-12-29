@@ -18,12 +18,12 @@ public class AtmWrongPasswordMessage {
         this.attemptsLeft = attemptsLeft;
     }
 
-    public void encode(PacketBuffer buffer) {
-        buffer.writeInt(attemptsLeft);
-    }
-
     public static AtmWrongPasswordMessage decode(PacketBuffer buffer) {
         return new AtmWrongPasswordMessage(buffer.readInt());
+    }
+
+    public void encode(PacketBuffer buffer) {
+        buffer.writeInt(attemptsLeft);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

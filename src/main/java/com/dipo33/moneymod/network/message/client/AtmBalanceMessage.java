@@ -20,12 +20,12 @@ public class AtmBalanceMessage {
         this.balance = balance;
     }
 
-    public void encode(PacketBuffer buffer) {
-        buffer.writeInt(balance);
-    }
-
     public static AtmBalanceMessage decode(PacketBuffer buffer) {
         return new AtmBalanceMessage(buffer.readInt());
+    }
+
+    public void encode(PacketBuffer buffer) {
+        buffer.writeInt(balance);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

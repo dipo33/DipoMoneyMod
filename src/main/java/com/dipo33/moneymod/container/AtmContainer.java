@@ -50,6 +50,17 @@ public class AtmContainer extends Container {
         }
     }
 
+    private static AtmTileEntity getTileEntity(final PlayerInventory playerInventory, final PacketBuffer data) {
+        Objects.requireNonNull(playerInventory, "PlayerInventory is null");
+        Objects.requireNonNull(data, "Data is null");
+        final TileEntity tileAtPos = playerInventory.player.world.getTileEntity(data.readBlockPos());
+        if (tileAtPos instanceof AtmTileEntity) {
+            ((AtmTileEntity) tileAtPos).hand = data.readEnumValue(Hand.class);
+            return (AtmTileEntity) tileAtPos;
+        }
+        throw new IllegalStateException("Tile entity is not correct - " + tileAtPos);
+    }
+
     /**
      * Generic & dynamic version of {@link Container#transferStackInSlot(PlayerEntity, int)}.
      * Handle when the stack in slot {@code index} is shift-clicked.
@@ -91,17 +102,6 @@ public class AtmContainer extends Container {
     @Override
     public boolean canInteractWith(PlayerEntity playerIn) {
         return isWithinUsableDistance(canInteractWithCallable, playerIn, ModBlocks.ATM_BLOCK.get());
-    }
-
-    private static AtmTileEntity getTileEntity(final PlayerInventory playerInventory, final PacketBuffer data) {
-        Objects.requireNonNull(playerInventory, "PlayerInventory is null");
-        Objects.requireNonNull(data, "Data is null");
-        final TileEntity tileAtPos = playerInventory.player.world.getTileEntity(data.readBlockPos());
-        if (tileAtPos instanceof AtmTileEntity) {
-            ((AtmTileEntity) tileAtPos).hand = data.readEnumValue(Hand.class);
-            return (AtmTileEntity) tileAtPos;
-        }
-        throw new IllegalStateException("Tile entity is not correct - " + tileAtPos);
     }
 
     @Override
