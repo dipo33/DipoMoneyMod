@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.util;
 
 import com.dipo33.moneymod.init.ModItems;
-import com.dipo33.moneymod.item.MoneyItem;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -103,9 +102,5 @@ public class MoneyUtils {
         }
 
         return items;
-    }
-
-    public static int getValueByMoney(ItemStack item) {
-        return item.getCount() * MoneyItem.getCoinValue(item.getItem());
     }
 }
