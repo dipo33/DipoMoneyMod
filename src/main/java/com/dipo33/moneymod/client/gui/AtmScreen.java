@@ -23,11 +23,10 @@ import java.io.IOException;
 
 public class AtmScreen extends GuiContainer implements Runnable {
 
-    private int posX, posY, posZ;
-
     private static final ResourceLocation atmGuiTexture = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
     private final AtmTileEntity atm;
+    private int posX, posY, posZ;
     // private final IItemHandler inventoryATM;
     private String message;
     private short messageType;
@@ -49,6 +48,23 @@ public class AtmScreen extends GuiContainer implements Runnable {
 
     private String movingText;
     private Thread thread;
+
+    public AtmScreen(InventoryPlayer inventoryPlayer, AtmTileEntity atm) {
+        super(new AtmContainer(inventoryPlayer, atm));
+        // this.inventoryATM =
+        // atm.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        this.inventoryPlayer = inventoryPlayer;
+        this.atm = atm;
+        this.posX = atm.getPos().getX();
+        this.posY = atm.getPos().getY();
+        this.posZ = atm.getPos().getZ();
+        this.xSize = 243;
+        this.ySize = 222;
+        message = "";
+        movingText = "";
+        phase = -1;
+
+    }
 
     @SuppressWarnings("deprecation")
     public void setMessage(String message) {
@@ -76,23 +92,6 @@ public class AtmScreen extends GuiContainer implements Runnable {
         this.phase = phase;
         this.messageType = 2;
         this.name = name;
-    }
-
-    public AtmScreen(InventoryPlayer inventoryPlayer, AtmTileEntity atm) {
-        super(new AtmContainer(inventoryPlayer, atm));
-        // this.inventoryATM =
-        // atm.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
-        this.inventoryPlayer = inventoryPlayer;
-        this.atm = atm;
-        this.posX = atm.getPos().getX();
-        this.posY = atm.getPos().getY();
-        this.posZ = atm.getPos().getZ();
-        this.xSize = 243;
-        this.ySize = 222;
-        message = "";
-        movingText = "";
-        phase = -1;
-
     }
 
     @Override

@@ -20,9 +20,8 @@ import net.minecraftforge.fml.relauncher.Side;
 
 public class ModPacketHandler {
 
-    private static byte packetId = 0;
-
     private static final SimpleNetworkWrapper dispatcher = NetworkRegistry.INSTANCE.newSimpleChannel(MoneyMod.MOD_ID);
+    private static byte packetId = 0;
 
     public static final void registerPackets() {
         ModPacketHandler.registerMessage(AtmOpenCloseMessage.Handler.class, AtmOpenCloseMessage.class);

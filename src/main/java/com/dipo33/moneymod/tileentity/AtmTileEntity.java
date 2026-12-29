@@ -29,10 +29,10 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
     public static final int INV_SIZE = 36;
 
-    private ItemStackHandler inventory;
-    private String customName;
     public boolean openable = true;
     public int attempts = 3;
+    private ItemStackHandler inventory;
+    private String customName;
     private EntityPlayer user;
     private EnumHand hand;
 
