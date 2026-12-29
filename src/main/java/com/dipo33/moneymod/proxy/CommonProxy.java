@@ -28,7 +28,7 @@ public class CommonProxy {
     }
 
     public void init(FMLInitializationEvent event) {
-        ModOreDictionary.registerOreDicts();
+        ModOreDictionary.registerEntries();
         ModRegistration.registerHandlers();
         if (MoneyConfig.allowVillager)
             MoneyVillager.associateCareersAndTrades();
