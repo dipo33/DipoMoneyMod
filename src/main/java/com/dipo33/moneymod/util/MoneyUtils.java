@@ -7,11 +7,20 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
 public class MoneyUtils {
+
+    /**
+     * Values in cents that have a tag, including ones only other mods provide items for.
+     */
+    public static final List<Integer> DENOMINATIONS = Collections.unmodifiableList(Arrays.asList(
+        1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 50000, 100000
+    ));
 
     public static List<ItemStack> getStacksForValue(int cents) {
         List<ItemStack> stacks = new ArrayList<>();
