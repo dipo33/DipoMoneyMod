@@ -5,9 +5,18 @@ import net.minecraft.item.Item;
 
 public class MoneyItem extends Item {
 
-    public MoneyItem(String name) {
+    private final int value;
+
+    public MoneyItem(String name, int value) {
         setTranslationKey(name);
         setRegistryName(name);
         setCreativeTab(ModItemGroups.MOD_ITEM_GROUP);
+        this.value = value;
+    }
+
+    public static int getCoinValue(Item item) {
+        if (item instanceof MoneyItem)
+            return ((MoneyItem) item).value;
+        return 0;
     }
 }

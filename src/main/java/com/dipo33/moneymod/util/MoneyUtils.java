@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.util;
 
 import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.item.MoneyItem;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -105,39 +106,6 @@ public class MoneyUtils {
     }
 
     public static int getValueByMoney(ItemStack item) {
-        if (item == null)
-            return 0;
-        else if (item.getItem() == ModItems.CENT_1)
-            return item.getCount() * 1;
-        else if (item.getItem() == ModItems.CENT_2)
-            return item.getCount() * 2;
-        else if (item.getItem() == ModItems.CENT_5)
-            return item.getCount() * 5;
-        else if (item.getItem() == ModItems.CENT_10)
-            return item.getCount() * 10;
-        else if (item.getItem() == ModItems.CENT_20)
-            return item.getCount() * 20;
-        else if (item.getItem() == ModItems.CENT_50)
-            return item.getCount() * 50;
-        else if (item.getItem() == ModItems.EURO_1)
-            return item.getCount() * 100;
-        else if (item.getItem() == ModItems.EURO_2)
-            return item.getCount() * 200;
-        else if (item.getItem() == ModItems.EURO_5)
-            return item.getCount() * 500;
-        else if (item.getItem() == ModItems.EURO_10)
-            return item.getCount() * 1000;
-        else if (item.getItem() == ModItems.EURO_20)
-            return item.getCount() * 2000;
-        else if (item.getItem() == ModItems.EURO_50)
-            return item.getCount() * 5000;
-        else if (item.getItem() == ModItems.EURO_100)
-            return item.getCount() * 10000;
-        else if (item.getItem() == ModItems.EURO_200)
-            return item.getCount() * 20000;
-        else if (item.getItem() == ModItems.EURO_500)
-            return item.getCount() * 50000;
-
-        return 0;
+        return item.getCount() * MoneyItem.getCoinValue(item.getItem());
     }
 }
