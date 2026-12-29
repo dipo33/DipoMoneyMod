@@ -11,7 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class ModItems {
 
-    public static final DeferredRegister<Item> ITEMS = new DeferredRegister<>(ForgeRegistries.ITEMS, MoneyMod.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MoneyMod.MOD_ID);
 
     public static final RegistryObject<Item> CENT_1 = ITEMS.register("cent1", () -> new MoneyItem(properties(), 1));
     public static final RegistryObject<Item> CENT_2 = ITEMS.register("cent2", () -> new MoneyItem(properties(), 2));
