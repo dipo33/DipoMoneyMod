@@ -4,7 +4,6 @@ import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
-import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -61,7 +60,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     public int deposit() {
         int value = 0;
         for (int i = 0; i < 18; i++) {
-            value += MoneyItem.getValueInCents(inventory.getStackInSlot(i));
+            value += MoneyUtils.getValueInCents(inventory.getStackInSlot(i));
             inventory.setStackInSlot(i, ItemStack.EMPTY);
         }
         return value;
@@ -73,7 +72,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
             for (int i = 18; i < 36 && !stack.isEmpty(); i++) {
                 stack = insertItemForce(i, stack, false);
             }
-            leftover += MoneyItem.getValueInCents(stack);
+            leftover += MoneyUtils.getValueInCents(stack);
         }
         return leftover;
     }
