@@ -7,8 +7,8 @@ import net.minecraft.item.Item;
 public class MoneyItem extends Item {
 
     public MoneyItem(String name) {
+        setUnlocalizedName(name);
         setTextureName(MoneyMod.MOD_ID + ":" + name);
         setCreativeTab(ModItemGroups.MOD_ITEM_GROUP);
-        setUnlocalizedName(name);
     }
 }

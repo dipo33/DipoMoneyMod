@@ -1,15 +1,19 @@
 package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.network.GuiHandler;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-public class WalletItem extends MoneyItem {
+public class WalletItem extends Item {
 
     public WalletItem(String name) {
-        super(name);
+        setUnlocalizedName(name);
+        setTextureName(MoneyMod.MOD_ID + ":" + name);
+        setCreativeTab(ModItemGroups.MOD_ITEM_GROUP);
         setMaxStackSize(1);
     }
 

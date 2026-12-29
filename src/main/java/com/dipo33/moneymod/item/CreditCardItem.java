@@ -2,19 +2,23 @@ package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 
-public class CreditCardItem extends MoneyItem {
+public class CreditCardItem extends Item {
 
     public CreditCardItem(String name) {
-        super(name);
+        setUnlocalizedName(name);
+        setTextureName(MoneyMod.MOD_ID + ":" + name);
+        setCreativeTab(ModItemGroups.MOD_ITEM_GROUP);
         setMaxStackSize(1);
     }
 
