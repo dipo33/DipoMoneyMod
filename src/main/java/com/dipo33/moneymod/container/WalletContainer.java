@@ -85,7 +85,7 @@ public class WalletContainer extends Container {
     @Override
     public ItemStack slotClick(int slot, int dragType, ClickType clickType, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getHasStack() && !getSlot(slot).getStack().isEmpty()
-            && getSlot(slot).getStack().getItem() == ModItems.wallet) {
+            && getSlot(slot).getStack().getItem() == ModItems.WALLET) {
             return ItemStack.EMPTY;
         }
         return super.slotClick(slot, dragType, clickType, player);

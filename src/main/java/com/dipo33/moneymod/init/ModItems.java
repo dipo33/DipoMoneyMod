@@ -11,43 +11,43 @@ public class ModItems {
 
     public static final ArrayList<Item> ITEMS = new ArrayList<Item>();
 
-    public static final Item cent1;
-    public static final Item cent2;
-    public static final Item cent5;
-    public static final Item cent10;
-    public static final Item cent20;
-    public static final Item cent50;
-    public static final Item euro1;
-    public static final Item euro2;
-    public static final Item euro5;
-    public static final Item euro10;
-    public static final Item euro20;
-    public static final Item euro50;
-    public static final Item euro100;
-    public static final Item euro200;
-    public static final Item euro500;
+    public static final Item CENT_1;
+    public static final Item CENT_2;
+    public static final Item CENT_5;
+    public static final Item CENT_10;
+    public static final Item CENT_20;
+    public static final Item CENT_50;
+    public static final Item EURO_1;
+    public static final Item EURO_2;
+    public static final Item EURO_5;
+    public static final Item EURO_10;
+    public static final Item EURO_20;
+    public static final Item EURO_50;
+    public static final Item EURO_100;
+    public static final Item EURO_200;
+    public static final Item EURO_500;
 
-    public static final Item wallet;
-    public static final Item creditCard;
+    public static final Item WALLET;
+    public static final Item CREDIT_CARD;
 
     static {
-        cent1 = new MoneyItem("cent1");
-        cent2 = new MoneyItem("cent2");
-        cent5 = new MoneyItem("cent5");
-        cent10 = new MoneyItem("cent10");
-        cent20 = new MoneyItem("cent20");
-        cent50 = new MoneyItem("cent50");
-        euro1 = new MoneyItem("euro1");
-        euro2 = new MoneyItem("euro2");
-        euro5 = new MoneyItem("euro5");
-        euro10 = new MoneyItem("euro10");
-        euro20 = new MoneyItem("euro20");
-        euro50 = new MoneyItem("euro50");
-        euro100 = new MoneyItem("euro100");
-        euro200 = new MoneyItem("euro200");
-        euro500 = new MoneyItem("euro500");
+        CENT_1 = new MoneyItem("cent1");
+        CENT_2 = new MoneyItem("cent2");
+        CENT_5 = new MoneyItem("cent5");
+        CENT_10 = new MoneyItem("cent10");
+        CENT_20 = new MoneyItem("cent20");
+        CENT_50 = new MoneyItem("cent50");
+        EURO_1 = new MoneyItem("euro1");
+        EURO_2 = new MoneyItem("euro2");
+        EURO_5 = new MoneyItem("euro5");
+        EURO_10 = new MoneyItem("euro10");
+        EURO_20 = new MoneyItem("euro20");
+        EURO_50 = new MoneyItem("euro50");
+        EURO_100 = new MoneyItem("euro100");
+        EURO_200 = new MoneyItem("euro200");
+        EURO_500 = new MoneyItem("euro500");
 
-        wallet = new WalletItem("wallet");
-        creditCard = new CreditCardItem("credit_card");
+        WALLET = new WalletItem("wallet");
+        CREDIT_CARD = new CreditCardItem("credit_card");
     }
 }

@@ -24,7 +24,7 @@ public class WalletScreen extends GuiContainer {
     protected void drawGuiContainerForegroundLayer(int p_146979_1_, int p_146979_2_) {
         ItemStack wallet = inventoryPlayer.player.getHeldItemMainhand();
         if (!inventoryPlayer.player.getHeldItemOffhand().isEmpty())
-            if (inventoryPlayer.player.getHeldItemOffhand().getItem() == ModItems.wallet)
+            if (inventoryPlayer.player.getHeldItemOffhand().getItem() == ModItems.WALLET)
                 wallet = inventoryPlayer.player.getHeldItemOffhand();
 
         this.fontRenderer.drawString(wallet.getDisplayName(), 8, 5, 4210752);

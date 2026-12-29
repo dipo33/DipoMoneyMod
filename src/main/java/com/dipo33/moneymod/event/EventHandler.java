@@ -163,7 +163,7 @@ public class EventHandler {
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         final EntityPlayer player = event.player;
         if (AccountWorldSavedData.get(player.world).createAccount(player.getUniqueID(), player.getGameProfile().getName())) {
-            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.creditCard));
+            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.CREDIT_CARD));
         }
     }
 

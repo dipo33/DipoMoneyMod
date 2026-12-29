@@ -19,9 +19,9 @@ public class CapabilityHandler {
 
     @SubscribeEvent
     public static void attachCapability(AttachCapabilitiesEvent<ItemStack> event) {
-        if (event.getObject().getItem() == ModItems.wallet)
+        if (event.getObject().getItem() == ModItems.WALLET)
             event.addCapability(WALLET_CAPABILITY, new WalletProvider());
-        else if (event.getObject().getItem() == ModItems.creditCard)
+        else if (event.getObject().getItem() == ModItems.CREDIT_CARD)
             event.addCapability(CREDIT_CARD_CAPABILITY, new CreditCardProvider());
         //event.addCapability(ATM_CAPABILITY, new AtmTileEntity());
     }
