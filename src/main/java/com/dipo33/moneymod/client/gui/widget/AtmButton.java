@@ -53,7 +53,7 @@ public class AtmButton extends Button {
         this.blit(matrixStack, this.x, this.y, this.width * getState() + this.offset, 225, this.width, this.height);
         this.renderBg(matrixStack, minecraft, p_230431_2_, p_230431_3_);
         int j = getFGColor();
-        this.drawCenteredString(matrixStack, fontrenderer, this.getMessage(), this.x + this.width / 2, this.y + (this.height - 8) / 2, j | MathHelper.ceil(this.alpha * 255.0F) << 24);
+        drawCenteredString(matrixStack, fontrenderer, this.getMessage(), this.x + this.width / 2, this.y + (this.height - 8) / 2, j | MathHelper.ceil(this.alpha * 255.0F) << 24);
     }
 
     @Override
