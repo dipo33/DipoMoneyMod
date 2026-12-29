@@ -35,6 +35,7 @@ public class AtmInitMessage implements IMessage {
     }
 
     public static class Handler extends AbstractServerMessageHandler<AtmInitMessage> {
+
         @Override
         protected IMessage handle(EntityPlayer player, AtmInitMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) player.world.getTileEntity(new BlockPos(message.x, message.y, message.z));

@@ -4,6 +4,7 @@ import javax.annotation.Nullable;
 import net.minecraft.world.World;
 
 public class Location {
+
     private int x, y, z;
     @Nullable
     private World world;

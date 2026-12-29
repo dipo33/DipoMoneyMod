@@ -37,6 +37,7 @@ public class AtmOpenCloseMessage implements IMessage {
     }
 
     public static class Handler extends AbstractClientMessageHandler<AtmOpenCloseMessage> {
+
         @Override
         @Nullable
         protected IMessage handle(EntityPlayer player, AtmOpenCloseMessage message, MessageContext ctx) {

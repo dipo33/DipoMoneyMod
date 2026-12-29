@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public class CapabilityHandler {
+
     public static final ResourceLocation WALLET_CAPABILITY = new ResourceLocation(MoneyMod.MOD_ID, "wallet");
     public static final ResourceLocation CREDIT_CARD_CAPABILITY = new ResourceLocation(MoneyMod.MOD_ID, "credit_card");
     public static final ResourceLocation ATM_CAPABILITY = new ResourceLocation(MoneyMod.MOD_ID, "atm");

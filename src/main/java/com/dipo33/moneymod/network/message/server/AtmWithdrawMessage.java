@@ -48,6 +48,7 @@ public class AtmWithdrawMessage implements IMessage {
     }
 
     public static class Handler extends AbstractServerMessageHandler<AtmWithdrawMessage> {
+
         @Override
         @Nullable
         protected IMessage handle(EntityPlayer player, AtmWithdrawMessage message, MessageContext ctx) {

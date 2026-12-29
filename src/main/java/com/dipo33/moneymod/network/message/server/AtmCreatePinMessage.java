@@ -45,6 +45,7 @@ public class AtmCreatePinMessage implements IMessage {
     }
 
     public static class Handler extends AbstractServerMessageHandler<AtmCreatePinMessage> {
+
         @Override
         @Nullable
         protected IMessage handle(EntityPlayer player, AtmCreatePinMessage message, MessageContext ctx) {

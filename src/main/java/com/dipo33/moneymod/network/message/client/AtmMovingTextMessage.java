@@ -63,6 +63,7 @@ public class AtmMovingTextMessage implements IMessage {
     }
 
     public static class Handler extends AbstractClientMessageHandler<AtmMovingTextMessage> {
+
         @Override
         @Nullable
         protected IMessage handle(EntityPlayer player, AtmMovingTextMessage message, MessageContext ctx) {

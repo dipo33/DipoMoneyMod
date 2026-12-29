@@ -39,6 +39,7 @@ public class AtmSignCardMessage implements IMessage {
     }
 
     public static class Handler extends AbstractServerMessageHandler<AtmSignCardMessage> {
+
         @Override
         @Nullable
         protected IMessage handle(EntityPlayer player, AtmSignCardMessage message, MessageContext ctx) {

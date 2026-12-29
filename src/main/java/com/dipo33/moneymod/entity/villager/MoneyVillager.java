@@ -17,6 +17,7 @@ import java.util.Random;
 
 @ObjectHolder(MoneyMod.MOD_ID)
 public class MoneyVillager {
+
     public final static VillagerProfession exchanger = null;
 
     public static VillagerCareer exchangerCareer;
