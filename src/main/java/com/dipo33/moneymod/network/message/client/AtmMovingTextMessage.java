@@ -62,6 +62,7 @@ public class AtmMovingTextMessage implements IMessage {
     }
 
     public static class Handler extends AbstractClientMessageHandler<AtmMovingTextMessage> {
+
         @Override
         public IMessage handleClientMessage(EntityPlayer player, AtmMovingTextMessage message, MessageContext ctx) {
             if (Minecraft.getMinecraft().currentScreen instanceof AtmScreen) {

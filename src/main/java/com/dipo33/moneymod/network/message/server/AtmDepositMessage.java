@@ -37,6 +37,7 @@ public class AtmDepositMessage implements IMessage {
     }
 
     public static class Handler extends AbstractServerMessageHandler<AtmDepositMessage> {
+
         @Override
         public IMessage handleServerMessage(EntityPlayer player, AtmDepositMessage message, MessageContext ctx) {
             CreditCardData card = CreditCardData.get(player.getHeldItem());

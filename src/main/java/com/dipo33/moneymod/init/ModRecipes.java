@@ -6,6 +6,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 public class ModRecipes {
+
     public static void registerRecipes() {
 
         // Un-Crafting

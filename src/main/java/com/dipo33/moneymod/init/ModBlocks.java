@@ -5,6 +5,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 
 public class ModBlocks {
+
     public static AtmBlock atm = new AtmBlock("atm");
 
     public static void register() {

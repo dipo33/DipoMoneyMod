@@ -3,6 +3,7 @@ package com.dipo33.moneymod.util;
 import net.minecraft.world.World;
 
 public class Location {
+
     private int x, y, z;
     private World world;
 

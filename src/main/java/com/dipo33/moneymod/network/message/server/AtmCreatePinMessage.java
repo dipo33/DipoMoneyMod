@@ -31,6 +31,7 @@ public class AtmCreatePinMessage implements IMessage {
     }
 
     public static class Handler extends AbstractServerMessageHandler<AtmCreatePinMessage> {
+
         @Override
         public IMessage handleServerMessage(EntityPlayer player, AtmCreatePinMessage message, MessageContext ctx) {
             CreditCardData card = CreditCardData.get(player.getHeldItem());

@@ -35,6 +35,7 @@ public class AtmOpenCloseMessage implements IMessage {
     }
 
     public static class Handler extends AbstractClientMessageHandler<AtmOpenCloseMessage> {
+
         @Override
         public IMessage handleClientMessage(EntityPlayer player, AtmOpenCloseMessage message, MessageContext ctx) {
             AtmTileEntity atm = (AtmTileEntity) Minecraft.getMinecraft().theWorld.getTileEntity(message.loc.getX(),
