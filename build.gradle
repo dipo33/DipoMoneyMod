@@ -73,6 +73,11 @@ minecraft {
     }
 }
 
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache'
+}
+
 dependencies {
     minecraft([
             group  : "${project.forgegroup}",
