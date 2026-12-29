@@ -1,6 +1,5 @@
 package com.dipo33.moneymod.item;
 
-import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.init.ModItems;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.item.Item;
@@ -19,7 +18,7 @@ public class MoneyItem extends Item {
     };
 
     public MoneyItem(Properties properties, int value) {
-        super(properties.group(ModItemGroups.MOD_ITEM_GROUP));
+        super(properties);
         this.value = value;
     }
 
