@@ -28,6 +28,7 @@ public class ModVillagerTrades {
     }
 
     static class VillagerTrade implements net.minecraft.entity.merchant.villager.VillagerTrades.ITrade {
+
         private final ItemStack buyStack;
         private final ItemStack sellStack;
         private final int maxUses;
