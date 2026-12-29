@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "#dipomoneymod:money/1_cents",
+    "#dipomoneymod:money/2_cents",
+    "#dipomoneymod:money/5_cents",
+    "#dipomoneymod:money/10_cents",
+    "#dipomoneymod:money/20_cents",
+    "#dipomoneymod:money/25_cents",
+    "#dipomoneymod:money/50_cents",
+    "#dipomoneymod:money/100_cents",
+    "#dipomoneymod:money/200_cents",
+    "#dipomoneymod:money/250_cents",
+    "#dipomoneymod:money/500_cents",
+    "#dipomoneymod:money/1000_cents",
+    "#dipomoneymod:money/2000_cents",
+    "#dipomoneymod:money/2500_cents",
+    "#dipomoneymod:money/5000_cents",
+    "#dipomoneymod:money/10000_cents",
+    "#dipomoneymod:money/20000_cents",
+    "#dipomoneymod:money/50000_cents",
+    "#dipomoneymod:money/100000_cents"
+  ]
+}
