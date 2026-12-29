@@ -60,8 +60,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     public int deposit() {
         int value = 0;
         for (int i = 0; i < 18; i++) {
-            int coinValue = MoneyItem.getCoinValue(inventory.getStackInSlot(i).getItem());
-            value += coinValue * inventory.getStackInSlot(i).getCount();
+            value += MoneyItem.getValueInCents(inventory.getStackInSlot(i));
             inventory.setStackInSlot(i, ItemStack.EMPTY);
         }
         return value;
@@ -76,7 +75,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
                 stack = insertItemForce(i, stack, false);
             }
             if (!stack.isEmpty()) {
-                value += MoneyItem.getCoinValue(stack.getItem()) * stack.getCount();
+                value += MoneyItem.getValueInCents(stack);
                 return value;
             }
         }
