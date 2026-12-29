@@ -1,29 +1,29 @@
-modLoader="javafml"
-loaderVersion="[36,)"
-license="MIT"
-issueTrackerURL="https://github.com/dipo33/DipoMoneyMod/issues"
+modLoader = "javafml"
+loaderVersion = "[36,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/dipo33/DipoMoneyMod/issues"
 
 [[mods]]
-modId="dipomoneymod"
-version="${modVersion}"
-displayName="Dipo's Money Mod"
-updateJSONURL="https://dipo33.com/minecraft/dipomoneymod/update.json"
-displayURL="https://www.curseforge.com/minecraft/mc-mods/dipos-money-mod"
-logoFile="logo.png"
-credits="Thanks to the Forge and FML teams"
-authors="dipo33, DirtyFaced"
-description="Euro coins and banknotes for Minecraft, with wallets, credit cards and ATMs."
+modId = "dipomoneymod"
+version = "${modVersion}"
+displayName = "Dipo's Money Mod"
+updateJSONURL = "https://dipo33.com/minecraft/dipomoneymod/update.json"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/dipos-money-mod"
+logoFile = "logo.png"
+credits = "Thanks to the Forge and FML teams"
+authors = "dipo33, DirtyFaced"
+description = "Euro coins and banknotes for Minecraft, with wallets, credit cards and ATMs."
 
 [[dependencies.dipomoneymod]]
-    modId="forge"
-    mandatory=true
-    versionRange="[36,)"
-    ordering="NONE"
-    side="BOTH"
+modId = "forge"
+mandatory = true
+versionRange = "[36,)"
+ordering = "NONE"
+side = "BOTH"
 
 [[dependencies.dipomoneymod]]
-    modId="minecraft"
-    mandatory=true
-    versionRange="[1.16.5]"
-    ordering="NONE"
-    side="BOTH"
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.16.5]"
+ordering = "NONE"
+side = "BOTH"

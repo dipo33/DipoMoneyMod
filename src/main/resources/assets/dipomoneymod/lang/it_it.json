@@ -19,7 +19,7 @@
 
   "block.dipomoneymod.atm": "Sportello ATM",
 
-  "container.dipomoneymod.wallet":  "Portafoglio",
+  "container.dipomoneymod.wallet": "Portafoglio",
   "container.dipomoneymod.atm_in": "Input",
   "container.dipomoneymod.atm_out": "Output",
   "container.dipomoneymod.loading": "",
@@ -31,7 +31,7 @@
   "container.dipomoneymod.atm_error": "Errore. Chiudi lo sportello e riprova più tardi.",
   "container.dipomoneymod.atm_not_available": "Questo sportello è occupato, riprova più tardi.",
 
-  "entity.minecraft.villager.dipomoneymod.exchanger":  "Scambiatore",
+  "entity.minecraft.villager.dipomoneymod.exchanger": "Scambiatore",
 
   "itemGroup.dipomoneymod": "Dipo's Money Mod"
 }
