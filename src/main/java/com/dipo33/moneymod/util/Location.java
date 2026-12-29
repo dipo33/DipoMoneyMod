@@ -4,8 +4,10 @@ import net.minecraft.world.World;
 
 public class Location {
 
-    private int x, y, z;
-    private World world;
+    private final int x;
+    private final int y;
+    private final int z;
+    private final World world;
 
     public Location(World world, int x, int y, int z) {
         this.world = world;

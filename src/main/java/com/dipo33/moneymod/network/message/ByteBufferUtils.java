@@ -6,11 +6,11 @@ import io.netty.buffer.ByteBuf;
 public class ByteBufferUtils {
 
     public static void writeBooleanToBuffer(ByteBuf buffer, boolean value) {
-        buffer.writeInt(value == false ? 0 : 1);
+        buffer.writeInt(!value ? 0 : 1);
     }
 
     public static boolean readBooleanFromBuffer(ByteBuf buffer) {
-        return buffer.readInt() == 0 ? false : true;
+        return buffer.readInt() != 0;
     }
 
     public static void writeLocationToBuffer(ByteBuf buffer, Location loc) {

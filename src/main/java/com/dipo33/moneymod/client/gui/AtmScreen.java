@@ -25,7 +25,9 @@ public class AtmScreen extends GuiContainer implements Runnable {
     private static final ResourceLocation atmGuiTexture = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private final InventoryPlayer inventoryPlayer;
     private final IInventory inventoryATM;
-    private int posX, posY, posZ;
+    private final int posX;
+    private final int posY;
+    private final int posZ;
     private String message;
     private short messageType;
     private int money;
@@ -96,7 +98,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         this.fontRendererObj.drawString(this.inventoryATM.hasCustomInventoryName() ? this.inventoryATM.getInventoryName()
-            : I18n.format(this.inventoryATM.getInventoryName(), new Object[0]), 42, 5, 4210752);
+            : I18n.format(this.inventoryATM.getInventoryName()), 42, 5, 4210752);
         this.fontRendererObj.drawString(translate(this.inventoryPlayer.getInventoryName()), 42, this.ySize - 93, 4210752);
         this.fontRendererObj.drawString(translate("container.atm_in"), 42, 31, 4210752);
         this.fontRendererObj.drawString(translate("container.atm_out"), 42, 81, 4210752);
@@ -299,7 +301,7 @@ public class AtmScreen extends GuiContainer implements Runnable {
     }
 
     private String translate(String str) {
-        return I18n.format(str, new Object[0]);
+        return I18n.format(str);
     }
 
     @SuppressWarnings("deprecation")

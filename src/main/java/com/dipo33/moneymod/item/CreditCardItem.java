@@ -32,7 +32,7 @@ public class CreditCardItem extends Item {
         AtmTileEntity atm = (AtmTileEntity) world.getTileEntity(x, y, z);
 
         if (!atm.openable) {
-            player.addChatMessage(new ChatComponentTranslation("msg.atm.in_use", new Object[0]));
+            player.addChatMessage(new ChatComponentTranslation("msg.atm.in_use"));
             return true;
         }
 

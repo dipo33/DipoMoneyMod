@@ -32,7 +32,7 @@ public class GuiHandler implements IGuiHandler {
     public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
         switch (ID) {
             case GUI_WALLET:
-                return new WalletScreen(player.inventory, (WalletInventory) new WalletInventory(player.getHeldItem()));
+                return new WalletScreen(player.inventory, new WalletInventory(player.getHeldItem()));
             case GUI_ATM:
                 AtmTileEntity entity = (AtmTileEntity) world.getTileEntity(x, y, z);
                 return new AtmScreen(player.inventory, entity);

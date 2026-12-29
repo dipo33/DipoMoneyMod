@@ -63,7 +63,7 @@ public class MoneyUtils {
 
     public static ArrayList<ItemStack> getItemStacksByValue(int value) {
         ArrayList<ItemStack> items = new ArrayList<ItemStack>();
-        int coins[] = {50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
+        int[] coins = {50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
 
         for (int coin : coins) {
             int temp = 0;
@@ -88,7 +88,7 @@ public class MoneyUtils {
         ArrayList<EntityItem> itemsToDrop = new ArrayList<EntityItem>();
         int value = new Random().nextInt(high - low + 1);
         value += low;
-        int coins[] = {50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
+        int[] coins = {50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1};
         while (value > 0) {
             for (int coin : coins) {
                 if (coin <= value) {

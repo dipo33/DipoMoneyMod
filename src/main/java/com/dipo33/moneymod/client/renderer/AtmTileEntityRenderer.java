@@ -10,8 +10,8 @@ import org.lwjgl.opengl.GL11;
 
 public class AtmTileEntityRenderer extends TileEntitySpecialRenderer {
 
-    private AtmModel model;
-    private ResourceLocation texture = new ResourceLocation(MoneyMod.MOD_ID, "textures/model/atm.png");
+    private final AtmModel model;
+    private final ResourceLocation texture = new ResourceLocation(MoneyMod.MOD_ID, "textures/model/atm.png");
 
     public AtmTileEntityRenderer() {
         this.model = new AtmModel();
