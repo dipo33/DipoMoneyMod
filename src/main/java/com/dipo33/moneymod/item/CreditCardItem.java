@@ -3,11 +3,13 @@ package com.dipo33.moneymod.item;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.init.ModBlocks;
+import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.client.AtmOpenCloseMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.nbt.NBTTagCompound;
@@ -21,12 +23,14 @@ import net.minecraft.world.World;
 import javax.annotation.Nullable;
 import java.util.Objects;
 
-public class CreditCardItem extends MoneyItem {
+public class CreditCardItem extends Item {
 
     private static final String SHARED_CARD_KEY = "CreditCard";
 
     public CreditCardItem(String name) {
-        super(name);
+        setTranslationKey(name);
+        setRegistryName(name);
+        setCreativeTab(ModItemGroups.MOD_ITEM_GROUP);
         setMaxStackSize(1);
     }
 
