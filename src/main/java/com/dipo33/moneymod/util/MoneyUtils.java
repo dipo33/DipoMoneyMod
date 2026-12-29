@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.util;
 
 import com.dipo33.moneymod.init.ModItems;
-import com.dipo33.moneymod.item.MoneyItem;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -50,12 +49,6 @@ public class MoneyUtils {
         }
 
         return null;
-    }
-
-    public static int getValueByMoney(ItemStack item) {
-        if (item == null)
-            return 0;
-        return item.stackSize * MoneyItem.getCoinValue(item.getItem());
     }
 
     public static boolean isItemMoney(ItemStack stack) {
