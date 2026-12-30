@@ -56,12 +56,13 @@ public class WalletItem extends Item {
 
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player, Hand hand) {
-        if (!world.isRemote)
+        if (!world.isRemote) {
             NetworkHooks.openGui((ServerPlayerEntity) player, new SimpleNamedContainerProvider(
                     (windowId, playerInventory, menuPlayer) -> new WalletContainer(windowId, playerInventory, hand),
                     player.getHeldItem(hand).getDisplayName()
                 ),
                 packet -> packet.writeEnumValue(hand));
+        }
         return ActionResult.resultSuccess(player.getHeldItem(hand));
     }
 
