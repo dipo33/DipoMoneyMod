@@ -7,8 +7,8 @@ import net.minecraft.item.ItemStack;
 
 public class WalletSlot extends Slot {
 
-    public WalletSlot(IInventory inventory, int i, int x, int y) {
-        super(inventory, i, x, y);
+    public WalletSlot(IInventory inventory, int index, int x, int y) {
+        super(inventory, index, x, y);
     }
 
     @Override

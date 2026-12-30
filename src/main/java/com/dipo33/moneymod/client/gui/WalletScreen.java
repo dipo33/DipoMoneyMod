@@ -10,29 +10,29 @@ import org.lwjgl.opengl.GL11;
 
 public class WalletScreen extends GuiContainer {
 
-    private static final ResourceLocation walletGuiTextures = new ResourceLocation("textures/gui/container/generic_54.png");
-    private final InventoryPlayer inventoryPlayer;
-    private final WalletInventory inventoryWallet;
+    private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/container/generic_54.png");
+    private final InventoryPlayer playerInventory;
+    private final WalletInventory walletInventory;
 
-    public WalletScreen(InventoryPlayer inventoryPlayer, WalletInventory inventoryWallet) {
-        super(new WalletContainer(inventoryPlayer, inventoryWallet));
-        this.inventoryPlayer = inventoryPlayer;
-        this.inventoryWallet = inventoryWallet;
+    public WalletScreen(InventoryPlayer playerInventory, WalletInventory walletInventory) {
+        super(new WalletContainer(playerInventory, walletInventory));
+        this.playerInventory = playerInventory;
+        this.walletInventory = walletInventory;
     }
 
     @Override
-    protected void drawGuiContainerForegroundLayer(int p_146979_1_, int p_146979_2_) {
-        this.fontRendererObj.drawString(this.inventoryWallet.hasCustomInventoryName() ? this.inventoryWallet.getInventoryName() : I18n.format(this.inventoryWallet.getInventoryName()), 8, 5, 4210752);
-        this.fontRendererObj.drawString(I18n.format(this.inventoryPlayer.getInventoryName()), 8, this.ySize - 93, 4210752);
+    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
+        this.fontRendererObj.drawString(this.walletInventory.hasCustomInventoryName() ? this.walletInventory.getInventoryName() : I18n.format(this.walletInventory.getInventoryName()), 8, 5, 4210752);
+        this.fontRendererObj.drawString(I18n.format(this.playerInventory.getInventoryName()), 8, this.ySize - 93, 4210752);
     }
 
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        this.mc.getTextureManager().bindTexture(walletGuiTextures);
-        int k = (this.width - this.xSize) / 2;
-        int l = (this.height - this.ySize) / 2;
-        this.drawTexturedModalRect(k, l - 1, 0, 0, this.xSize, 71);
-        this.drawTexturedModalRect(k, l + 70, 0, 126, this.xSize, 96);
+        this.mc.getTextureManager().bindTexture(TEXTURE);
+        int left = (this.width - this.xSize) / 2;
+        int top = (this.height - this.ySize) / 2;
+        this.drawTexturedModalRect(left, top - 1, 0, 0, this.xSize, 71);
+        this.drawTexturedModalRect(left, top + 70, 0, 126, this.xSize, 96);
     }
 }

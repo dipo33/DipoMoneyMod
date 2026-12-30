@@ -14,34 +14,31 @@ public class WalletContainer extends Container {
 
     private final IInventory walletInventory;
 
-    private static final int INV_START = WalletInventory.INV_SIZE, INV_END = INV_START + 26, HOTBAR_START = INV_END + 1,
-        HOTBAR_END = HOTBAR_START + 8;
-
     /**
      * Player inventory index of the opened wallet.
      */
-    private final int walletSlot;
+    private final int openedWalletIndex;
 
     public WalletContainer(InventoryPlayer playerInventory, IInventory inventory) {
-        walletSlot = playerInventory.currentItem;
+        openedWalletIndex = playerInventory.currentItem;
         walletInventory = inventory;
 
-        for (int j = 0; j < 3; ++j) {
-            for (int k = 0; k < 9; ++k) {
-                this.addSlotToContainer(new WalletSlot(walletInventory, k + j * 9, 8 + k * 18, 17 + j * 18));
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col < 9; ++col) {
+                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * 9, 8 + col * 18, 17 + row * 18));
             }
         }
 
-        for (int j = 0; j < 3; ++j) {
-            for (int k = 0; k < 9; ++k) {
-                this.addSlotToContainer(new Slot(playerInventory, k + j * 9 + 9, 8 + k * 18, 84 + j * 18));
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col < 9; ++col) {
+                this.addSlotToContainer(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
             }
         }
 
-        for (int j = 0; j < 9; ++j) {
-            int x = 8 + j * 18;
+        for (int col = 0; col < 9; ++col) {
+            int x = 8 + col * 18;
             int y = 142;
-            this.addSlotToContainer(j == walletSlot ? new LockedSlot(playerInventory, j, x, y) : new Slot(playerInventory, j, x, y));
+            this.addSlotToContainer(col == openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
     }
 
@@ -52,51 +49,51 @@ public class WalletContainer extends Container {
 
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
-        ItemStack itemstack = null;
+        ItemStack returnStack = null;
         Slot slot = this.inventorySlots.get(index);
 
         if (slot != null && slot.getHasStack()) {
-            ItemStack itemstack1 = slot.getStack();
-            itemstack = itemstack1.copy();
+            ItemStack slotStack = slot.getStack();
+            returnStack = slotStack.copy();
 
-            if (index < INV_START) {
-                if (!this.mergeItemStack(itemstack1, INV_START, HOTBAR_END + 1, true)) {
+            if (index < WalletInventory.INV_SIZE) {
+                if (!this.mergeItemStack(slotStack, WalletInventory.INV_SIZE, this.inventorySlots.size(), true)) {
                     return null;
                 }
 
-                slot.onSlotChange(itemstack1, itemstack);
+                slot.onSlotChange(slotStack, returnStack);
             } else {
-                WalletSlot slotOut = (WalletSlot) this.inventorySlots.get(0);
-                if (slotOut.isItemValid(itemstack1)) {
-                    if (!this.mergeItemStack(itemstack1, 0, INV_START, false)) {
+                WalletSlot moneySlot = (WalletSlot) this.inventorySlots.get(0);
+                if (moneySlot.isItemValid(slotStack)) {
+                    if (!this.mergeItemStack(slotStack, 0, WalletInventory.INV_SIZE, false)) {
                         return null;
                     }
                 }
             }
 
-            if (itemstack1.stackSize == 0) {
+            if (slotStack.stackSize == 0) {
                 slot.putStack(null);
             } else {
                 slot.onSlotChanged();
             }
 
-            if (itemstack1.stackSize == itemstack.stackSize) {
+            if (slotStack.stackSize == returnStack.stackSize) {
                 return null;
             }
 
-            slot.onPickupFromSlot(player, itemstack1);
+            slot.onPickupFromSlot(player, slotStack);
         }
 
-        return itemstack;
+        return returnStack;
     }
 
     @Override
-    public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player) {
+    public ItemStack slotClick(int slotId, int dragType, int mode, EntityPlayer player) {
         // A swap only asks the hovered slot, not the one it swaps with
-        if (mode == 2 && button == walletSlot) {
+        if (mode == 2 && dragType == openedWalletIndex) {
             return null;
         }
 
-        return super.slotClick(slot, button, mode, player);
+        return super.slotClick(slotId, dragType, mode, player);
     }
 }

@@ -11,12 +11,12 @@ public class WalletInventory implements IInventory {
 
     public static final int INV_SIZE = 27;
 
-    private final ItemStack base;
+    private final ItemStack wallet;
     private final ItemStack[] inventory = new ItemStack[INV_SIZE];
-    private String walletCustomName;
+    private String customName;
 
     public WalletInventory(ItemStack stack) {
-        this.base = stack;
+        this.wallet = stack;
 
         if (!stack.hasTagCompound()) {
             stack.setTagCompound(new NBTTagCompound());
@@ -71,12 +71,12 @@ public class WalletInventory implements IInventory {
 
     @Override
     public String getInventoryName() {
-        return hasCustomInventoryName() ? walletCustomName : "container.wallet";
+        return hasCustomInventoryName() ? customName : "container.wallet";
     }
 
     @Override
     public boolean hasCustomInventoryName() {
-        return walletCustomName != null && walletCustomName.length() > 0;
+        return customName != null && !customName.isEmpty();
     }
 
     @Override
@@ -94,7 +94,7 @@ public class WalletInventory implements IInventory {
     }
 
     @Override
-    public boolean isItemValidForSlot(int i, ItemStack stack) {
+    public boolean isItemValidForSlot(int slot, ItemStack stack) {
         return MoneyUtils.isMoney(stack);
     }
 
@@ -107,46 +107,46 @@ public class WalletInventory implements IInventory {
     }
 
     private void onInventoryChanged() {
-        for (int i = 0; i < getSizeInventory(); ++i) {
-            if (getStackInSlot(i) != null && getStackInSlot(i).stackSize == 0) {
-                inventory[i] = null;
+        for (int slot = 0; slot < getSizeInventory(); ++slot) {
+            if (getStackInSlot(slot) != null && getStackInSlot(slot).stackSize == 0) {
+                inventory[slot] = null;
             }
         }
 
-        writeToNBT(base.getTagCompound());
+        writeToNBT(wallet.getTagCompound());
     }
 
     public void readFromNBT(NBTTagCompound nbt) {
-        NBTTagList nbttaglist = nbt.getTagList("WalletItems", 10);
+        NBTTagList itemList = nbt.getTagList("WalletItems", 10);
 
-        for (int i = 0; i < nbttaglist.tagCount(); ++i) {
-            NBTTagCompound nbttagcompound1 = nbttaglist.getCompoundTagAt(i);
-            int slot = nbttagcompound1.getByte("Slot") & 255;
+        for (int index = 0; index < itemList.tagCount(); ++index) {
+            NBTTagCompound itemTag = itemList.getCompoundTagAt(index);
+            int slot = itemTag.getByte("Slot") & 255;
 
-            if (slot >= 0 && slot < getSizeInventory()) {
-                inventory[slot] = ItemStack.loadItemStackFromNBT(nbttagcompound1);
+            if (slot < getSizeInventory()) {
+                inventory[slot] = ItemStack.loadItemStackFromNBT(itemTag);
             }
         }
 
-        NBTTagCompound nbtt = nbt.getCompoundTag("display");
-        if (nbtt != null && nbtt.hasKey("Name", 8)) {
-            walletCustomName = nbtt.getString("Name");
+        NBTTagCompound display = nbt.getCompoundTag("display");
+        if (display != null && display.hasKey("Name", 8)) {
+            customName = display.getString("Name");
         }
     }
 
     public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
-        NBTTagList nbttaglist = new NBTTagList();
+        NBTTagList itemList = new NBTTagList();
 
-        for (int i = 0; i < this.inventory.length; ++i) {
-            if (this.inventory[i] != null) {
-                NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-                nbttagcompound1.setByte("Slot", (byte) i);
-                this.inventory[i].writeToNBT(nbttagcompound1);
-                nbttaglist.appendTag(nbttagcompound1);
+        for (int slot = 0; slot < this.inventory.length; ++slot) {
+            if (this.inventory[slot] != null) {
+                NBTTagCompound itemTag = new NBTTagCompound();
+                itemTag.setByte("Slot", (byte) slot);
+                this.inventory[slot].writeToNBT(itemTag);
+                itemList.appendTag(itemTag);
             }
         }
 
-        nbt.setTag("WalletItems", nbttaglist);
+        nbt.setTag("WalletItems", itemList);
 
         return nbt;
     }
