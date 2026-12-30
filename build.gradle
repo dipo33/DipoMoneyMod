@@ -83,12 +83,27 @@ sourceSets.main.resources {
     exclude '.cache'
 }
 
+repositories {
+    maven {
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
 dependencies {
     minecraft([
             group  : "${project.forgegroup}",
             name   : "forge",
             version: "${project.mcversion}-${project.forgeversion}"
     ])
+
+    // Recipe viewer and in-game NBT editor (/nbtedit) for debugging. Not part of the built mod.
+    runtimeOnly fg.deobf('mezz.jei:jei-1.16.5:7.8.1.1018')
+    runtimeOnly fg.deobf('maven.modrinth:nbtedit-reborn:UcDXMmnB')
 }
 
 processResources {
