@@ -3,6 +3,7 @@ package com.dipo33.moneymod.container;
 import com.dipo33.moneymod.container.slot.LockedSlot;
 import com.dipo33.moneymod.container.slot.WalletSlot;
 import com.dipo33.moneymod.inventory.WalletInventory;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
@@ -59,15 +60,8 @@ public class WalletContainer extends Container {
                 if (!this.mergeItemStack(slotStack, WalletInventory.INV_SIZE, this.inventorySlots.size(), true)) {
                     return null;
                 }
-
-                slot.onSlotChange(slotStack, returnStack);
-            } else {
-                WalletSlot moneySlot = (WalletSlot) this.inventorySlots.get(0);
-                if (moneySlot.isItemValid(slotStack)) {
-                    if (!this.mergeItemStack(slotStack, 0, WalletInventory.INV_SIZE, false)) {
-                        return null;
-                    }
-                }
+            } else if (!MoneyUtils.isMoney(slotStack) || !this.mergeItemStack(slotStack, 0, WalletInventory.INV_SIZE, false)) {
+                return null;
             }
 
             if (slotStack.stackSize == 0) {
