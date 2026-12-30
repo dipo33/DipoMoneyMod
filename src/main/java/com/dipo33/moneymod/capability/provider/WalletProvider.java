@@ -1,6 +1,6 @@
 package com.dipo33.moneymod.capability.provider;
 
-import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.item.WalletItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
@@ -20,7 +20,7 @@ public class WalletProvider implements ICapabilitySerializable<INBT> {
     private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return MoneyUtils.isMoney(stack);
+            return WalletItem.canHold(stack);
         }
     };
 
