@@ -39,4 +39,6 @@ public class ModItems {
     public static final Item EURO_200 = injected();
     @ObjectHolder("euro500")
     public static final Item EURO_500 = injected();
+    @ObjectHolder("wallet")
+    public static final Item WALLET = injected();
 }

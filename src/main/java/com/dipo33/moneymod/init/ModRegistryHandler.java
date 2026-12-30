@@ -2,6 +2,7 @@ package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.item.MoneyItem;
+import com.dipo33.moneymod.item.WalletItem;
 import net.minecraft.item.Item;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
@@ -28,12 +29,17 @@ public class ModRegistryHandler {
             create("euro50", 5000),
             create("euro100", 10000),
             create("euro200", 20000),
-            create("euro500", 50000)
+            create("euro500", 50000),
+            new WalletItem(properties()).setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "wallet"))
         );
     }
 
     private static Item create(String name, int value) {
-        return new MoneyItem(new Item.Properties().group(ModItemGroups.MOD_ITEM_GROUP), value)
+        return new MoneyItem(properties(), value)
             .setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, name));
+    }
+
+    private static Item.Properties properties() {
+        return new Item.Properties().group(ModItemGroups.MOD_ITEM_GROUP);
     }
 }
