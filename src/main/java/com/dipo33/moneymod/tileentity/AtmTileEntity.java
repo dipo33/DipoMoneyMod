@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.tileentity;
 
 import com.dipo33.moneymod.container.AtmContainer;
-import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.util.MoneyUtils;
@@ -28,7 +27,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
         @Override
         public boolean isItemValid(final int slot, final ItemStack stack) {
             if (slot >= 0 && slot < 18)
-                return ModItemTags.MONEY.contains(stack.getItem());
+                return MoneyUtils.hasMonetaryValue(stack);
             else
                 return false;
         }
