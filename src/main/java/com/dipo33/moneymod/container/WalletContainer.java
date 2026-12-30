@@ -4,6 +4,7 @@ import com.dipo33.moneymod.container.slot.LockedSlot;
 import com.dipo33.moneymod.container.slot.WalletSlot;
 import com.dipo33.moneymod.inventory.WalletInventory;
 import com.dipo33.moneymod.item.WalletItem;
+import com.dipo33.moneymod.util.ClickType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
@@ -13,7 +14,9 @@ import net.minecraft.item.ItemStack;
 
 public class WalletContainer extends Container {
 
-    public static final int ROWS = WalletInventory.INV_SIZE / 9;
+    public static final int COLUMNS = 9;
+    public static final int SLOT_SIZE = 18;
+    public static final int ROWS = WalletInventory.INV_SIZE / COLUMNS;
     public static final int AUTO_PICKUP_BUTTON = 0;
 
     /**
@@ -29,20 +32,21 @@ public class WalletContainer extends Container {
         this.walletInventory = walletInventory;
 
         for (int row = 0; row < ROWS; ++row) {
-            for (int col = 0; col < 9; ++col) {
-                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * 9, 8 + col * 18, 18 + row * 18));
+            for (int col = 0; col < COLUMNS; ++col) {
+                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * COLUMNS, 8 + col * SLOT_SIZE, 18 + row * SLOT_SIZE));
             }
         }
 
         for (int row = 0; row < 3; ++row) {
-            for (int col = 0; col < 9; ++col) {
-                this.addSlotToContainer(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 31 + ROWS * 18 + row * 18));
+            for (int col = 0; col < COLUMNS; ++col) {
+                this.addSlotToContainer(new Slot(playerInventory, col + row * COLUMNS + COLUMNS,
+                    8 + col * SLOT_SIZE, 31 + ROWS * SLOT_SIZE + row * SLOT_SIZE));
             }
         }
 
-        for (int col = 0; col < 9; ++col) {
-            int x = 8 + col * 18;
-            int y = 89 + ROWS * 18;
+        for (int col = 0; col < COLUMNS; ++col) {
+            int x = 8 + col * SLOT_SIZE;
+            int y = 89 + ROWS * SLOT_SIZE;
             this.addSlotToContainer(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
     }
@@ -116,7 +120,7 @@ public class WalletContainer extends Container {
     @Override
     public ItemStack slotClick(int slotId, int dragType, int clickType, EntityPlayer player) {
         // A swap only asks the hovered slot, not the one it swaps with
-        if (clickType == 2 && dragType == this.openedWalletIndex) {
+        if (clickType == ClickType.SWAP && dragType == this.openedWalletIndex) {
             return null;
         }
 

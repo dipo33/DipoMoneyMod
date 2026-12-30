@@ -7,10 +7,14 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraftforge.common.util.Constants;
 
 public class WalletInventory implements IInventory {
 
     public static final int INV_SIZE = 27;
+
+    private static final String ITEMS_KEY = "WalletItems";
+    private static final String SLOT_KEY = "Slot";
 
     private final ItemStack wallet;
     private final ItemStack[] inventory = new ItemStack[INV_SIZE];
@@ -113,11 +117,11 @@ public class WalletInventory implements IInventory {
     }
 
     private void readFromNBT(NBTTagCompound nbt) {
-        NBTTagList itemList = nbt.getTagList("WalletItems", 10);
+        NBTTagList itemList = nbt.getTagList(ITEMS_KEY, Constants.NBT.TAG_COMPOUND);
 
         for (int index = 0; index < itemList.tagCount(); ++index) {
             NBTTagCompound itemTag = itemList.getCompoundTagAt(index);
-            int slot = itemTag.getByte("Slot") & 255;
+            int slot = itemTag.getByte(SLOT_KEY) & 255;
 
             if (slot < getSizeInventory()) {
                 inventory[slot] = ItemStack.loadItemStackFromNBT(itemTag);
@@ -131,12 +135,12 @@ public class WalletInventory implements IInventory {
         for (int slot = 0; slot < this.inventory.length; ++slot) {
             if (this.inventory[slot] != null) {
                 NBTTagCompound itemTag = new NBTTagCompound();
-                itemTag.setByte("Slot", (byte) slot);
+                itemTag.setByte(SLOT_KEY, (byte) slot);
                 this.inventory[slot].writeToNBT(itemTag);
                 itemList.appendTag(itemTag);
             }
         }
 
-        nbt.setTag("WalletItems", itemList);
+        nbt.setTag(ITEMS_KEY, itemList);
     }
 }
