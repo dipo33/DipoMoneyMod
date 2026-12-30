@@ -34,17 +34,45 @@ import net.minecraft.entity.monster.EntityZombieVillager;
 import net.minecraft.entity.passive.EntitySkeletonHorse;
 import net.minecraft.entity.passive.EntityZombieHorse;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
+
+import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public class EventHandler {
+
+    @SubscribeEvent
+    public static void onItemPickup(EntityItemPickupEvent event) {
+        ItemStack stack = event.getItem().getItem();
+        if (!MoneyUtils.isMoney(stack))
+            return;
+
+        ItemStack remainder = stack.copy();
+
+        InventoryPlayer inventory = event.getEntityPlayer().inventory;
+        for (int slot = 0; slot < inventory.getSizeInventory() && !remainder.isEmpty(); slot++) {
+            ItemStack wallet = inventory.getStackInSlot(slot);
+            if (wallet.getItem() == ModItems.WALLET) {
+                IItemHandler walletInventory = Objects.requireNonNull(wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
+                remainder = ItemHandlerHelper.insertItemStacked(walletInventory, remainder, false);
+            }
+        }
+        stack.setCount(remainder.getCount());
+        if (stack.isEmpty())
+            event.setResult(Event.Result.ALLOW);
+    }
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public static void onEntityDropEvent(LivingDropsEvent event) {
