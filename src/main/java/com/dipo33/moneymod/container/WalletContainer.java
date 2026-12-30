@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.container.slot.LockedSlot;
 import com.dipo33.moneymod.container.slot.WalletSlot;
 import com.dipo33.moneymod.inventory.WalletInventory;
 import net.minecraft.entity.player.EntityPlayer;
@@ -16,7 +17,13 @@ public class WalletContainer extends Container {
     private static final int INV_START = WalletInventory.INV_SIZE, INV_END = INV_START + 26, HOTBAR_START = INV_END + 1,
         HOTBAR_END = HOTBAR_START + 8;
 
+    /**
+     * Player inventory index of the opened wallet.
+     */
+    private final int walletSlot;
+
     public WalletContainer(InventoryPlayer playerInventory, IInventory inventory) {
+        walletSlot = playerInventory.currentItem;
         walletInventory = inventory;
 
         for (int j = 0; j < 3; ++j) {
@@ -32,7 +39,9 @@ public class WalletContainer extends Container {
         }
 
         for (int j = 0; j < 9; ++j) {
-            this.addSlotToContainer(new Slot(playerInventory, j, 8 + j * 18, 142));
+            int x = 8 + j * 18;
+            int y = 142;
+            this.addSlotToContainer(j == walletSlot ? new LockedSlot(playerInventory, j, x, y) : new Slot(playerInventory, j, x, y));
         }
     }
 
@@ -83,11 +92,8 @@ public class WalletContainer extends Container {
 
     @Override
     public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player) {
-        if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getStack() == player.getHeldItem()) {
-            return null;
-        }
-
-        if (mode == 2 && button == player.inventory.currentItem) {
+        // A swap only asks the hovered slot, not the one it swaps with
+        if (mode == 2 && button == walletSlot) {
             return null;
         }
 
