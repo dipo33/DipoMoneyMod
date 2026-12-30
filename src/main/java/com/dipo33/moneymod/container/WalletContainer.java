@@ -18,6 +18,7 @@ public class WalletContainer extends Container {
     public static final int COLUMNS = 9;
     public static final int SLOT_SIZE = 18;
     public static final int ROWS = WalletProvider.INV_SIZE / COLUMNS;
+    public static final int AUTO_PICKUP_BUTTON = 0;
 
     private static final int OFFHAND_SLOT = 40;
 
@@ -55,6 +56,22 @@ public class WalletContainer extends Container {
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
+    }
+
+    public boolean isAutoPickupEnabled(InventoryPlayer playerInventory) {
+        return WalletItem.isAutoPickupEnabled(playerInventory.getStackInSlot(this.openedWalletIndex));
+    }
+
+    /**
+     * Handles the screen's buttons. Runs on both sides.
+     */
+    @Override
+    public boolean enchantItem(EntityPlayer player, int id) {
+        if (id != AUTO_PICKUP_BUTTON) {
+            return false;
+        }
+        WalletItem.toggleAutoPickup(player.inventory.getStackInSlot(this.openedWalletIndex));
+        return true;
     }
 
     @Override

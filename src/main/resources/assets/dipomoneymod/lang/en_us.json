@@ -1,4 +1,6 @@
 ﻿{
+  "container.dipomoneymod.auto_pickup_on": "Auto-pickup: on",
+  "container.dipomoneymod.auto_pickup_off": "Auto-pickup: off",
   "item.dipomoneymod.cent1": "0,01€",
   "item.dipomoneymod.cent2": "0,02€",
   "item.dipomoneymod.cent5": "0,05€",
