@@ -78,12 +78,30 @@ sourceSets.main.resources {
     exclude '.cache'
 }
 
+repositories {
+    maven {
+        url = 'https://maven.blamejared.com/'
+    }
+}
+
+// CurseMaven also answers for the "_mapped_" versions that fg.deobf asks for, with the obfuscated jar.
+// Move it behind ForgeGradle's repository, which is only added after evaluation.
+def curseMaven = repositories.maven { url = 'https://cursemaven.com' }
+afterEvaluate {
+    repositories.remove(curseMaven)
+    repositories.add(curseMaven)
+}
+
 dependencies {
     minecraft([
             group  : "${project.forgegroup}",
             name   : "forge",
             version: "${project.mcversion}-${project.forgeversion}"
     ])
+
+    // Recipe viewer and in-game NBT editor (/nbtedit) for debugging. Not part of the built mod.
+    runtimeOnly fg.deobf('mezz.jei:jei-1.15.2:6.0.3.16')
+    runtimeOnly fg.deobf('curse.maven:nbtedit-247580:2964513')
 }
 
 processResources {
