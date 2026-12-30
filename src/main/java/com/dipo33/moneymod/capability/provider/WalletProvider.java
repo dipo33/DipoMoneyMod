@@ -20,6 +20,12 @@ public class WalletProvider implements ICapabilitySerializable<NBTBase> {
         public boolean isItemValid(int slot, ItemStack stack) {
             return MoneyUtils.isMoney(stack);
         }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            // ItemStackHandler doesn't check isItemValid on its own
+            return isItemValid(slot, stack) ? super.insertItem(slot, stack, simulate) : stack;
+        }
     };
 
     @Override
