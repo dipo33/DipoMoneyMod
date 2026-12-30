@@ -11,11 +11,17 @@ import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import javax.annotation.Nullable;
 
@@ -40,6 +46,20 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
         }
     };
 
+    private final LazyOptional<IItemHandler> inventoryCapability = LazyOptional.of(() -> inventory);
+    private final LazyOptional<IItemHandler> inputCapability = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 18) {
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
+        }
+    });
+    private final LazyOptional<IItemHandler> outputCapability = LazyOptional.of(() -> new RangedWrapper(inventory, 18, 36) {
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return stack;
+        }
+    });
+
     public AtmTileEntity() {
         super(ModTileEntityTypes.ATM.get());
     }
@@ -54,6 +74,23 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     public CompoundNBT write(CompoundNBT compound) {
         compound.put("Inventory", inventory.serializeNBT());
         return super.write(compound);
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
+        if (cap != CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+            return super.getCapability(cap, side);
+        if (side == null)
+            return inventoryCapability.cast();
+        return side == Direction.DOWN ? outputCapability.cast() : inputCapability.cast();
+    }
+
+    @Override
+    public void remove() {
+        super.remove();
+        inventoryCapability.invalidate();
+        inputCapability.invalidate();
+        outputCapability.invalidate();
     }
 
     @Override
