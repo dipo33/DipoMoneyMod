@@ -51,6 +51,14 @@ public class MoneyUtils {
         return best;
     }
 
+    public static boolean isMoney(ItemStack stack) {
+        return ModItemTags.MONEY.contains(stack.getItem());
+    }
+
+    public static boolean hasMonetaryValue(ItemStack stack) {
+        return getValueInCents(stack) > 0;
+    }
+
     public static int getValueInCents(ItemStack stack) {
         return getUnitValueInCents(stack) * stack.getCount();
     }
