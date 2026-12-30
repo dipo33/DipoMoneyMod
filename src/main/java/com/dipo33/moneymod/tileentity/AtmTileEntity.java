@@ -108,7 +108,11 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     public int deposit() {
         int value = 0;
         for (int i = 0; i < 18; i++) {
-            value += MoneyUtils.getValueInCents(inventory.getStackInSlot(i));
+            ItemStack stack = inventory.getStackInSlot(i);
+            if (!MoneyUtils.hasMonetaryValue(stack))
+                continue;
+
+            value += MoneyUtils.getValueInCents(stack);
             inventory.setStackInSlot(i, ItemStack.EMPTY);
         }
         return value;
