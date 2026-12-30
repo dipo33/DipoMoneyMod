@@ -38,14 +38,14 @@ public class EventHandler {
 
         ItemStack remainder = stack.copy();
 
-        PlayerInventory inv = event.getPlayer().inventory;
-        for (int i = 0; i < 36 && remainder != ItemStack.EMPTY; i++) {
-            if (inv.mainInventory.get(i).getItem() == ModItems.WALLET.get()) {
-                IItemHandler walletInventory = inv.mainInventory.get(i).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
+        PlayerInventory inventory = event.getPlayer().inventory;
+        for (int slot = 0; slot < 36 && remainder != ItemStack.EMPTY; slot++) {
+            if (inventory.mainInventory.get(slot).getItem() == ModItems.WALLET.get()) {
+                IItemHandler walletInventory = inventory.mainInventory.get(slot).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
                     () -> new NullPointerException("Null WALLET capability")
                 );
-                for (int j = 0; j < 27 && remainder != ItemStack.EMPTY; j++) {
-                    remainder = walletInventory.insertItem(j, remainder, false);
+                for (int walletSlot = 0; walletSlot < 27 && remainder != ItemStack.EMPTY; walletSlot++) {
+                    remainder = walletInventory.insertItem(walletSlot, remainder, false);
                 }
             }
         }

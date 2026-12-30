@@ -33,21 +33,21 @@ public class WalletItem extends Item {
     }
 
     @Override
-    public ActionResult<ItemStack> onItemRightClick(World worldIn, PlayerEntity playerIn, Hand handIn) {
-        if (!worldIn.isRemote)
-            NetworkHooks.openGui((ServerPlayerEntity) playerIn, new INamedContainerProvider() {
+    public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player, Hand hand) {
+        if (!world.isRemote)
+            NetworkHooks.openGui((ServerPlayerEntity) player, new INamedContainerProvider() {
                     @Override
                     public ITextComponent getDisplayName() {
                         return new TranslationTextComponent(ContainerHelper.getUnlocalizedText(ModContainerTypes.WALLET.get()));
                     }
 
                     @Override
-                    public Container createMenu(int windowID, PlayerInventory inv, PlayerEntity player) {
-                        return new WalletContainer(windowID, inv, handIn);
+                    public Container createMenu(int windowId, PlayerInventory playerInventory, PlayerEntity player) {
+                        return new WalletContainer(windowId, playerInventory, hand);
                     }
                 },
-                packet -> packet.writeByte(handIn.ordinal()));
-        return ActionResult.resultSuccess(playerIn.getHeldItem(handIn));
+                packet -> packet.writeByte(hand.ordinal()));
+        return ActionResult.resultSuccess(player.getHeldItem(hand));
     }
 
     @Override

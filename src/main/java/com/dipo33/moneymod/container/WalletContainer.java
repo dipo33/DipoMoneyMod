@@ -20,31 +20,31 @@ public class WalletContainer extends Container {
     /**
      * Player inventory index of the opened wallet.
      */
-    private final int walletSlot;
+    private final int openedWalletIndex;
 
     public WalletContainer(final int windowId, final PlayerInventory playerInventory, final Hand hand) {
         super(ModContainerTypes.WALLET.get(), windowId);
-        this.walletSlot = hand == Hand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
+        this.openedWalletIndex = hand == Hand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
 
         IItemHandler walletInventory = playerInventory.player.getHeldItem(hand).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
             () -> new NullPointerException("Null WALLET capability")
         );
-        for (int j = 0; j < 3; ++j) {
-            for (int k = 0; k < 9; ++k) {
-                this.addSlot(new SlotItemHandler(walletInventory, k + j * 9, 8 + k * 18, 18 + j * 18));
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col < 9; ++col) {
+                this.addSlot(new SlotItemHandler(walletInventory, col + row * 9, 8 + col * 18, 18 + row * 18));
             }
         }
 
-        for (int l = 0; l < 3; ++l) {
-            for (int j1 = 0; j1 < 9; ++j1) {
-                this.addSlot(new Slot(playerInventory, j1 + l * 9 + 9, 8 + j1 * 18, 103 + l * 18 - 18));
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col < 9; ++col) {
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 103 + row * 18 - 18));
             }
         }
 
-        for (int i1 = 0; i1 < 9; ++i1) {
-            int x = 8 + i1 * 18;
+        for (int col = 0; col < 9; ++col) {
+            int x = 8 + col * 18;
             int y = 161 - 18;
-            this.addSlot(i1 == this.walletSlot ? new LockedSlot(playerInventory, i1, x, y) : new Slot(playerInventory, i1, x, y));
+            this.addSlot(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
     }
 
@@ -87,16 +87,16 @@ public class WalletContainer extends Container {
     }
 
     @Override
-    public ItemStack slotClick(int slotId, int dragType, ClickType clickTypeIn, PlayerEntity player) {
+    public ItemStack slotClick(int slotId, int dragType, ClickType clickType, PlayerEntity player) {
         // A swap only asks the hovered slot, not the one it swaps with
-        if (clickTypeIn == ClickType.SWAP && dragType == this.walletSlot)
+        if (clickType == ClickType.SWAP && dragType == this.openedWalletIndex)
             return ItemStack.EMPTY;
 
-        return super.slotClick(slotId, dragType, clickTypeIn, player);
+        return super.slotClick(slotId, dragType, clickType, player);
     }
 
     @Override
-    public boolean canInteractWith(PlayerEntity playerIn) {
+    public boolean canInteractWith(PlayerEntity player) {
         return true;
     }
 }

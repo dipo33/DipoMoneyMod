@@ -9,10 +9,10 @@ import net.minecraft.util.text.ITextComponent;
 
 public class WalletScreen extends ContainerScreen<WalletContainer> {
 
-    private static final ResourceLocation GUI = new ResourceLocation("minecraft", "textures/gui/container/generic_54.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/gui/container/generic_54.png");
 
-    public WalletScreen(WalletContainer container, PlayerInventory inv, ITextComponent name) {
-        super(container, inv, name);
+    public WalletScreen(WalletContainer container, PlayerInventory playerInventory, ITextComponent title) {
+        super(container, playerInventory, title);
         this.ySize = 168;
     }
 
@@ -34,10 +34,10 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
         assert this.minecraft != null : "Minecraft is null";
 
         RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
-        this.minecraft.getTextureManager().bindTexture(GUI);
-        int relX = (this.width - this.xSize) / 2;
-        int relY = (this.height - this.ySize) / 2;
-        this.blit(relX, relY, 0, 0, this.xSize, 71);
-        this.blit(relX, relY + 71, 0, 126, this.xSize, 96);
+        this.minecraft.getTextureManager().bindTexture(TEXTURE);
+        int left = (this.width - this.xSize) / 2;
+        int top = (this.height - this.ySize) / 2;
+        this.blit(left, top, 0, 0, this.xSize, 71);
+        this.blit(left, top + 71, 0, 126, this.xSize, 96);
     }
 }
