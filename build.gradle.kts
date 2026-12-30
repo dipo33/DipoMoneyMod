@@ -44,12 +44,16 @@ tasks.withType<RunMinecraftTask>().configureEach {
 }
 
 repositories {
+    maven("https://maven.blamejared.com") {
+        content { includeGroup("mezz.jei") }
+    }
     maven("https://cursemaven.com") {
         content { includeGroup("curse.maven") }
     }
 }
 
-// In-game NBT editor for debugging (/nbtedit). Not part of the built mod.
+// Recipe viewer and in-game NBT editor (/nbtedit) for debugging. Not part of the built mod.
 dependencies {
+    runtimeOnly(rfg.deobf("mezz.jei:jei_1.12.2:4.24.0.1043"))
     runtimeOnly(rfg.deobf("curse.maven:nbtedit-247580:2448708"))
 }
