@@ -45,11 +45,7 @@ import net.minecraftforge.fml.common.eventhandler.Event;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
-import net.minecraftforge.items.CapabilityItemHandler;
-import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
-
-import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID)
 public class EventHandler {
@@ -66,8 +62,7 @@ public class EventHandler {
         for (int slot = 0; slot < inventory.getSizeInventory() && !remainder.isEmpty(); slot++) {
             ItemStack wallet = inventory.getStackInSlot(slot);
             if (wallet.getItem() == ModItems.WALLET && WalletItem.isAutoPickupEnabled(wallet)) {
-                IItemHandler walletInventory = Objects.requireNonNull(wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
-                remainder = ItemHandlerHelper.insertItemStacked(walletInventory, remainder, false);
+                remainder = ItemHandlerHelper.insertItemStacked(WalletItem.getInventory(wallet), remainder, false);
             }
         }
         stack.setCount(remainder.getCount());

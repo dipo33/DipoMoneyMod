@@ -32,6 +32,13 @@ public class WalletItem extends Item {
         setMaxStackSize(1);
     }
 
+    public static IItemHandler getInventory(ItemStack wallet) {
+        IItemHandler inventory = wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        if (inventory == null)
+            throw new IllegalStateException("Wallet without an inventory");
+        return inventory;
+    }
+
     /**
      * Whether the stack can be kept in a wallet.
      */
