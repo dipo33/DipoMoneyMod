@@ -1,20 +1,14 @@
 package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.client.renderer.AtmItemRenderer;
-import com.dipo33.moneymod.client.renderer.AtmTileEntityRenderer;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.event.EventHandler;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
-import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
-import net.minecraft.item.Item;
-import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
 public class ModRegistration {
@@ -36,12 +30,5 @@ public class ModRegistration {
         VillagerRegistry.instance().registerVillageTradeHandler(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
             new ModVillagerTrades());
         VillagerRegistry.instance().registerVillagerId(ModVillagerTrades.VILLAGER_EXCHANGER_ID);
-        VillagerRegistry.instance().registerVillagerSkin(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
-            new ResourceLocation(MoneyMod.MOD_ID, "textures/entity/exchanger.png"));
-    }
-
-    public static void registerRenderers() {
-        ClientRegistry.bindTileEntitySpecialRenderer(AtmTileEntity.class, new AtmTileEntityRenderer());
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.atm), new AtmItemRenderer());
     }
 }
