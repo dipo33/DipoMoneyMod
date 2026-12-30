@@ -22,8 +22,6 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.server.FMLServerStartingEvent;
-import net.minecraftforge.items.CapabilityItemHandler;
-import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.List;
@@ -43,9 +41,7 @@ public class EventHandler {
         for (int slot = 0; slot < inventory.getSizeInventory() && !remainder.isEmpty(); slot++) {
             ItemStack wallet = inventory.getStackInSlot(slot);
             if (wallet.getItem() == ModItems.WALLET.get() && WalletItem.isAutoPickupEnabled(wallet)) {
-                IItemHandler walletInventory = wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
-                    .orElseThrow(() -> new IllegalStateException("Wallet without an inventory"));
-                remainder = ItemHandlerHelper.insertItemStacked(walletInventory, remainder, false);
+                remainder = ItemHandlerHelper.insertItemStacked(WalletItem.getInventory(wallet), remainder, false);
             }
         }
         stack.setCount(remainder.getCount());

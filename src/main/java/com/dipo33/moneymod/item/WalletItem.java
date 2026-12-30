@@ -14,6 +14,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -27,6 +28,11 @@ public class WalletItem extends Item {
         super(properties
             .maxStackSize(1)
         );
+    }
+
+    public static IItemHandler getInventory(ItemStack wallet) {
+        return wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+            .orElseThrow(() -> new IllegalStateException("Wallet without an inventory"));
     }
 
     /**
