@@ -33,7 +33,7 @@ public class WalletContainer extends Container {
         this.wallet = playerInventory.player.getHeldItem(hand);
 
         IItemHandler walletInventory = this.wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
-            () -> new NullPointerException("Null WALLET capability")
+            () -> new IllegalStateException("Wallet without an inventory")
         );
         for (int row = 0; row < ROWS; ++row) {
             for (int col = 0; col < 9; ++col) {
