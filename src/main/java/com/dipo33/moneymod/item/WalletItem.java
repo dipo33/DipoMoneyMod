@@ -2,16 +2,13 @@ package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.container.WalletContainer;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.inventory.container.Container;
-import net.minecraft.inventory.container.INamedContainerProvider;
+import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
-import net.minecraft.util.text.ITextComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.items.CapabilityItemHandler;
@@ -32,18 +29,11 @@ public class WalletItem extends Item {
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player, Hand hand) {
         if (!world.isRemote)
-            NetworkHooks.openGui((ServerPlayerEntity) player, new INamedContainerProvider() {
-                    @Override
-                    public ITextComponent getDisplayName() {
-                        return player.getHeldItem(hand).getDisplayName();
-                    }
-
-                    @Override
-                    public Container createMenu(int windowId, PlayerInventory playerInventory, PlayerEntity player) {
-                        return new WalletContainer(windowId, playerInventory, hand);
-                    }
-                },
-                packet -> packet.writeByte(hand.ordinal()));
+            NetworkHooks.openGui((ServerPlayerEntity) player, new SimpleNamedContainerProvider(
+                    (windowId, playerInventory, menuPlayer) -> new WalletContainer(windowId, playerInventory, hand),
+                    player.getHeldItem(hand).getDisplayName()
+                ),
+                packet -> packet.writeEnumValue(hand));
         return ActionResult.resultSuccess(player.getHeldItem(hand));
     }
 

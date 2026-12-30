@@ -27,7 +27,7 @@ public class WalletContainer extends Container {
     private final int openedWalletIndex;
     private final ItemStack wallet;
 
-    public WalletContainer(final int windowId, final PlayerInventory playerInventory, final Hand hand) {
+    public WalletContainer(int windowId, PlayerInventory playerInventory, Hand hand) {
         super(ModContainerTypes.WALLET.get(), windowId);
         this.openedWalletIndex = hand == Hand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
         this.wallet = playerInventory.player.getHeldItem(hand);
@@ -52,6 +52,11 @@ public class WalletContainer extends Container {
             int y = 89 + ROWS * 18;
             this.addSlot(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
+    }
+
+    @Override
+    public boolean canInteractWith(PlayerEntity player) {
+        return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
     }
 
     @Override
@@ -94,10 +99,5 @@ public class WalletContainer extends Container {
             return ItemStack.EMPTY;
 
         return super.slotClick(slotId, dragType, clickType, player);
-    }
-
-    @Override
-    public boolean canInteractWith(PlayerEntity player) {
-        return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
     }
 }
