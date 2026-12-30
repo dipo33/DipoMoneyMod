@@ -6,8 +6,8 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.items.IItemHandler;
 import org.lwjgl.opengl.GL11;
 
 public class WalletScreen extends GuiContainer {
@@ -15,8 +15,8 @@ public class WalletScreen extends GuiContainer {
     private static final ResourceLocation walletGuiTextures = new ResourceLocation("textures/gui/container/generic_54.png");
     private final InventoryPlayer inventoryPlayer;
 
-    public WalletScreen(InventoryPlayer inventoryPlayer, IItemHandler inventoryWallet) {
-        super(new WalletContainer(inventoryPlayer, inventoryWallet));
+    public WalletScreen(InventoryPlayer inventoryPlayer, EnumHand hand) {
+        super(new WalletContainer(inventoryPlayer, hand));
         this.inventoryPlayer = inventoryPlayer;
     }
 
