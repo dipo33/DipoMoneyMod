@@ -114,12 +114,12 @@ public class WalletContainer extends Container {
     }
 
     @Override
-    public ItemStack slotClick(int slotId, int dragType, int mode, EntityPlayer player) {
+    public ItemStack slotClick(int slotId, int dragType, int clickType, EntityPlayer player) {
         // A swap only asks the hovered slot, not the one it swaps with
-        if (mode == 2 && dragType == this.openedWalletIndex) {
+        if (clickType == 2 && dragType == this.openedWalletIndex) {
             return null;
         }
 
-        return super.slotClick(slotId, dragType, mode, player);
+        return super.slotClick(slotId, dragType, clickType, player);
     }
 }

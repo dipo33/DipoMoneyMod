@@ -38,14 +38,6 @@ public class WalletScreen extends GuiContainer {
     }
 
     @Override
-    protected void actionPerformed(GuiButton button) {
-        if (button == this.autoPickupButton
-            && this.inventorySlots.enchantItem(this.mc.thePlayer, WalletContainer.AUTO_PICKUP_BUTTON)) {
-            this.mc.playerController.sendEnchantPacket(this.inventorySlots.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
-        }
-    }
-
-    @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         super.drawScreen(mouseX, mouseY, partialTicks);
         if (this.autoPickupButton.func_146115_a()) {
@@ -70,6 +62,14 @@ public class WalletScreen extends GuiContainer {
         int walletHeight = 17 + WalletContainer.ROWS * 18;
         this.drawTexturedModalRect(left, top, 0, 0, this.xSize, walletHeight);
         this.drawTexturedModalRect(left, top + walletHeight, 0, 126, this.xSize, 96);
+    }
+
+    @Override
+    protected void actionPerformed(GuiButton button) {
+        if (button == this.autoPickupButton
+            && this.inventorySlots.enchantItem(this.mc.thePlayer, WalletContainer.AUTO_PICKUP_BUTTON)) {
+            this.mc.playerController.sendEnchantPacket(this.inventorySlots.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
+        }
     }
 
     private class AutoPickupButton extends GuiButton {

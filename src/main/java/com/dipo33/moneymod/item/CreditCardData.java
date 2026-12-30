@@ -24,10 +24,7 @@ public class CreditCardData {
     }
 
     public void init(UUID owner, World world) {
-        if (!stack.hasTagCompound())
-            stack.setTagCompound(new NBTTagCompound());
-
-        final NBTTagCompound nbt = stack.getTagCompound();
+        final NBTTagCompound nbt = NbtUtils.getOrCreateTag(stack);
         nbt.setBoolean("HasOwner", true);
         NbtUtils.setUniqueId(nbt, "Owner", owner);
         nbt.setInteger("Number", AccountWorldSavedData.get(world).getNextCardID());

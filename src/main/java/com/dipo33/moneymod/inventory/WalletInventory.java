@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.inventory;
 
 import com.dipo33.moneymod.item.WalletItem;
+import com.dipo33.moneymod.util.NbtUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -17,11 +18,7 @@ public class WalletInventory implements IInventory {
     public WalletInventory(ItemStack stack) {
         this.wallet = stack;
 
-        if (!stack.hasTagCompound()) {
-            stack.setTagCompound(new NBTTagCompound());
-        }
-
-        readFromNBT(stack.getTagCompound());
+        readFromNBT(NbtUtils.getOrCreateTag(stack));
     }
 
     @Override
