@@ -22,6 +22,7 @@ import java.util.Objects;
 public class WalletItem extends Item {
 
     private static final String INVENTORY_TAG = "Inventory";
+    private static final String AUTO_PICKUP_KEY = "AutoPickup";
 
     public WalletItem(String name) {
         setTranslationKey(name);
@@ -35,6 +36,24 @@ public class WalletItem extends Item {
      */
     public static boolean canHold(ItemStack stack) {
         return MoneyUtils.isMoney(stack) || stack.getItem() == ModItems.CREDIT_CARD;
+    }
+
+    /**
+     * Wallets pick money up unless it has been turned off.
+     */
+    public static boolean isAutoPickupEnabled(ItemStack wallet) {
+        NBTTagCompound tag = wallet.getTagCompound();
+        return tag == null || !tag.hasKey(AUTO_PICKUP_KEY) || tag.getBoolean(AUTO_PICKUP_KEY);
+    }
+
+    public static void toggleAutoPickup(ItemStack wallet) {
+        boolean enabled = isAutoPickupEnabled(wallet);
+        NBTTagCompound tag = wallet.getTagCompound();
+        if (tag == null) {
+            tag = new NBTTagCompound();
+            wallet.setTagCompound(tag);
+        }
+        tag.setBoolean(AUTO_PICKUP_KEY, !enabled);
     }
 
     @Override

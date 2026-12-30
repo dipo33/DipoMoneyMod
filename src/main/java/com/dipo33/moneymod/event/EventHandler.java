@@ -3,6 +3,7 @@ package com.dipo33.moneymod.event;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.boss.EntityDragon;
@@ -64,7 +65,7 @@ public class EventHandler {
         InventoryPlayer inventory = event.getEntityPlayer().inventory;
         for (int slot = 0; slot < inventory.getSizeInventory() && !remainder.isEmpty(); slot++) {
             ItemStack wallet = inventory.getStackInSlot(slot);
-            if (wallet.getItem() == ModItems.WALLET) {
+            if (wallet.getItem() == ModItems.WALLET && WalletItem.isAutoPickupEnabled(wallet)) {
                 IItemHandler walletInventory = Objects.requireNonNull(wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
                 remainder = ItemHandlerHelper.insertItemStacked(walletInventory, remainder, false);
             }
