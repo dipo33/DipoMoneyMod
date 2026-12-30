@@ -43,7 +43,7 @@ public class WalletItem extends Item {
 
                     @Override
                     public Container createMenu(int windowID, PlayerInventory inv, PlayerEntity player) {
-                        return new WalletContainer(windowID, inv, playerIn.getHeldItem(handIn));
+                        return new WalletContainer(windowID, inv, handIn);
                     }
                 },
                 packet -> packet.writeByte(handIn.ordinal()));
