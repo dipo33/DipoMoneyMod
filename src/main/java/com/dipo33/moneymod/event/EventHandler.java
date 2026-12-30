@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.event;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.capability.provider.WalletProvider;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.init.ModItems;
@@ -40,14 +39,12 @@ public class EventHandler {
         ItemStack remainder = stack.copy();
 
         PlayerInventory inventory = event.getPlayer().inventory;
-        for (int slot = 0; slot < 36 && remainder != ItemStack.EMPTY; slot++) {
+        for (int slot = 0; slot < inventory.mainInventory.size() && !remainder.isEmpty(); slot++) {
             if (inventory.mainInventory.get(slot).getItem() == ModItems.WALLET.get()) {
                 IItemHandler walletInventory = inventory.mainInventory.get(slot).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
                     () -> new NullPointerException("Null WALLET capability")
                 );
-                for (int walletSlot = 0; walletSlot < WalletProvider.INV_SIZE && remainder != ItemStack.EMPTY; walletSlot++) {
-                    remainder = walletInventory.insertItem(walletSlot, remainder, false);
-                }
+                remainder = ItemHandlerHelper.insertItemStacked(walletInventory, remainder, false);
             }
         }
         stack.setCount(remainder.getCount());
