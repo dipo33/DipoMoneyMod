@@ -17,6 +17,10 @@ public class WalletItem extends Item {
         setMaxStackSize(1);
     }
 
+    /*
+     * With no use duration, the server replaces the held wallet with a copy after a right-click,
+     * which leaves the opened screen working on a stack that is no longer in the inventory.
+     */
     @Override
     public int getMaxItemUseDuration(ItemStack stack) {
         return 1;
