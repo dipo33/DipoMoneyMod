@@ -3,6 +3,7 @@ package com.dipo33.moneymod.container;
 import com.dipo33.moneymod.capability.provider.WalletProvider;
 import com.dipo33.moneymod.container.slot.LockedSlot;
 import com.dipo33.moneymod.container.slot.WalletSlot;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.ClickType;
@@ -60,7 +61,7 @@ public class WalletContainer extends Container {
         ItemStack returnStack = ItemStack.EMPTY;
         Slot slot = this.inventorySlots.get(index);
 
-        if (slot != null && slot.getHasStack() && !slot.getStack().isEmpty()) {
+        if (slot != null && slot.getHasStack()) {
             ItemStack slotStack = slot.getStack();
             returnStack = slotStack.copy();
 
@@ -68,18 +69,11 @@ public class WalletContainer extends Container {
                 if (!this.mergeItemStack(slotStack, WalletProvider.INV_SIZE, this.inventorySlots.size(), true)) {
                     return ItemStack.EMPTY;
                 }
-
-                slot.onSlotChange(slotStack, returnStack);
-            } else {
-                WalletSlot moneySlot = (WalletSlot) this.inventorySlots.get(0);
-                if (moneySlot.isItemValid(slotStack)) {
-                    if (!this.mergeItemStack(slotStack, 0, WalletProvider.INV_SIZE, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                }
+            } else if (!MoneyUtils.isMoney(slotStack) || !this.mergeItemStack(slotStack, 0, WalletProvider.INV_SIZE, false)) {
+                return ItemStack.EMPTY;
             }
 
-            if (slotStack.getCount() == 0) {
+            if (slotStack.isEmpty()) {
                 slot.putStack(ItemStack.EMPTY);
             } else {
                 slot.onSlotChanged();
