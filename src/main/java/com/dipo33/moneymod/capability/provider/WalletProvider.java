@@ -15,7 +15,9 @@ import javax.annotation.Nullable;
 
 public class WalletProvider implements ICapabilitySerializable<INBT> {
 
-    private final ItemStackHandler inventory = new ItemStackHandler(27) {
+    public static final int INV_SIZE = 27;
+
+    private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return MoneyUtils.isMoney(stack);
