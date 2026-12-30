@@ -95,7 +95,7 @@ public class WalletContainer extends Container {
                     return ItemStack.EMPTY;
                 return super.slotClick(slotId, dragType, clickTypeIn, player);
             case SWAP:
-                if (isSlotOpenedWallet || isSlotOpenedWallet(dragType + 54)) {
+                if (isSlotOpenedWallet || player.inventory.getStackInSlot(dragType) == this.WALLET) {
                     returnStack = super.slotClick(slotId, dragType, clickTypeIn, player);
                     player.closeScreen();
                     return returnStack;
