@@ -2,7 +2,9 @@ package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.init.ModItemGroups;
+import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.network.GuiHandler;
+import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -15,6 +17,13 @@ public class WalletItem extends Item {
         setTextureName(MoneyMod.MOD_ID + ":" + name);
         setCreativeTab(ModItemGroups.MOD_ITEM_GROUP);
         setMaxStackSize(1);
+    }
+
+    /**
+     * Whether the stack can be kept in a wallet.
+     */
+    public static boolean canHold(ItemStack stack) {
+        return MoneyUtils.isMoney(stack) || stack.getItem() == ModItems.CREDIT_CARD;
     }
 
     /*
