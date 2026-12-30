@@ -11,7 +11,6 @@ import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class WalletProvider implements ICapabilitySerializable<INBT> {
@@ -25,7 +24,6 @@ public class WalletProvider implements ICapabilitySerializable<INBT> {
 
     private final LazyOptional<IItemHandler> lazyOptional = LazyOptional.of(() -> inventory);
 
-    @Nonnull
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
         return cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
