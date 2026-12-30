@@ -18,12 +18,13 @@ public class WalletScreen extends GuiContainer {
         super(new WalletContainer(playerInventory, walletInventory));
         this.playerInventory = playerInventory;
         this.walletInventory = walletInventory;
+        this.ySize = 114 + WalletContainer.ROWS * 18;
     }
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        this.fontRendererObj.drawString(this.walletInventory.getInventoryName(), 8, 5, 4210752);
-        this.fontRendererObj.drawString(I18n.format(this.playerInventory.getInventoryName()), 8, this.ySize - 93, 4210752);
+        this.fontRendererObj.drawString(this.walletInventory.getInventoryName(), 8, 6, 0x404040);
+        this.fontRendererObj.drawString(I18n.format(this.playerInventory.getInventoryName()), 8, this.ySize - 94, 0x404040);
     }
 
     @Override
@@ -32,7 +33,8 @@ public class WalletScreen extends GuiContainer {
         this.mc.getTextureManager().bindTexture(TEXTURE);
         int left = (this.width - this.xSize) / 2;
         int top = (this.height - this.ySize) / 2;
-        this.drawTexturedModalRect(left, top - 1, 0, 0, this.xSize, 71);
-        this.drawTexturedModalRect(left, top + 70, 0, 126, this.xSize, 96);
+        int walletHeight = 17 + WalletContainer.ROWS * 18;
+        this.drawTexturedModalRect(left, top, 0, 0, this.xSize, walletHeight);
+        this.drawTexturedModalRect(left, top + walletHeight, 0, 126, this.xSize, 96);
     }
 }
