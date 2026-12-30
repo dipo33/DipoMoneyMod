@@ -9,6 +9,7 @@ import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.text.ITextComponent;
@@ -41,6 +42,18 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
 
     public AtmTileEntity() {
         super(ModTileEntityTypes.ATM.get());
+    }
+
+    @Override
+    public void read(CompoundNBT compound) {
+        super.read(compound);
+        inventory.deserializeNBT(compound.getCompound("Inventory"));
+    }
+
+    @Override
+    public CompoundNBT write(CompoundNBT compound) {
+        compound.put("Inventory", inventory.serializeNBT());
+        return super.write(compound);
     }
 
     @Override
