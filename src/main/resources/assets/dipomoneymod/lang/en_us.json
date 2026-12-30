@@ -29,6 +29,8 @@
   "container.dipomoneymod.atm_card_blocked": "Credit Card was blocked due to 3 incorrect attempts",
   "container.dipomoneymod.atm_error": "An error occurred. Please close ATM and try again later!",
   "container.dipomoneymod.atm_not_available": "This ATM is currently occupied, please come back later.",
+  "container.dipomoneymod.auto_pickup_on": "Auto-pickup: on",
+  "container.dipomoneymod.auto_pickup_off": "Auto-pickup: off",
 
   "entity.minecraft.villager.dipomoneymod.exchanger": "Exchanger",
 

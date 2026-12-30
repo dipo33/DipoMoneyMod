@@ -29,6 +29,8 @@
   "container.dipomoneymod.atm_card_blocked": "La carta di credito è stata bloccata dopo 3 tentativi errati",
   "container.dipomoneymod.atm_error": "Errore. Chiudi lo sportello e riprova più tardi.",
   "container.dipomoneymod.atm_not_available": "Questo sportello è occupato, riprova più tardi.",
+  "container.dipomoneymod.auto_pickup_on": "Raccolta automatica: attiva",
+  "container.dipomoneymod.auto_pickup_off": "Raccolta automatica: disattivata",
 
   "entity.minecraft.villager.dipomoneymod.exchanger": "Scambiatore",
 
