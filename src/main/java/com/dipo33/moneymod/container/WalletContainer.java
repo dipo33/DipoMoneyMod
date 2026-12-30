@@ -18,6 +18,8 @@ import java.util.Objects;
 
 public class WalletContainer extends Container {
 
+    public static final int ROWS = WalletProvider.INV_SIZE / 9;
+
     private static final int OFFHAND_SLOT = 40;
 
     /**
@@ -32,21 +34,21 @@ public class WalletContainer extends Container {
         IItemHandler walletInventory = Objects.requireNonNull(
             wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
-        for (int row = 0; row < 3; ++row) {
+        for (int row = 0; row < ROWS; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * 9, 8 + col * 18, 17 + row * 18));
+                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * 9, 8 + col * 18, 18 + row * 18));
             }
         }
 
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlotToContainer(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                this.addSlotToContainer(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 31 + ROWS * 18 + row * 18));
             }
         }
 
         for (int col = 0; col < 9; ++col) {
             int x = 8 + col * 18;
-            int y = 142;
+            int y = 89 + ROWS * 18;
             this.addSlotToContainer(col == openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
     }
