@@ -1,10 +1,12 @@
 package com.dipo33.moneymod.event;
 
 import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.container.WalletContainer;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.util.ItemUtils;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
+import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
@@ -24,11 +26,30 @@ import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 public class EventHandler {
+
+    @SubscribeEvent
+    public void onItemPickup(EntityItemPickupEvent event) {
+        ItemStack stack = event.item.getEntityItem();
+        if (!MoneyUtils.isMoney(stack))
+            return;
+
+        InventoryPlayer inventory = event.entityPlayer.inventory;
+        for (int slot = 0; slot < inventory.getSizeInventory() && stack.stackSize > 0; slot++) {
+            ItemStack wallet = inventory.getStackInSlot(slot);
+            if (wallet != null && wallet.getItem() == ModItems.WALLET) {
+                ItemUtils.insertItemStacked(WalletContainer.getWalletInventory(event.entityPlayer, wallet), stack);
+            }
+        }
+        if (stack.stackSize == 0)
+            event.setResult(Event.Result.ALLOW);
+    }
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public void onEntityDropEvent(LivingDropsEvent event) {

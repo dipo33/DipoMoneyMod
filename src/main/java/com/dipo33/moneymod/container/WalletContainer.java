@@ -20,10 +20,12 @@ public class WalletContainer extends Container {
      */
     private final int openedWalletIndex;
     private final ItemStack wallet;
+    private final IInventory walletInventory;
 
     public WalletContainer(InventoryPlayer playerInventory, IInventory walletInventory) {
         this.openedWalletIndex = playerInventory.currentItem;
         this.wallet = playerInventory.getStackInSlot(this.openedWalletIndex);
+        this.walletInventory = walletInventory;
 
         for (int row = 0; row < ROWS; ++row) {
             for (int col = 0; col < 9; ++col) {
@@ -42,6 +44,19 @@ public class WalletContainer extends Container {
             int y = 89 + ROWS * 18;
             this.addSlotToContainer(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
+    }
+
+    /**
+     * The inventory to use for changing the wallet's contents. An open screen keeps its own copy of them and would
+     * overwrite what is added through another one.
+     */
+    public static IInventory getWalletInventory(EntityPlayer player, ItemStack wallet) {
+        if (player.openContainer instanceof WalletContainer) {
+            WalletContainer container = (WalletContainer) player.openContainer;
+            if (container.wallet == wallet)
+                return container.walletInventory;
+        }
+        return new WalletInventory(wallet);
     }
 
     @Override
