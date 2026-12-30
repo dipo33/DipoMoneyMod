@@ -34,6 +34,11 @@ minecraft {
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
 
+            // Unreachable auth services keep multiplayer enabled with the fake dev token.
+            ['auth', 'account', 'session', 'services'].each {
+                property "minecraft.api.${it}.host", 'https://nope.invalid'
+            }
+
             mods {
                 dipomoneymod {
                     source sourceSets.main
