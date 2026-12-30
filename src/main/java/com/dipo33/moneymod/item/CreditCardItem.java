@@ -76,7 +76,7 @@ public class CreditCardItem extends Item {
 
     /*
      * The client doesn't receive capability data by default. In creative mode, moving an item makes
-     * the client send its copy back to replace the server's, which would give a blank card.
+     * the client send its copy back to replace the server's, which would lose the data.
      */
     @Override
     @Nullable
@@ -93,12 +93,8 @@ public class CreditCardItem extends Item {
 
     @Override
     public void readNBTShareTag(ItemStack stack, @Nullable NBTTagCompound nbt) {
-        if (nbt != null && nbt.hasKey(SHARED_CARD_KEY)) {
+        super.readNBTShareTag(stack, nbt);
+        if (nbt != null && nbt.hasKey(SHARED_CARD_KEY))
             CreditCardProvider.CREDIT_CARD_CAPABILITY.readNBT(CreditCardProvider.get(stack), null, nbt.getCompoundTag(SHARED_CARD_KEY));
-            nbt.removeTag(SHARED_CARD_KEY);
-            if (nbt.isEmpty())
-                nbt = null;
-        }
-        stack.setTagCompound(nbt);
     }
 }
