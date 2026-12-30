@@ -12,16 +12,15 @@ import net.minecraft.item.ItemStack;
 
 public class WalletContainer extends Container {
 
-    private final IInventory walletInventory;
-
     /**
      * Player inventory index of the opened wallet.
      */
     private final int openedWalletIndex;
+    private final ItemStack wallet;
 
-    public WalletContainer(InventoryPlayer playerInventory, IInventory inventory) {
+    public WalletContainer(InventoryPlayer playerInventory, IInventory walletInventory) {
         openedWalletIndex = playerInventory.currentItem;
-        walletInventory = inventory;
+        wallet = playerInventory.getStackInSlot(openedWalletIndex);
 
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
@@ -44,7 +43,7 @@ public class WalletContainer extends Container {
 
     @Override
     public boolean canInteractWith(EntityPlayer player) {
-        return walletInventory.isUseableByPlayer(player);
+        return player.inventory.getStackInSlot(openedWalletIndex) == wallet;
     }
 
     @Override
