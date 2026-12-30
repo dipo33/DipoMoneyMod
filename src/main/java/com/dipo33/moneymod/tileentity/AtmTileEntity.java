@@ -125,6 +125,7 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
         return customName != null && customName.length() > 0;
     }
 
+    // The item list is read and written much like in WalletInventory, consider extracting it when reworking the ATM
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
