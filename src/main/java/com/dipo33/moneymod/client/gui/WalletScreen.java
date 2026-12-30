@@ -1,8 +1,12 @@
 package com.dipo33.moneymod.client.gui;
 
+import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
+import net.minecraft.client.gui.widget.button.Button;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
@@ -10,6 +14,10 @@ import net.minecraft.util.text.ITextComponent;
 public class WalletScreen extends ContainerScreen<WalletContainer> {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/gui/container/generic_54.png");
+    private static final ResourceLocation BUTTON_TEXTURE =
+        new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/auto_pickup.png");
+
+    private AutoPickupButton autoPickupButton;
 
     public WalletScreen(WalletContainer container, PlayerInventory playerInventory, ITextComponent title) {
         super(container, playerInventory, title);
@@ -17,10 +25,21 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
     }
 
     @Override
+    protected void init() {
+        super.init();
+        this.autoPickupButton = this.addButton(new AutoPickupButton(this.guiLeft + this.xSize - 19, this.guiTop + 4));
+    }
+
+    @Override
     public void render(int mouseX, int mouseY, float partialTicks) {
         this.renderBackground();
         super.render(mouseX, mouseY, partialTicks);
         this.renderHoveredToolTip(mouseX, mouseY);
+        if (this.autoPickupButton.isHovered()) {
+            String key = this.container.isAutoPickupEnabled(this.playerInventory)
+                ? "container.dipomoneymod.auto_pickup_on" : "container.dipomoneymod.auto_pickup_off";
+            this.renderTooltip(I18n.format(key), mouseX, mouseY);
+        }
     }
 
     @Override
@@ -30,6 +49,7 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
         assert this.minecraft != null : "Minecraft is null";
 
@@ -40,5 +60,29 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
         int walletHeight = 17 + WalletContainer.ROWS * 18;
         this.blit(left, top, 0, 0, this.xSize, walletHeight);
         this.blit(left, top + walletHeight, 0, 126, this.xSize, 96);
+    }
+
+    private void toggleAutoPickup() {
+        assert this.minecraft != null && this.minecraft.player != null && this.minecraft.playerController != null;
+
+        if (this.container.enchantItem(this.minecraft.player, WalletContainer.AUTO_PICKUP_BUTTON)) {
+            this.minecraft.playerController.sendEnchantPacket(this.container.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
+        }
+    }
+
+    private class AutoPickupButton extends Button {
+
+        private AutoPickupButton(int x, int y) {
+            super(x, y, 12, 12, "", button -> WalletScreen.this.toggleAutoPickup());
+        }
+
+        @Override
+        @SuppressWarnings("deprecation")
+        public void renderButton(int mouseX, int mouseY, float partialTicks) {
+            boolean enabled = WalletScreen.this.container.isAutoPickupEnabled(WalletScreen.this.playerInventory);
+            RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
+            Minecraft.getInstance().getTextureManager().bindTexture(BUTTON_TEXTURE);
+            this.blit(this.x, this.y, enabled ? 0 : 12, this.isHovered() ? 12 : 0, this.width, this.height);
+        }
     }
 }
