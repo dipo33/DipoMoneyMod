@@ -17,7 +17,6 @@ import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class AtmTileEntity extends TileEntity implements INamedContainerProvider {
@@ -27,7 +26,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
 
     public final ItemStackHandler inventory = new ItemStackHandler(36) {
         @Override
-        public boolean isItemValid(final int slot, @Nonnull final ItemStack stack) {
+        public boolean isItemValid(final int slot, final ItemStack stack) {
             if (slot >= 0 && slot < 18)
                 return ModItemTags.MONEY.contains(stack.getItem());
             else
@@ -77,7 +76,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
         return leftover;
     }
 
-    public ItemStack insertItemForce(int slot, @Nonnull ItemStack stack, boolean simulate) {
+    public ItemStack insertItemForce(int slot, ItemStack stack, boolean simulate) {
         if (stack.isEmpty())
             return ItemStack.EMPTY;
 
