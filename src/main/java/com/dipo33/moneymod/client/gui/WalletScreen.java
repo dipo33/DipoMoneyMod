@@ -13,6 +13,8 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 
+import java.util.Objects;
+
 public class WalletScreen extends ContainerScreen<WalletContainer> {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation("minecraft", "textures/gui/container/generic_54.png");
@@ -53,10 +55,8 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
     @Override
     @SuppressWarnings("deprecation")
     protected void drawGuiContainerBackgroundLayer(MatrixStack matrixStack, float partialTicks, int mouseX, int mouseY) {
-        assert this.minecraft != null : "Minecraft is null";
-
         RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
-        this.minecraft.getTextureManager().bindTexture(TEXTURE);
+        Minecraft.getInstance().getTextureManager().bindTexture(TEXTURE);
         int left = (this.width - this.xSize) / 2;
         int top = (this.height - this.ySize) / 2;
         int walletHeight = 17 + WalletContainer.ROWS * 18;
@@ -65,10 +65,9 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
     }
 
     private void toggleAutoPickup() {
-        assert this.minecraft != null && this.minecraft.player != null && this.minecraft.playerController != null;
-
-        if (this.container.enchantItem(this.minecraft.player, WalletContainer.AUTO_PICKUP_BUTTON)) {
-            this.minecraft.playerController.sendEnchantPacket(this.container.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
+        Minecraft minecraft = Minecraft.getInstance();
+        if (this.container.enchantItem(Objects.requireNonNull(minecraft.player), WalletContainer.AUTO_PICKUP_BUTTON)) {
+            Objects.requireNonNull(minecraft.playerController).sendEnchantPacket(this.container.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
         }
     }
 
