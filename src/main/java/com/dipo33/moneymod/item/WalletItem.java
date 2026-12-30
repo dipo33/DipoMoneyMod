@@ -5,6 +5,7 @@ import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.NbtUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -47,13 +48,7 @@ public class WalletItem extends Item {
     }
 
     public static void toggleAutoPickup(ItemStack wallet) {
-        boolean enabled = isAutoPickupEnabled(wallet);
-        NBTTagCompound tag = wallet.getTagCompound();
-        if (tag == null) {
-            tag = new NBTTagCompound();
-            wallet.setTagCompound(tag);
-        }
-        tag.setBoolean(AUTO_PICKUP_KEY, !enabled);
+        NbtUtils.getOrCreateTag(wallet).setBoolean(AUTO_PICKUP_KEY, !isAutoPickupEnabled(wallet));
     }
 
     @Override
@@ -77,21 +72,21 @@ public class WalletItem extends Item {
     @Override
     @Nullable
     public NBTTagCompound getNBTShareTag(ItemStack stack) {
-        final IItemHandler inventory = stack.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
-        if (inventory == null)
-            return stack.getTagCompound();
-
         final NBTTagCompound tag = stack.getTagCompound();
         final NBTTagCompound nbt = tag != null ? tag.copy() : new NBTTagCompound();
-        nbt.setTag(INVENTORY_TAG, Objects.requireNonNull(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.writeNBT(inventory, null)));
+        final IItemHandler inventory = stack.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        if (inventory != null)
+            nbt.setTag(INVENTORY_TAG, Objects.requireNonNull(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.writeNBT(inventory, null)));
         return nbt;
     }
 
     @Override
     public void readNBTShareTag(ItemStack stack, @Nullable NBTTagCompound nbt) {
         super.readNBTShareTag(stack, nbt);
-        final IItemHandler inventory = stack.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
-        if (inventory != null && nbt != null && nbt.hasKey(INVENTORY_TAG))
-            CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.readNBT(inventory, null, nbt.getTag(INVENTORY_TAG));
+        if (nbt != null && nbt.hasKey(INVENTORY_TAG)) {
+            final IItemHandler inventory = stack.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+            if (inventory != null)
+                CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.readNBT(inventory, null, nbt.getTag(INVENTORY_TAG));
+        }
     }
 }

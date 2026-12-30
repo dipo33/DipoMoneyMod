@@ -11,8 +11,6 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
-import java.io.IOException;
-
 public class WalletScreen extends GuiContainer {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/container/generic_54.png");
@@ -33,15 +31,18 @@ public class WalletScreen extends GuiContainer {
     @Override
     public void initGui() {
         super.initGui();
-        this.autoPickupButton = new AutoPickupButton(this.guiLeft + this.xSize - 19, this.guiTop + 4);
-        this.buttonList.add(this.autoPickupButton);
+        this.autoPickupButton = this.addButton(new AutoPickupButton(this.guiLeft + this.xSize - 19, this.guiTop + 4));
     }
 
     @Override
-    protected void actionPerformed(GuiButton button) throws IOException {
-        if (button == this.autoPickupButton
-            && this.inventorySlots.enchantItem(this.mc.player, WalletContainer.AUTO_PICKUP_BUTTON)) {
-            this.mc.playerController.sendEnchantPacket(this.inventorySlots.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
+    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        this.drawDefaultBackground();
+        super.drawScreen(mouseX, mouseY, partialTicks);
+        this.renderHoveredToolTip(mouseX, mouseY);
+        if (this.autoPickupButton.isMouseOver()) {
+            String key = ((WalletContainer) this.inventorySlots).isAutoPickupEnabled(this.playerInventory)
+                ? "container.wallet.auto_pickup_on" : "container.wallet.auto_pickup_off";
+            this.drawHoveringText(I18n.format(key), mouseX, mouseY);
         }
     }
 
@@ -63,14 +64,10 @@ public class WalletScreen extends GuiContainer {
     }
 
     @Override
-    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-        this.drawDefaultBackground();
-        super.drawScreen(mouseX, mouseY, partialTicks);
-        this.renderHoveredToolTip(mouseX, mouseY);
-        if (this.autoPickupButton.isMouseOver()) {
-            String key = ((WalletContainer) this.inventorySlots).isAutoPickupEnabled(this.playerInventory)
-                ? "container.wallet.auto_pickup_on" : "container.wallet.auto_pickup_off";
-            this.drawHoveringText(I18n.format(key), mouseX, mouseY);
+    protected void actionPerformed(GuiButton button) {
+        if (button == this.autoPickupButton
+            && this.inventorySlots.enchantItem(this.mc.player, WalletContainer.AUTO_PICKUP_BUTTON)) {
+            this.mc.playerController.sendEnchantPacket(this.inventorySlots.windowId, WalletContainer.AUTO_PICKUP_BUTTON);
         }
     }
 
