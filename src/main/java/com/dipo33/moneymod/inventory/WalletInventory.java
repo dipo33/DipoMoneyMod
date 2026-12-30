@@ -115,7 +115,7 @@ public class WalletInventory implements IInventory {
         writeToNBT(wallet.getTagCompound());
     }
 
-    public void readFromNBT(NBTTagCompound nbt) {
+    private void readFromNBT(NBTTagCompound nbt) {
         NBTTagList itemList = nbt.getTagList("WalletItems", 10);
 
         for (int index = 0; index < itemList.tagCount(); ++index) {
@@ -128,7 +128,7 @@ public class WalletInventory implements IInventory {
         }
     }
 
-    public NBTTagCompound writeToNBT(NBTTagCompound nbt) {
+    private void writeToNBT(NBTTagCompound nbt) {
         NBTTagList itemList = new NBTTagList();
 
         for (int slot = 0; slot < this.inventory.length; ++slot) {
@@ -141,7 +141,5 @@ public class WalletInventory implements IInventory {
         }
 
         nbt.setTag("WalletItems", itemList);
-
-        return nbt;
     }
 }
