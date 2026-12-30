@@ -29,11 +29,6 @@ public class WalletItem extends Item {
     }
 
     @Override
-    public int getMaxItemUseDuration(ItemStack stack) {
-        return 1;
-    }
-
-    @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
         if (!world.isRemote) {
             if (hand == EnumHand.MAIN_HAND)
