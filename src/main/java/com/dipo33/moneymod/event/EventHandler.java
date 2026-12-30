@@ -32,9 +32,11 @@ public class EventHandler {
 
     @SubscribeEvent
     public static void onItemPickup(EntityItemPickupEvent event) {
-        ItemStack remainder = event.getItem().getItem().copy();
-        if (!MoneyUtils.isMoney(remainder))
+        ItemStack stack = event.getItem().getItem();
+        if (!MoneyUtils.isMoney(stack))
             return;
+
+        ItemStack remainder = stack.copy();
 
         PlayerInventory inv = event.getPlayer().inventory;
         for (int i = 0; i < 36 && remainder != ItemStack.EMPTY; i++) {
@@ -47,10 +49,9 @@ public class EventHandler {
                 }
             }
         }
-        if (remainder.isEmpty())
+        stack.setCount(remainder.getCount());
+        if (stack.isEmpty())
             event.setResult(Event.Result.ALLOW);
-        if (remainder.getCount() != event.getItem().getItem().getCount())
-            event.getItem().setItem(remainder);
     }
 
     @SubscribeEvent
