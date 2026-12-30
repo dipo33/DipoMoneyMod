@@ -21,6 +21,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
+import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -29,16 +30,40 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
 
     public static final int INV_SIZE = 36;
 
-    private final ItemStackHandler inventory;
+    private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return MoneyUtils.hasMonetaryValue(stack);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            // ItemStackHandler doesn't check isItemValid on its own
+            return isItemValid(slot, stack) ? super.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            markDirty();
+        }
+    };
+    private final IItemHandler inputInventory = new RangedWrapper(inventory, 0, 18) {
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
+        }
+    };
+    private final IItemHandler outputInventory = new RangedWrapper(inventory, 18, 36) {
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return stack;
+        }
+    };
     public boolean openable = true;
     public int attempts = 3;
     private String customName;
     private EntityPlayer user;
     private EnumHand hand;
-
-    public AtmTileEntity() {
-        inventory = new ItemStackHandler(INV_SIZE);
-    }
 
     public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
         IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
@@ -112,7 +137,13 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
     @Override
     @Nullable
     public <T> T getCapability(Capability<T> capability, @Nullable EnumFacing facing) {
-        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(inventory) : null;
+        if (capability != CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+            return null;
+
+        IItemHandler handler = inventory;
+        if (facing != null)
+            handler = facing == EnumFacing.DOWN ? outputInventory : inputInventory;
+        return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(handler);
     }
 
     public void setUser(EntityPlayer user, EnumHand hand) {
