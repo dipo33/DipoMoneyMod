@@ -8,7 +8,6 @@ import net.minecraftforge.common.capabilities.CapabilityInject;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
 
-import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import static com.dipo33.moneymod.util.ForgeInjection.injected;
@@ -21,7 +20,6 @@ public class CreditCardProvider implements ICapabilitySerializable<INBT> {
     private final ICreditCardInfo instance = CREDIT_CARD_CAPABILITY.getDefaultInstance();
     private final LazyOptional<ICreditCardInfo> lazyOptional = LazyOptional.of(() -> instance);
 
-    @Nonnull
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
         return cap == CREDIT_CARD_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
