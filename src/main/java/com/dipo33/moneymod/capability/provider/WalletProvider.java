@@ -18,7 +18,7 @@ public class WalletProvider implements ICapabilitySerializable<INBT> {
 
     private final ItemStackHandler inventory = new ItemStackHandler(27) {
         @Override
-        public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
+        public boolean isItemValid(int slot, ItemStack stack) {
             return ModItemTags.MONEY.contains(stack.getItem());
         }
     };
@@ -27,7 +27,7 @@ public class WalletProvider implements ICapabilitySerializable<INBT> {
 
     @Nonnull
     @Override
-    public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
+    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
         return cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
     }
 
