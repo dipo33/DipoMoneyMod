@@ -7,8 +7,8 @@ import net.minecraftforge.items.SlotItemHandler;
 
 public class WalletSlot extends SlotItemHandler {
 
-    public WalletSlot(IItemHandler inventory, int i, int x, int y) {
-        super(inventory, i, x, y);
+    public WalletSlot(IItemHandler inventory, int index, int x, int y) {
+        super(inventory, index, x, y);
     }
 
     @Override
