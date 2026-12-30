@@ -23,11 +23,13 @@ public class WalletContainer extends Container {
      * Player inventory index of the opened wallet.
      */
     private final int openedWalletIndex;
+    private final ItemStack wallet;
 
     public WalletContainer(InventoryPlayer playerInventory, EnumHand hand) {
         openedWalletIndex = hand == EnumHand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
+        wallet = playerInventory.player.getHeldItem(hand);
         IItemHandler walletInventory = Objects.requireNonNull(
-            playerInventory.player.getHeldItem(hand).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
+            wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
@@ -50,7 +52,7 @@ public class WalletContainer extends Container {
 
     @Override
     public boolean canInteractWith(EntityPlayer player) {
-        return true;
+        return player.inventory.getStackInSlot(openedWalletIndex) == wallet;
     }
 
     @Override
