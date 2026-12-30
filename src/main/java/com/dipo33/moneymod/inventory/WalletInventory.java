@@ -95,7 +95,7 @@ public class WalletInventory implements IInventory {
 
     @Override
     public boolean isItemValidForSlot(int i, ItemStack stack) {
-        return MoneyUtils.isItemMoney(stack);
+        return MoneyUtils.isMoney(stack);
     }
 
     @Override

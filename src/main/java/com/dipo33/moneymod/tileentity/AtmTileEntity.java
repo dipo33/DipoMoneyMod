@@ -182,7 +182,7 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return MoneyUtils.isItemMoney(stack);
+        return MoneyUtils.hasMonetaryValue(stack);
     }
 
     @Override

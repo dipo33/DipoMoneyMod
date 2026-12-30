@@ -13,6 +13,6 @@ public class WalletSlot extends Slot {
 
     @Override
     public boolean isItemValid(ItemStack stack) {
-        return MoneyUtils.isItemMoney(stack);
+        return MoneyUtils.isMoney(stack);
     }
 }
