@@ -25,8 +25,8 @@ public class WalletProvider implements ICapabilitySerializable<INBT> {
     private final LazyOptional<IItemHandler> lazyOptional = LazyOptional.of(() -> inventory);
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        return cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
     }
 
     @Override
