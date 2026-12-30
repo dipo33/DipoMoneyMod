@@ -5,7 +5,6 @@ import com.dipo33.moneymod.item.MoneyItem;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.NonNullList;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.oredict.OreDictionary;
 import org.apache.commons.lang3.ArrayUtils;
@@ -25,16 +24,6 @@ public class MoneyUtils {
     public static final List<Integer> DENOMINATIONS = Collections.unmodifiableList(Arrays.asList(
         1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 50000, 100000
     ));
-
-    public static boolean isItemMoney(ItemStack stack) {
-        NonNullList<ItemStack> moneys = OreDictionary.getOres(ModOreDictionary.MONEY);
-        for (ItemStack money : moneys)
-            if (OreDictionary.itemMatches(money, stack, false)) {
-                return true;
-            }
-
-        return false;
-    }
 
     public static List<ItemStack> getStacksForValue(int cents) {
         List<ItemStack> stacks = new ArrayList<>();
@@ -66,6 +55,16 @@ public class MoneyUtils {
             }
         }
         return best;
+    }
+
+    public static boolean isMoney(ItemStack stack) {
+        if (stack.isEmpty())
+            return false;
+        return ArrayUtils.contains(OreDictionary.getOreIDs(stack), OreDictionary.getOreID(ModOreDictionary.MONEY));
+    }
+
+    public static boolean hasMonetaryValue(ItemStack stack) {
+        return getValueInCents(stack) > 0;
     }
 
     public static int getValueInCents(ItemStack stack) {

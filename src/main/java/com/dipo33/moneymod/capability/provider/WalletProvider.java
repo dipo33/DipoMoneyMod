@@ -1,5 +1,7 @@
 package com.dipo33.moneymod.capability.provider;
 
+import com.dipo33.moneymod.util.MoneyUtils;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.common.capabilities.Capability;
@@ -13,7 +15,12 @@ public class WalletProvider implements ICapabilitySerializable<NBTBase> {
 
     public static final int INV_SIZE = 27;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE);
+    private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return MoneyUtils.isMoney(stack);
+        }
+    };
 
     @Override
     public boolean hasCapability(Capability<?> capability, @Nullable EnumFacing facing) {
