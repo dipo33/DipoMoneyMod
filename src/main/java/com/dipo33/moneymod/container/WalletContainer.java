@@ -21,12 +21,14 @@ public class WalletContainer extends Container {
      * Player inventory index of the opened wallet.
      */
     private final int openedWalletIndex;
+    private final ItemStack wallet;
 
     public WalletContainer(final int windowId, final PlayerInventory playerInventory, final Hand hand) {
         super(ModContainerTypes.WALLET.get(), windowId);
         this.openedWalletIndex = hand == Hand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
+        this.wallet = playerInventory.player.getHeldItem(hand);
 
-        IItemHandler walletInventory = playerInventory.player.getHeldItem(hand).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
+        IItemHandler walletInventory = this.wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
             () -> new NullPointerException("Null WALLET capability")
         );
         for (int row = 0; row < 3; ++row) {
@@ -97,6 +99,6 @@ public class WalletContainer extends Container {
 
     @Override
     public boolean canInteractWith(PlayerEntity player) {
-        return true;
+        return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
     }
 }
