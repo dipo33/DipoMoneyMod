@@ -15,7 +15,6 @@ public class CapabilityHandler {
 
     public static final ResourceLocation WALLET_CAPABILITY = new ResourceLocation(MoneyMod.MOD_ID, "wallet");
     public static final ResourceLocation CREDIT_CARD_CAPABILITY = new ResourceLocation(MoneyMod.MOD_ID, "credit_card");
-    public static final ResourceLocation ATM_CAPABILITY = new ResourceLocation(MoneyMod.MOD_ID, "atm");
 
     @SubscribeEvent
     public static void attachCapability(AttachCapabilitiesEvent<ItemStack> event) {
@@ -23,6 +22,5 @@ public class CapabilityHandler {
             event.addCapability(WALLET_CAPABILITY, new WalletProvider());
         else if (event.getObject().getItem() == ModItems.CREDIT_CARD)
             event.addCapability(CREDIT_CARD_CAPABILITY, new CreditCardProvider());
-        //event.addCapability(ATM_CAPABILITY, new AtmTileEntity());
     }
 }

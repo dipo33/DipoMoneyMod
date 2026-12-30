@@ -2,7 +2,6 @@ package com.dipo33.moneymod.container;
 
 import com.dipo33.moneymod.capability.provider.WalletProvider;
 import com.dipo33.moneymod.container.slot.LockedSlot;
-import com.dipo33.moneymod.container.slot.WalletSlot;
 import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -13,6 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.SlotItemHandler;
 
 import java.util.Objects;
 
@@ -29,14 +29,14 @@ public class WalletContainer extends Container {
     private final ItemStack wallet;
 
     public WalletContainer(InventoryPlayer playerInventory, EnumHand hand) {
-        openedWalletIndex = hand == EnumHand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
-        wallet = playerInventory.player.getHeldItem(hand);
+        this.openedWalletIndex = hand == EnumHand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
+        this.wallet = playerInventory.player.getHeldItem(hand);
         IItemHandler walletInventory = Objects.requireNonNull(
-            wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
+            this.wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
         for (int row = 0; row < ROWS; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * 9, 8 + col * 18, 18 + row * 18));
+                this.addSlotToContainer(new SlotItemHandler(walletInventory, col + row * 9, 8 + col * 18, 18 + row * 18));
             }
         }
 
@@ -49,13 +49,13 @@ public class WalletContainer extends Container {
         for (int col = 0; col < 9; ++col) {
             int x = 8 + col * 18;
             int y = 89 + ROWS * 18;
-            this.addSlotToContainer(col == openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
+            this.addSlotToContainer(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
         }
     }
 
     @Override
     public boolean canInteractWith(EntityPlayer player) {
-        return player.inventory.getStackInSlot(openedWalletIndex) == wallet;
+        return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
     }
 
     @Override
@@ -94,7 +94,7 @@ public class WalletContainer extends Container {
     @Override
     public ItemStack slotClick(int slotId, int dragType, ClickType clickType, EntityPlayer player) {
         // A swap only asks the hovered slot, not the one it swaps with
-        if (clickType == ClickType.SWAP && dragType == openedWalletIndex) {
+        if (clickType == ClickType.SWAP && dragType == this.openedWalletIndex) {
             return ItemStack.EMPTY;
         }
 

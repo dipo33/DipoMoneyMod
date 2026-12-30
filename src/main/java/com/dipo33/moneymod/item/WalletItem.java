@@ -31,12 +31,8 @@ public class WalletItem extends Item {
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
         if (!world.isRemote) {
-            if (hand == EnumHand.MAIN_HAND)
-                player.openGui(MoneyMod.instance, GuiHandler.GUI_WALLET_MAIN, world, player.getPosition().getX(), player.getPosition().getY(),
-                    player.getPosition().getZ());
-            else
-                player.openGui(MoneyMod.instance, GuiHandler.GUI_WALLET_OFF, world, player.getPosition().getX(), player.getPosition().getY(),
-                    player.getPosition().getZ());
+            int guiId = hand == EnumHand.MAIN_HAND ? GuiHandler.GUI_WALLET_MAIN : GuiHandler.GUI_WALLET_OFF;
+            player.openGui(MoneyMod.instance, guiId, world, 0, 0, 0);
         }
         return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
     }
