@@ -13,7 +13,6 @@ public class WalletInventory implements IInventory {
 
     private final ItemStack wallet;
     private final ItemStack[] inventory = new ItemStack[INV_SIZE];
-    private String customName;
 
     public WalletInventory(ItemStack stack) {
         this.wallet = stack;
@@ -71,12 +70,12 @@ public class WalletInventory implements IInventory {
 
     @Override
     public String getInventoryName() {
-        return hasCustomInventoryName() ? customName : "container.wallet";
+        return wallet.getDisplayName();
     }
 
     @Override
     public boolean hasCustomInventoryName() {
-        return customName != null && !customName.isEmpty();
+        return wallet.hasDisplayName();
     }
 
     @Override
@@ -126,11 +125,6 @@ public class WalletInventory implements IInventory {
             if (slot < getSizeInventory()) {
                 inventory[slot] = ItemStack.loadItemStackFromNBT(itemTag);
             }
-        }
-
-        NBTTagCompound display = nbt.getCompoundTag("display");
-        if (display != null && display.hasKey("Name", 8)) {
-            customName = display.getString("Name");
         }
     }
 

@@ -22,7 +22,7 @@ public class WalletScreen extends GuiContainer {
 
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-        this.fontRendererObj.drawString(this.walletInventory.hasCustomInventoryName() ? this.walletInventory.getInventoryName() : I18n.format(this.walletInventory.getInventoryName()), 8, 5, 4210752);
+        this.fontRendererObj.drawString(this.walletInventory.getInventoryName(), 8, 5, 4210752);
         this.fontRendererObj.drawString(I18n.format(this.playerInventory.getInventoryName()), 8, this.ySize - 93, 4210752);
     }
 
