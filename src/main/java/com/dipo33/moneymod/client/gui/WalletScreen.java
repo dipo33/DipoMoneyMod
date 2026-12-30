@@ -13,7 +13,7 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
 
     public WalletScreen(WalletContainer container, PlayerInventory playerInventory, ITextComponent title) {
         super(container, playerInventory, title);
-        this.ySize = 168;
+        this.ySize = 114 + WalletContainer.ROWS * 18;
     }
 
     @Override
@@ -26,7 +26,7 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
     @Override
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         this.font.drawString(this.title.getFormattedText(), 8.0F, 6.0F, 0x404040);
-        this.font.drawString(this.playerInventory.getDisplayName().getFormattedText(), 8.0F, (float) (this.ySize - 96 + 2), 0x404040);
+        this.font.drawString(this.playerInventory.getDisplayName().getFormattedText(), 8.0F, (float) (this.ySize - 94), 0x404040);
     }
 
     @Override
@@ -37,7 +37,8 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
         this.minecraft.getTextureManager().bindTexture(TEXTURE);
         int left = (this.width - this.xSize) / 2;
         int top = (this.height - this.ySize) / 2;
-        this.blit(left, top, 0, 0, this.xSize, 71);
-        this.blit(left, top + 71, 0, 126, this.xSize, 96);
+        int walletHeight = 17 + WalletContainer.ROWS * 18;
+        this.blit(left, top, 0, 0, this.xSize, walletHeight);
+        this.blit(left, top + walletHeight, 0, 126, this.xSize, 96);
     }
 }
