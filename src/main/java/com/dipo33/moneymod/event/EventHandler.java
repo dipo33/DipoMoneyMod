@@ -39,11 +39,11 @@ public class EventHandler {
         ItemStack remainder = stack.copy();
 
         PlayerInventory inventory = event.getPlayer().inventory;
-        for (int slot = 0; slot < inventory.mainInventory.size() && !remainder.isEmpty(); slot++) {
-            if (inventory.mainInventory.get(slot).getItem() == ModItems.WALLET.get()) {
-                IItemHandler walletInventory = inventory.mainInventory.get(slot).getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY).orElseThrow(
-                    () -> new NullPointerException("Null WALLET capability")
-                );
+        for (int slot = 0; slot < inventory.getSizeInventory() && !remainder.isEmpty(); slot++) {
+            ItemStack wallet = inventory.getStackInSlot(slot);
+            if (wallet.getItem() == ModItems.WALLET.get()) {
+                IItemHandler walletInventory = wallet.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+                    .orElseThrow(() -> new IllegalStateException("Wallet without an inventory"));
                 remainder = ItemHandlerHelper.insertItemStacked(walletInventory, remainder, false);
             }
         }
