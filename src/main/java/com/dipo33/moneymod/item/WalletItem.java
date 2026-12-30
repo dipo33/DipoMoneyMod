@@ -1,8 +1,6 @@
 package com.dipo33.moneymod.item;
 
-import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.container.WalletContainer;
-import com.dipo33.moneymod.init.ModContainerTypes;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -14,7 +12,6 @@ import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.network.NetworkHooks;
 import net.minecraftforge.items.CapabilityItemHandler;
@@ -38,7 +35,7 @@ public class WalletItem extends Item {
             NetworkHooks.openGui((ServerPlayerEntity) player, new INamedContainerProvider() {
                     @Override
                     public ITextComponent getDisplayName() {
-                        return new TranslationTextComponent(ContainerHelper.getUnlocalizedText(ModContainerTypes.WALLET.get()));
+                        return player.getHeldItem(hand).getDisplayName();
                     }
 
                     @Override
