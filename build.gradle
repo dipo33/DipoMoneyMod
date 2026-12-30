@@ -55,8 +55,17 @@ minecraft {
     }
 }
 
+repositories {
+    maven {
+        url = 'https://maven.blamejared.com/'
+    }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.13.2-25.0.223'
+
+    // Recipe viewer for debugging. Not part of the built mod.
+    runtimeOnly fg.deobf('mezz.jei:jei-1.13.2:5.0.0.31')
 }
 
 processResources {
