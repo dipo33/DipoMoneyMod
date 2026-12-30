@@ -86,7 +86,11 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
         int balance = 0;
 
         for (int i = 0; i < 18; i++) {
-            balance += MoneyUtils.getValueInCents(getStackInSlot(i));
+            ItemStack stack = getStackInSlot(i);
+            if (!MoneyUtils.hasMonetaryValue(stack))
+                continue;
+
+            balance += MoneyUtils.getValueInCents(stack);
             setInventorySlotContents(i, null);
             ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, null));
         }
