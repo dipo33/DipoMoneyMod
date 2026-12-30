@@ -86,7 +86,11 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
         IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
 
         for (int i = 0; i < 18; i++) {
-            balance += MoneyUtils.getValueInCents(inventory.getStackInSlot(i));
+            ItemStack stack = inventory.getStackInSlot(i);
+            if (!MoneyUtils.hasMonetaryValue(stack))
+                continue;
+
+            balance += MoneyUtils.getValueInCents(stack);
             inventory.extractItem(i, 64, false);
             ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, ItemStack.EMPTY));
         }
