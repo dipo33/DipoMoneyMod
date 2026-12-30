@@ -14,6 +14,7 @@ import net.minecraft.item.ItemStack;
 public class WalletContainer extends Container {
 
     public static final int ROWS = WalletInventory.INV_SIZE / 9;
+    public static final int AUTO_PICKUP_BUTTON = 0;
 
     /**
      * Player inventory index of the opened wallet.
@@ -62,6 +63,21 @@ public class WalletContainer extends Container {
     @Override
     public boolean canInteractWith(EntityPlayer player) {
         return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
+    }
+
+    public boolean isAutoPickupEnabled(InventoryPlayer playerInventory) {
+        return WalletItem.isAutoPickupEnabled(playerInventory.getStackInSlot(this.openedWalletIndex));
+    }
+
+    /**
+     * Handles the screen's buttons. Runs on both sides.
+     */
+    @Override
+    public boolean enchantItem(EntityPlayer player, int id) {
+        if (id != AUTO_PICKUP_BUTTON)
+            return false;
+        WalletItem.toggleAutoPickup(player.inventory.getStackInSlot(this.openedWalletIndex));
+        return true;
     }
 
     @Override

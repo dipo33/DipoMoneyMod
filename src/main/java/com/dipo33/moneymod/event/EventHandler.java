@@ -3,6 +3,7 @@ package com.dipo33.moneymod.event;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.dipo33.moneymod.init.ModItems;
+import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.ItemUtils;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
@@ -43,7 +44,7 @@ public class EventHandler {
         InventoryPlayer inventory = event.entityPlayer.inventory;
         for (int slot = 0; slot < inventory.getSizeInventory() && stack.stackSize > 0; slot++) {
             ItemStack wallet = inventory.getStackInSlot(slot);
-            if (wallet != null && wallet.getItem() == ModItems.WALLET) {
+            if (wallet != null && wallet.getItem() == ModItems.WALLET && WalletItem.isAutoPickupEnabled(wallet)) {
                 ItemUtils.insertItemStacked(WalletContainer.getWalletInventory(event.entityPlayer, wallet), stack);
             }
         }

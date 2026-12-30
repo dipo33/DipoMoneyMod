@@ -35,3 +35,6 @@ msg.atm.welcome=Your balance: @s€
 
 char.atm.arrow_1=⬆
 char.atm.arrow_2=⬇
+
+container.wallet.auto_pickup_on=Auto-pickup: on
+container.wallet.auto_pickup_off=Auto-pickup: off
