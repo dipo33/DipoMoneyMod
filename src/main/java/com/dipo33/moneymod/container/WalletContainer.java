@@ -82,11 +82,15 @@ public class WalletContainer extends Container {
     }
 
     @Override
-    public ItemStack slotClick(int slot, int button, int flag, EntityPlayer player) {
+    public ItemStack slotClick(int slot, int button, int mode, EntityPlayer player) {
         if (slot >= 0 && getSlot(slot) != null && getSlot(slot).getStack() == player.getHeldItem()) {
             return null;
         }
 
-        return super.slotClick(slot, button, flag, player);
+        if (mode == 2 && button == player.inventory.currentItem) {
+            return null;
+        }
+
+        return super.slotClick(slot, button, mode, player);
     }
 }
