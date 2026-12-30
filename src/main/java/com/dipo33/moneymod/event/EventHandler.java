@@ -5,7 +5,6 @@ import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.init.ModVillagerProfessions;
-import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.merchant.villager.VillagerTrades;
@@ -34,7 +33,7 @@ public class EventHandler {
     @SubscribeEvent
     public static void onItemPickup(EntityItemPickupEvent event) {
         ItemStack remainder = event.getItem().getItem().copy();
-        if (!(remainder.getItem() instanceof MoneyItem))
+        if (!MoneyUtils.isMoney(remainder))
             return;
 
         PlayerInventory inv = event.getPlayer().inventory;
