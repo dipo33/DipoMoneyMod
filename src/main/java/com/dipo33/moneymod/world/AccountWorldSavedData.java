@@ -195,7 +195,7 @@ public class AccountWorldSavedData extends WorldSavedData {
         }
 
         public int withdraw(int amount) {
-            final int withdrawn = Math.min(amount, balance);
+            final int withdrawn = Math.max(Math.min(amount, balance), 0);
             balance -= withdrawn;
             return withdrawn;
         }
