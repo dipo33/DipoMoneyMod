@@ -206,16 +206,12 @@ public class MoneyConfig {
 
         private static ForgeConfigSpec.BooleanValue defineBoolean(ForgeConfigSpec.Builder builder, String key, String comment,
                                                                   boolean defaultValue) {
-            return describe(builder, key, comment).define(key, defaultValue);
+            return builder.comment(comment).define(key, defaultValue);
         }
 
         private static ForgeConfigSpec.IntValue defineInt(ForgeConfigSpec.Builder builder, String key, String comment,
                                                           int defaultValue, int minValue) {
-            return describe(builder, key, comment).defineInRange(key, defaultValue, minValue, 3200000);
-        }
-
-        private static ForgeConfigSpec.Builder describe(ForgeConfigSpec.Builder builder, String key, String comment) {
-            return builder.comment(comment).translation(MoneyMod.MOD_ID + ".config." + key);
+            return builder.comment(comment).defineInRange(key, defaultValue, minValue, 3200000);
         }
     }
 
