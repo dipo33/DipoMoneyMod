@@ -45,15 +45,12 @@ public class MoneyConfig {
             builder.push("Villager Exchanger");
             allowExchanger = builder
                 .comment("Allow new villagers to become exchangers")
-                .translation(MoneyMod.MOD_ID + ".config." + "allowExchanger")
                 .define("allowExchanger", true);
             emeraldValue = builder
                 .comment("Value of one emerald in cents when trading with the exchanger")
-                .translation(MoneyMod.MOD_ID + ".config." + "emeraldValue")
                 .defineInRange("emeraldValue", 500, 1, 3200000);
             goldValue = builder
                 .comment("Value of one gold ingot in cents when trading with the exchanger")
-                .translation(MoneyMod.MOD_ID + ".config." + "goldValue")
                 .defineInRange("goldValue", 100, 1, 3200000);
             builder.pop();
         }
