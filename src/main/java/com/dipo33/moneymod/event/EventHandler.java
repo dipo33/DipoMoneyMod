@@ -48,7 +48,7 @@ public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.shouldMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot"))
+        if (!MoneyConfig.doMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot"))
             return;
 
         final Entity entity = event.entity;
