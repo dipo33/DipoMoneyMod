@@ -11,7 +11,6 @@ import com.dipo33.moneymod.init.ModPOITypes;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.init.ModVillagerProfessions;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import net.minecraft.village.PointOfInterestType;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -41,8 +40,6 @@ public class MoneyMod {
     }
 
     private void setup(final FMLCommonSetupEvent event) {
-        PointOfInterestType.registerBlockStates(ModPOITypes.ATM.get());
-
         CapabilityManager.INSTANCE.register(ICreditCardInfo.class, new CreditCardStorage(), CreditCardInfo::new);
 
         ModPacketHandler.registerMessages();
