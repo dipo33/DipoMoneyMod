@@ -10,6 +10,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -18,6 +19,7 @@ import java.util.Objects;
 public class MoneyConfig {
 
     private static final Logger LOGGER = LogManager.getLogger();
+    private static final int MAX_VALUE = 3200000;
 
     public static final CommonConfig COMMON;
     public static final ForgeConfigSpec COMMON_SPEC;
@@ -26,7 +28,7 @@ public class MoneyConfig {
     public static int emeraldValue;
     public static int goldValue;
     public static final Map<EntityType<?>, DropRange> ENTITIES = new HashMap<>();
-    public static final Map<EntityType<?>, Map<Integer, DropRange>> SLIMES = new HashMap<>();
+    public static final Map<EntityType<?>, Map<SlimeSize, DropRange>> SLIMES = new HashMap<>();
     public static DropRange dogDrop;
 
     static {
@@ -94,16 +96,16 @@ public class MoneyConfig {
         ENTITIES.put(EntityType.PHANTOM, new DropRange(20, 50));
         ENTITIES.put(EntityType.RAVAGER, new DropRange(1000, 1500));
 
-        Map<Integer, DropRange> regularSlimes = new HashMap<>();
-        regularSlimes.put(1, new DropRange(1, 2));
-        regularSlimes.put(2, new DropRange(2, 3));
-        regularSlimes.put(4, new DropRange(4, 5));
+        Map<SlimeSize, DropRange> regularSlimes = new EnumMap<>(SlimeSize.class);
+        regularSlimes.put(SlimeSize.SMALL, new DropRange(1, 2));
+        regularSlimes.put(SlimeSize.MEDIUM, new DropRange(2, 3));
+        regularSlimes.put(SlimeSize.LARGE, new DropRange(4, 5));
         SLIMES.put(EntityType.SLIME, regularSlimes);
 
-        Map<Integer, DropRange> magmaSlimes = new HashMap<>();
-        magmaSlimes.put(1, new DropRange(1, 10));
-        magmaSlimes.put(2, new DropRange(10, 20));
-        magmaSlimes.put(4, new DropRange(20, 40));
+        Map<SlimeSize, DropRange> magmaSlimes = new EnumMap<>(SlimeSize.class);
+        magmaSlimes.put(SlimeSize.SMALL, new DropRange(1, 10));
+        magmaSlimes.put(SlimeSize.MEDIUM, new DropRange(10, 20));
+        magmaSlimes.put(SlimeSize.LARGE, new DropRange(20, 40));
         SLIMES.put(EntityType.MAGMA_CUBE, magmaSlimes);
 
         final Pair<CommonConfig, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(CommonConfig::new);
@@ -125,15 +127,11 @@ public class MoneyConfig {
         dogDrop = bakeDrop("dog", COMMON.dogDrop);
 
         COMMON.slimeDrops.forEach((k, v) -> {
-            final Map<Integer, DropRange> slimes = SLIMES.get(k);
+            final Map<SlimeSize, DropRange> slimes = SLIMES.get(k);
             v.forEach((kk, vv) ->
-                slimes.put(kk, bakeDrop(k.getRegistryName() + " (" + getSizeName(kk) + ")", vv))
+                slimes.put(kk, bakeDrop(k.getRegistryName() + " (" + kk.getName() + ")", vv))
             );
         });
-    }
-
-    private static String getSizeName(int slimeSize) {
-        return slimeSize == 1 ? "small" : slimeSize == 2 ? "medium" : "large";
     }
 
     private static DropRange bakeDrop(String mob, DropValues values) {
@@ -159,7 +157,7 @@ public class MoneyConfig {
         public final ForgeConfigSpec.IntValue emeraldValue;
         public final ForgeConfigSpec.IntValue goldValue;
         public final Map<EntityType<?>, DropValues> mobDrops = new HashMap<>();
-        public final Map<EntityType<?>, Map<Integer, DropValues>> slimeDrops = new HashMap<>();
+        public final Map<EntityType<?>, Map<SlimeSize, DropValues>> slimeDrops = new HashMap<>();
         public final DropValues dogDrop;
 
         public CommonConfig(ForgeConfigSpec.Builder builder) {
@@ -182,11 +180,11 @@ public class MoneyConfig {
             return Objects.requireNonNull(type.getRegistryName()).getPath();
         }
 
-        private static Map<Integer, DropValues> defineSlimeDrops(ForgeConfigSpec.Builder builder, String name,
-                                                                Map<Integer, DropRange> sizes) {
-            final Map<Integer, DropValues> drops = new HashMap<>();
+        private static Map<SlimeSize, DropValues> defineSlimeDrops(ForgeConfigSpec.Builder builder, String name,
+                                                                   Map<SlimeSize, DropRange> sizes) {
+            final Map<SlimeSize, DropValues> drops = new EnumMap<>(SlimeSize.class);
             builder.push(name);
-            sizes.forEach((size, drop) -> drops.put(size, defineDrop(builder, getSizeName(size), drop)));
+            sizes.forEach((size, drop) -> drops.put(size, defineDrop(builder, size.getName(), drop)));
             builder.pop();
             return drops;
         }
@@ -206,7 +204,7 @@ public class MoneyConfig {
 
         private static ForgeConfigSpec.IntValue defineInt(ForgeConfigSpec.Builder builder, String key, String comment,
                                                           int defaultValue, int minValue) {
-            return builder.comment(comment).defineInRange(key, defaultValue, minValue, 3200000);
+            return builder.comment(comment).defineInRange(key, defaultValue, minValue, MAX_VALUE);
         }
     }
 
