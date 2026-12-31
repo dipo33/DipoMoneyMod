@@ -62,6 +62,6 @@ public class ModRegistryHandler {
         final IForgeRegistry<VillagerProfession> registry = event.getRegistry();
 
         registry.register(new VillagerProfession(MoneyMod.MOD_ID + ":exchanger", MoneyMod.MOD_ID + ":textures/entity/exchanger.png",
-            MoneyMod.MOD_ID + ":textures/entity/exchanger.png"));
+            MoneyMod.MOD_ID + ":textures/entity/zombie_exchanger.png"));
     }
 }
