@@ -2,13 +2,17 @@ package com.dipo33.moneymod.util;
 
 import com.dipo33.moneymod.datagen.tag.ModItemTags;
 import com.dipo33.moneymod.item.MoneyItem;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 public class MoneyUtils {
 
@@ -61,6 +65,15 @@ public class MoneyUtils {
 
     public static int getValueInCents(ItemStack stack) {
         return getUnitValueInCents(stack) * stack.getCount();
+    }
+
+    public static void addRandomMoneyDrop(LivingDropsEvent event, int low, int high) {
+        // The config allows a minimum above the maximum, the minimum wins then
+        int value = new Random().nextInt(Math.max(high - low, 0) + 1) + low;
+        Entity entity = event.getEntity();
+        for (ItemStack stack : getStacksForValue(value)) {
+            event.getDrops().add(new EntityItem(entity.getEntityWorld(), entity.posX, entity.posY, entity.posZ, stack));
+        }
     }
 
     private static int getUnitValueInCents(ItemStack stack) {
