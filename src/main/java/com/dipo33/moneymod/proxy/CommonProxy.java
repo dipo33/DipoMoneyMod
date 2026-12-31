@@ -32,7 +32,7 @@ public class CommonProxy {
         ModOreDictionary.registerEntries();
         ModRegistration.registerHandlers();
         ModVillagerTrades.associateCareersAndTrades();
-        if (!MoneyConfig.allowVillager)
+        if (!MoneyConfig.allowExchanger)
             ExchangerSelectionFilter.install();
     }
 
