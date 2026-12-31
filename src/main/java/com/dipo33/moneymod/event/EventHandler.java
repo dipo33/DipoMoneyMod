@@ -16,6 +16,10 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntityOcelot;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
@@ -51,6 +55,10 @@ public class EventHandler {
         if (!MoneyConfig.doMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot"))
             return;
 
+        // Like vanilla loot, baby animals drop nothing while baby monsters do
+        if (event.entityLiving.isChild() && !(event.entity instanceof IMob))
+            return;
+
         final Entity entity = event.entity;
         final DropRange drop;
         if (entity instanceof EntitySlime) {
@@ -68,11 +76,27 @@ public class EventHandler {
 
     @Nullable
     private static DropRange getDrop(Entity entity) {
-        // Zombie villagers and wither skeletons don't have their own classes in this version
+        // Zombie villagers, wither skeletons, the horse variants, dogs and cats don't have their own classes in this version
         if (entity instanceof EntityZombie && ((EntityZombie) entity).isVillager())
             return MoneyConfig.zombieVillagerDrop;
         if (entity instanceof EntitySkeleton && ((EntitySkeleton) entity).getSkeletonType() == 1)
             return MoneyConfig.witherSkeletonDrop;
+        if (entity instanceof EntityWolf && ((EntityWolf) entity).isTamed())
+            return MoneyConfig.dogDrop;
+        if (entity instanceof EntityOcelot && ((EntityOcelot) entity).isTamed())
+            return MoneyConfig.catDrop;
+        if (entity instanceof EntityHorse) {
+            switch (((EntityHorse) entity).getHorseType()) {
+                case 1:
+                    return MoneyConfig.donkeyDrop;
+                case 2:
+                    return MoneyConfig.muleDrop;
+                case 3:
+                    return MoneyConfig.zombieHorseDrop;
+                case 4:
+                    return MoneyConfig.skeletonHorseDrop;
+            }
+        }
 
         return findByClass(MoneyConfig.ENTITIES, entity);
     }

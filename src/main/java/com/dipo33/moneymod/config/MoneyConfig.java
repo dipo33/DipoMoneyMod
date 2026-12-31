@@ -10,14 +10,28 @@ import net.minecraft.entity.monster.EntityCaveSpider;
 import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityGhast;
+import net.minecraft.entity.monster.EntityGiantZombie;
+import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.monster.EntityMagmaCube;
 import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntitySilverfish;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySlime;
+import net.minecraft.entity.monster.EntitySnowman;
 import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.entity.passive.EntityBat;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityHorse;
+import net.minecraft.entity.passive.EntityMooshroom;
+import net.minecraft.entity.passive.EntityOcelot;
+import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.passive.EntitySheep;
+import net.minecraft.entity.passive.EntitySquid;
+import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraftforge.common.config.Configuration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -40,6 +54,12 @@ public class MoneyConfig {
     public static final Map<Class<? extends Entity>, Map<Integer, DropRange>> SLIMES = new HashMap<>();
     public static DropRange zombieVillagerDrop;
     public static DropRange witherSkeletonDrop;
+    public static DropRange donkeyDrop;
+    public static DropRange muleDrop;
+    public static DropRange zombieHorseDrop;
+    public static DropRange skeletonHorseDrop;
+    public static DropRange dogDrop;
+    public static DropRange catDrop;
 
     public static void loadConfiguration(FMLPreInitializationEvent event) {
         Configuration config = new Configuration(event.getSuggestedConfigurationFile());
@@ -65,6 +85,20 @@ public class MoneyConfig {
         ENTITIES.put(EntityWitch.class, readDrop(config, "witch", 50, 100));
         ENTITIES.put(EntityWither.class, readDrop(config, "wither", 5000, 7500));
         ENTITIES.put(EntityDragon.class, readDrop(config, "ender_dragon", 10000, 20000));
+        ENTITIES.put(EntityBat.class, readDrop(config, "bat", 0, 0));
+        ENTITIES.put(EntityChicken.class, readDrop(config, "chicken", 0, 0));
+        ENTITIES.put(EntityCow.class, readDrop(config, "cow", 0, 0));
+        ENTITIES.put(EntityMooshroom.class, readDrop(config, "mooshroom", 0, 0));
+        ENTITIES.put(EntityPig.class, readDrop(config, "pig", 0, 0));
+        ENTITIES.put(EntitySheep.class, readDrop(config, "sheep", 0, 0));
+        ENTITIES.put(EntitySquid.class, readDrop(config, "squid", 0, 0));
+        ENTITIES.put(EntityWolf.class, readDrop(config, "wolf", 0, 0));
+        ENTITIES.put(EntityOcelot.class, readDrop(config, "ocelot", 0, 0));
+        ENTITIES.put(EntityHorse.class, readDrop(config, "horse", 0, 0));
+        ENTITIES.put(EntityVillager.class, readDrop(config, "villager", 0, 0));
+        ENTITIES.put(EntityIronGolem.class, readDrop(config, "iron_golem", 0, 0));
+        ENTITIES.put(EntitySnowman.class, readDrop(config, "snow_golem", 0, 0));
+        ENTITIES.put(EntityGiantZombie.class, readDrop(config, "giant", 0, 0));
 
         final Map<Integer, DropRange> slimeSizes = new HashMap<>();
         slimeSizes.put(1, readDrop(config, "slime.small", 1, 2));
@@ -80,6 +114,12 @@ public class MoneyConfig {
 
         zombieVillagerDrop = readDrop(config, "zombie_villager", 1, 10);
         witherSkeletonDrop = readDrop(config, "wither_skeleton", 10, 40);
+        donkeyDrop = readDrop(config, "donkey", 0, 0);
+        muleDrop = readDrop(config, "mule", 0, 0);
+        zombieHorseDrop = readDrop(config, "zombie_horse", 30, 100);
+        skeletonHorseDrop = readDrop(config, "skeleton_horse", 30, 60);
+        dogDrop = readDrop(config, "dog", 0, 0);
+        catDrop = readDrop(config, "cat", 0, 0);
 
         config.save();
     }
