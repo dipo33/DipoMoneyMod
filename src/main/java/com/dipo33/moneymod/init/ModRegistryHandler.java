@@ -1,7 +1,6 @@
 package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.item.CreditCardItem;
 import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.item.WalletItem;
@@ -62,8 +61,7 @@ public class ModRegistryHandler {
     public static void onVillagerRegister(final RegistryEvent.Register<VillagerProfession> event) {
         final IForgeRegistry<VillagerProfession> registry = event.getRegistry();
 
-        if (MoneyConfig.allowVillager)
-            registry.register(new VillagerProfession(MoneyMod.MOD_ID + ":exchanger", MoneyMod.MOD_ID + ":textures/entity/exchanger.png",
-                MoneyMod.MOD_ID + ":textures/entity/exchanger.png"));
+        registry.register(new VillagerProfession(MoneyMod.MOD_ID + ":exchanger", MoneyMod.MOD_ID + ":textures/entity/exchanger.png",
+            MoneyMod.MOD_ID + ":textures/entity/exchanger.png"));
     }
 }

@@ -4,6 +4,7 @@ import com.dipo33.moneymod.capability.CreditCardInfo;
 import com.dipo33.moneymod.capability.ICreditCardInfo;
 import com.dipo33.moneymod.capability.storage.CreditCardStorage;
 import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.entity.villager.ExchangerSelectionFilter;
 import com.dipo33.moneymod.entity.villager.MoneyVillager;
 import com.dipo33.moneymod.init.ModOreDictionary;
 import com.dipo33.moneymod.init.ModRegistration;
@@ -30,8 +31,9 @@ public class CommonProxy {
     public void init(FMLInitializationEvent event) {
         ModOreDictionary.registerEntries();
         ModRegistration.registerHandlers();
-        if (MoneyConfig.allowVillager)
-            MoneyVillager.associateCareersAndTrades();
+        MoneyVillager.associateCareersAndTrades();
+        if (!MoneyConfig.allowVillager)
+            ExchangerSelectionFilter.install();
     }
 
     public EntityPlayer getPlayerEntity(MessageContext ctx) {
