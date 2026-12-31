@@ -31,7 +31,7 @@ public class ModRegistration {
         VillagerRegistry.instance().registerVillageTradeHandler(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
             new ModVillagerTrades());
         // Not a synced registry, it only adds the ID to the random professions of new villagers.
-        if (MoneyConfig.allowVillager)
+        if (MoneyConfig.allowExchanger)
             VillagerRegistry.instance().registerVillagerId(ModVillagerTrades.VILLAGER_EXCHANGER_ID);
     }
 }
