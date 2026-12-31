@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "dipomoneymod:cent5_2x2_1"
+    ]
+  },
+  "criteria": {
+    "cent2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "dipomoneymod:cent2"
+          }
+        ]
+      }
+    },
+    "cent1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "dipomoneymod:cent1"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "dipomoneymod:cent5_2x2_1"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cent2",
+      "cent1",
+      "has_the_recipe"
+    ]
+  ]
+}
