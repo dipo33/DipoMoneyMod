@@ -8,8 +8,10 @@ import com.dipo33.moneymod.init.ModVillagerProfessions;
 import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
+import net.minecraft.entity.EntityType;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.monster.SlimeEntity;
+import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
@@ -57,7 +59,9 @@ public class EventHandler {
         if (event.getEntityLiving().isChild() && !(event.getEntity() instanceof IMob))
             return;
 
-        if (MoneyConfig.ENTITIES.containsKey(event.getEntity().getType())) {
+        if (event.getEntity().getType() == EntityType.WOLF && ((WolfEntity) event.getEntity()).isTamed()) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.dogDrop.getA(), MoneyConfig.dogDrop.getB());
+        } else if (MoneyConfig.ENTITIES.containsKey(event.getEntity().getType())) {
             Tuple<Integer, Integer> values = MoneyConfig.ENTITIES.get(event.getEntity().getType());
             MoneyUtils.addRandomMoneyDrop(event, values.getA(), values.getB());
         } else if (event.getEntity() instanceof SlimeEntity && MoneyConfig.SLIMES.containsKey(event.getEntity().getType())) {
