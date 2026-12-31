@@ -32,6 +32,7 @@ import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.monster.EntityWitherSkeleton;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.monster.EntityZombieVillager;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntitySkeletonHorse;
 import net.minecraft.entity.passive.EntityZombieHorse;
 import net.minecraft.entity.player.EntityPlayer;
@@ -73,6 +74,10 @@ public class EventHandler {
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public static void onEntityDropEvent(LivingDropsEvent event) {
         if (!MoneyConfig.shouldMobsDropMoney || !event.getEntity().getEntityWorld().getGameRules().getBoolean("doMobLoot"))
+            return;
+
+        // Like vanilla loot, baby animals drop nothing while baby monsters do
+        if (event.getEntityLiving().isChild() && !(event.getEntity() instanceof IMob))
             return;
 
         if (event.getEntity() instanceof EntityPigZombie) {
