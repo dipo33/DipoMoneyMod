@@ -8,6 +8,7 @@ import com.dipo33.moneymod.init.ModVillagerProfessions;
 import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
+import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.monster.SlimeEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -51,6 +52,11 @@ public class EventHandler {
     public static void onEntityDropEvent(LivingDropsEvent event) {
         if (!MoneyConfig.doMobsDropMoney || !event.getEntity().world.getGameRules().getBoolean(GameRules.DO_MOB_LOOT))
             return;
+
+        // Like vanilla loot, baby animals drop nothing while baby monsters do
+        if (event.getEntityLiving().isChild() && !(event.getEntity() instanceof IMob))
+            return;
+
         if (MoneyConfig.ENTITIES.containsKey(event.getEntity().getType())) {
             Tuple<Integer, Integer> values = MoneyConfig.ENTITIES.get(event.getEntity().getType());
             MoneyUtils.addRandomMoneyDrop(event, values.getA(), values.getB());
