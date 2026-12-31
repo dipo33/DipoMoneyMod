@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class MoneyConfig {
@@ -131,9 +132,13 @@ public class MoneyConfig {
         COMMON.SLIMES.forEach((k, v) -> {
             final Map<Integer, Tuple<Integer, Integer>> slimes = SLIMES.get(k);
             v.forEach((kk, vv) ->
-                slimes.put(kk, bakeDrop(k.getRegistryName() + " of size " + kk, vv))
+                slimes.put(kk, bakeDrop(k.getRegistryName() + " (" + getSizeName(kk) + ")", vv))
             );
         });
+    }
+
+    private static String getSizeName(int slimeSize) {
+        return slimeSize == 1 ? "small" : slimeSize == 2 ? "medium" : "large";
     }
 
     private static Tuple<Integer, Integer> bakeDrop(String mob, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue> drop) {
@@ -162,11 +167,6 @@ public class MoneyConfig {
         public final Map<EntityType<?>, Map<Integer, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>>> SLIMES = new HashMap<>();
 
         public CommonConfig(ForgeConfigSpec.Builder builder) {
-            doMobsDropMoney = builder
-                .comment("Should mobs drop money when killed")
-                .translation(MoneyMod.MOD_ID + ".config." + "doMobsDropMoney")
-                .define("doMobsDropMoney", true);
-
             builder.push("Villager Exchanger");
             allowExchanger = builder
                 .comment("Allow new villagers to become exchangers")
@@ -183,42 +183,41 @@ public class MoneyConfig {
             builder.pop();
 
             builder.push("Mob Drops");
-            MoneyConfig.ENTITIES.forEach((k, v) -> {
-                String name = k.getName().getString().replaceAll(" ", "");
-                builder.push(name);
-                ForgeConfigSpec.IntValue min = builder
-                    .comment("Minimal money drop of " + name)
-                    .translation(MoneyMod.MOD_ID + ".config." + name)
-                    .defineInRange(name + "Min", v.getA(), 0, 3200000);
-                ForgeConfigSpec.IntValue max = builder
-                    .comment("Maximal money drop of " + name)
-                    .translation(MoneyMod.MOD_ID + ".config." + name)
-                    .defineInRange(name + "Max", v.getB(), 0, 3200000);
-                this.ENTITIES.put(k, new Tuple<>(min, max));
+            doMobsDropMoney = builder
+                .comment("Allow mobs to drop money when killed")
+                .translation(MoneyMod.MOD_ID + ".config." + "doMobsDropMoney")
+                .define("doMobsDropMoney", true);
+            MoneyConfig.ENTITIES.forEach((entityType, drop) -> {
+                builder.push(Objects.requireNonNull(entityType.getRegistryName()).getPath());
+                this.ENTITIES.put(entityType, defineDrop(builder, drop));
                 builder.pop();
             });
             MoneyConfig.SLIMES.forEach((entityType, map) -> {
                 Map<Integer, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>> slimes = new HashMap<>();
-                String typeStr = entityType.getName().getString().replaceAll(" ", "");
-                builder.push(typeStr);
-                map.forEach((slimeSize, integerTuple) -> {
-                    String name = "Size_" + slimeSize;
-                    builder.push(name);
-                    ForgeConfigSpec.IntValue min = builder
-                        .comment("Minimal money drop of " + typeStr + " of size " + slimeSize)
-                        .translation(MoneyMod.MOD_ID + ".config." + typeStr + "_" + name)
-                        .defineInRange(typeStr + "_" + name + "_Min", integerTuple.getA(), 0, 3200000);
-                    ForgeConfigSpec.IntValue max = builder
-                        .comment("Maximal money drop of " + typeStr + " of size " + slimeSize)
-                        .translation(MoneyMod.MOD_ID + ".config." + typeStr + "_" + name)
-                        .defineInRange(typeStr + "_" + name + "_Max", integerTuple.getB(), 0, 3200000);
-                    slimes.put(slimeSize, new Tuple<>(min, max));
+                builder.push(Objects.requireNonNull(entityType.getRegistryName()).getPath());
+                map.forEach((slimeSize, drop) -> {
+                    builder.push(getSizeName(slimeSize));
+                    slimes.put(slimeSize, defineDrop(builder, drop));
                     builder.pop();
                 });
                 this.SLIMES.put(entityType, slimes);
                 builder.pop();
             });
             builder.pop();
+        }
+
+        private static Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue> defineDrop(ForgeConfigSpec.Builder builder,
+                                                                                           Tuple<Integer, Integer> defaults) {
+            final ForgeConfigSpec.IntValue min = builder
+                .comment("Minimum money dropped, in cents")
+                .translation(MoneyMod.MOD_ID + ".config." + "min")
+                .defineInRange("min", defaults.getA(), 0, 3200000);
+            final ForgeConfigSpec.IntValue max = builder
+                .comment("Maximum money dropped, in cents")
+                .translation(MoneyMod.MOD_ID + ".config." + "max")
+                .defineInRange("max", defaults.getB(), 0, 3200000);
+            return new Tuple<>(min, max);
+
         }
     }
 }
