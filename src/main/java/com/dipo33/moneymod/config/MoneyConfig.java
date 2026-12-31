@@ -17,8 +17,8 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class MoneyConfig {
 
-    public static final ClientConfig CLIENT;
-    public static final ForgeConfigSpec CLIENT_SPEC;
+    public static final CommonConfig COMMON;
+    public static final ForgeConfigSpec COMMON_SPEC;
     public static boolean doMobsDropMoney;
     public static boolean allowVillager;
     public static ItemStack emeraldValue;
@@ -110,23 +110,23 @@ public class MoneyConfig {
         magmaSlimes.put(4, new Tuple<>(20, 40));
         SLIMES.put(EntityType.MAGMA_CUBE, magmaSlimes);
 
-        final Pair<ClientConfig, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(ClientConfig::new);
-        CLIENT_SPEC = specPair.getRight();
-        CLIENT = specPair.getLeft();
+        final Pair<CommonConfig, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(CommonConfig::new);
+        COMMON_SPEC = specPair.getRight();
+        COMMON = specPair.getLeft();
     }
 
     public static void bakeConfig() {
-        doMobsDropMoney = CLIENT.doMobsDropMoney.get();
-        allowVillager = CLIENT.allowVillager.get();
+        doMobsDropMoney = COMMON.doMobsDropMoney.get();
+        allowVillager = COMMON.allowVillager.get();
 
-        emeraldValue = MoneyUtils.getStackForValue(CLIENT.emeraldValue.get());
-        goldValue = MoneyUtils.getStackForValue(CLIENT.goldValue.get());
+        emeraldValue = MoneyUtils.getStackForValue(COMMON.emeraldValue.get());
+        goldValue = MoneyUtils.getStackForValue(COMMON.goldValue.get());
 
-        CLIENT.ENTITIES.forEach((k, v) ->
+        COMMON.ENTITIES.forEach((k, v) ->
             ENTITIES.put(k, new Tuple<>(v.getA().get(), v.getB().get()))
         );
 
-        CLIENT.SLIMES.forEach((k, v) -> {
+        COMMON.SLIMES.forEach((k, v) -> {
             final Map<Integer, Tuple<Integer, Integer>> slimes = SLIMES.get(k);
             v.forEach((kk, vv) ->
                 slimes.put(kk, new Tuple<>(vv.getA().get(), vv.getB().get()))
@@ -136,12 +136,12 @@ public class MoneyConfig {
 
     @SubscribeEvent
     public static void onModConfigEvent(final ModConfig.ModConfigEvent configEvent) {
-        if (configEvent.getConfig().getSpec() == MoneyConfig.CLIENT_SPEC) {
+        if (configEvent.getConfig().getSpec() == MoneyConfig.COMMON_SPEC) {
             bakeConfig();
         }
     }
 
-    public static class ClientConfig {
+    public static class CommonConfig {
 
         public final ForgeConfigSpec.BooleanValue doMobsDropMoney;
         public final ForgeConfigSpec.BooleanValue allowVillager;
@@ -150,7 +150,7 @@ public class MoneyConfig {
         public final Map<EntityType<?>, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>> ENTITIES = new HashMap<>();
         public final Map<EntityType<?>, Map<Integer, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>>> SLIMES = new HashMap<>();
 
-        public ClientConfig(ForgeConfigSpec.Builder builder) {
+        public CommonConfig(ForgeConfigSpec.Builder builder) {
             doMobsDropMoney = builder
                 .comment("Should mobs drop money when killed")
                 .translation(MoneyMod.MOD_ID + ".config." + "doMobsDropMoney")
