@@ -81,10 +81,19 @@ public class MoneyConfig {
 
         migrateConfiguration(config);
 
+        loadExchanger(config);
+        loadMobDrops(config);
+
+        config.save();
+    }
+
+    private static void loadExchanger(Configuration config) {
         allowExchanger = config.getBoolean("allowExchanger", VILLAGER_CATEGORY, true, "Allow new villagers to become exchangers");
         emeraldValue = config.getInt("emeraldValue", VILLAGER_CATEGORY, 500, 1, 3200000, "Value of one emerald in cents when trading with the exchanger");
         goldValue = config.getInt("goldValue", VILLAGER_CATEGORY, 100, 1, 3200000, "Value of one gold ingot in cents when trading with the exchanger");
+    }
 
+    private static void loadMobDrops(Configuration config) {
         doMobsDropMoney = config.getBoolean("doMobsDropMoney", DROPS_CATEGORY, true, "Allow mobs to drop money when killed");
         ENTITIES.put(EntityZombie.class, readDrop(config, "zombie", 1, 10));
         ENTITIES.put(EntitySkeleton.class, readDrop(config, "skeleton", 5, 15));
@@ -136,19 +145,19 @@ public class MoneyConfig {
         dogDrop = readDrop(config, "dog", 0, 0);
         catDrop = readDrop(config, "cat", 0, 0);
 
-        final Map<Integer, DropRange> slimeSizes = new HashMap<>();
-        slimeSizes.put(1, readDrop(config, "slime.small", 1, 2));
-        slimeSizes.put(2, readDrop(config, "slime.medium", 2, 3));
-        slimeSizes.put(4, readDrop(config, "slime.large", 4, 5));
-        SLIMES.put(EntitySlime.class, slimeSizes);
+        SLIMES.put(EntitySlime.class, readSlimeDrops(config, "slime",
+            new DropRange(1, 2), new DropRange(2, 3), new DropRange(4, 5)));
+        SLIMES.put(EntityMagmaCube.class, readSlimeDrops(config, "magma_cube",
+            new DropRange(1, 10), new DropRange(10, 20), new DropRange(20, 40)));
+    }
 
-        final Map<Integer, DropRange> magmaCubeSizes = new HashMap<>();
-        magmaCubeSizes.put(1, readDrop(config, "magma_cube.small", 1, 10));
-        magmaCubeSizes.put(2, readDrop(config, "magma_cube.medium", 10, 20));
-        magmaCubeSizes.put(4, readDrop(config, "magma_cube.large", 20, 40));
-        SLIMES.put(EntityMagmaCube.class, magmaCubeSizes);
-
-        config.save();
+    private static Map<Integer, DropRange> readSlimeDrops(Configuration config, String mob,
+                                                          DropRange small, DropRange medium, DropRange large) {
+        final Map<Integer, DropRange> sizes = new HashMap<>();
+        sizes.put(1, readDrop(config, mob + ".small", small.min, small.max));
+        sizes.put(2, readDrop(config, mob + ".medium", medium.min, medium.max));
+        sizes.put(4, readDrop(config, mob + ".large", large.min, large.max));
+        return sizes;
     }
 
     private static DropRange readDrop(Configuration config, String mob, int defaultMin, int defaultMax) {
