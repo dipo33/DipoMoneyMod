@@ -28,6 +28,7 @@ public class MoneyConfig {
     public static int goldValue;
     public static Map<EntityType<?>, Tuple<Integer, Integer>> ENTITIES;
     public static Map<EntityType<?>, Map<Integer, Tuple<Integer, Integer>>> SLIMES;
+    public static Tuple<Integer, Integer> dogDrop;
 
     static {
         ENTITIES = new HashMap<>();
@@ -129,6 +130,8 @@ public class MoneyConfig {
             ENTITIES.put(k, bakeDrop(String.valueOf(k.getRegistryName()), v))
         );
 
+        dogDrop = bakeDrop("dog", COMMON.dogDrop);
+
         COMMON.SLIMES.forEach((k, v) -> {
             final Map<Integer, Tuple<Integer, Integer>> slimes = SLIMES.get(k);
             v.forEach((kk, vv) ->
@@ -165,6 +168,7 @@ public class MoneyConfig {
         public final ForgeConfigSpec.IntValue goldValue;
         public final Map<EntityType<?>, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>> ENTITIES = new HashMap<>();
         public final Map<EntityType<?>, Map<Integer, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>>> SLIMES = new HashMap<>();
+        public final Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue> dogDrop;
 
         public CommonConfig(ForgeConfigSpec.Builder builder) {
             builder.push("Villager Exchanger");
@@ -192,6 +196,10 @@ public class MoneyConfig {
                 this.ENTITIES.put(entityType, defineDrop(builder, drop));
                 builder.pop();
             });
+            // Dogs are tamed wolves, so they have no entity type of their own
+            builder.push("dog");
+            dogDrop = defineDrop(builder, new Tuple<>(0, 0));
+            builder.pop();
             MoneyConfig.SLIMES.forEach((entityType, map) -> {
                 Map<Integer, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>> slimes = new HashMap<>();
                 builder.push(Objects.requireNonNull(entityType.getRegistryName()).getPath());
