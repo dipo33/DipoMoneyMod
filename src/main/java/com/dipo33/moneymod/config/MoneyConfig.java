@@ -18,7 +18,7 @@ public class MoneyConfig {
     public static final CommonConfig COMMON;
     public static final ForgeConfigSpec COMMON_SPEC;
     public static boolean doMobsDropMoney;
-    public static boolean allowVillager;
+    public static boolean allowExchanger;
     public static int emeraldValue;
     public static int goldValue;
     public static Map<EntityType<?>, Tuple<Integer, Integer>> ENTITIES;
@@ -110,7 +110,7 @@ public class MoneyConfig {
 
     public static void bakeConfig() {
         doMobsDropMoney = COMMON.doMobsDropMoney.get();
-        allowVillager = COMMON.allowVillager.get();
+        allowExchanger = COMMON.allowExchanger.get();
 
         emeraldValue = COMMON.emeraldValue.get();
         goldValue = COMMON.goldValue.get();
@@ -137,7 +137,7 @@ public class MoneyConfig {
     public static class CommonConfig {
 
         public final ForgeConfigSpec.BooleanValue doMobsDropMoney;
-        public final ForgeConfigSpec.BooleanValue allowVillager;
+        public final ForgeConfigSpec.BooleanValue allowExchanger;
         public final ForgeConfigSpec.IntValue emeraldValue;
         public final ForgeConfigSpec.IntValue goldValue;
         public final Map<EntityType<?>, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue>> ENTITIES = new HashMap<>();
@@ -150,10 +150,10 @@ public class MoneyConfig {
                 .define("doMobsDropMoney", true);
 
             builder.push("Villager Exchanger");
-            allowVillager = builder
+            allowExchanger = builder
                 .comment("Allow new villagers to become exchangers")
-                .translation(MoneyMod.MOD_ID + ".config." + "allowVillager")
-                .define("allowVillager", true);
+                .translation(MoneyMod.MOD_ID + ".config." + "allowExchanger")
+                .define("allowExchanger", true);
             emeraldValue = builder
                 .comment("Value of one emerald in cents when trading with the exchanger")
                 .translation(MoneyMod.MOD_ID + ".config." + "emeraldValue")
