@@ -1,9 +1,7 @@
 package com.dipo33.moneymod.config;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.EntityType;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.Tuple;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,8 +19,8 @@ public class MoneyConfig {
     public static final ForgeConfigSpec COMMON_SPEC;
     public static boolean doMobsDropMoney;
     public static boolean allowVillager;
-    public static ItemStack emeraldValue;
-    public static ItemStack goldValue;
+    public static int emeraldValue;
+    public static int goldValue;
     public static Map<EntityType<?>, Tuple<Integer, Integer>> ENTITIES;
     public static Map<EntityType<?>, Map<Integer, Tuple<Integer, Integer>>> SLIMES;
 
@@ -114,8 +112,8 @@ public class MoneyConfig {
         doMobsDropMoney = COMMON.doMobsDropMoney.get();
         allowVillager = COMMON.allowVillager.get();
 
-        emeraldValue = MoneyUtils.getStackForValue(COMMON.emeraldValue.get());
-        goldValue = MoneyUtils.getStackForValue(COMMON.goldValue.get());
+        emeraldValue = COMMON.emeraldValue.get();
+        goldValue = COMMON.goldValue.get();
 
         COMMON.ENTITIES.forEach((k, v) ->
             ENTITIES.put(k, new Tuple<>(v.getA().get(), v.getB().get()))
@@ -153,15 +151,15 @@ public class MoneyConfig {
 
             builder.push("Villager Exchanger");
             allowVillager = builder
-                .comment("Is Exchanger Villager allowed")
+                .comment("Allow new villagers to become exchangers")
                 .translation(MoneyMod.MOD_ID + ".config." + "allowVillager")
                 .define("allowVillager", true);
             emeraldValue = builder
-                .comment("Value of one emerald in cents")
+                .comment("Value of one emerald in cents when trading with the exchanger")
                 .translation(MoneyMod.MOD_ID + ".config." + "emeraldValue")
                 .defineInRange("emeraldValue", 500, 1, 3200000);
             goldValue = builder
-                .comment("Value of one gold ingot in cents")
+                .comment("Value of one gold ingot in cents when trading with the exchanger")
                 .translation(MoneyMod.MOD_ID + ".config." + "goldValue")
                 .defineInRange("goldValue", 100, 1, 3200000);
             builder.pop();
