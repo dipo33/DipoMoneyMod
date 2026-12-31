@@ -123,13 +123,13 @@ public class MoneyConfig {
         emeraldValue = COMMON.emeraldValue.get();
         goldValue = COMMON.goldValue.get();
 
-        COMMON.ENTITIES.forEach((k, v) ->
+        COMMON.mobDrops.forEach((k, v) ->
             ENTITIES.put(k, bakeDrop(String.valueOf(k.getRegistryName()), v))
         );
 
         dogDrop = bakeDrop("dog", COMMON.dogDrop);
 
-        COMMON.SLIMES.forEach((k, v) -> {
+        COMMON.slimeDrops.forEach((k, v) -> {
             final Map<Integer, DropRange> slimes = SLIMES.get(k);
             v.forEach((kk, vv) ->
                 slimes.put(kk, bakeDrop(k.getRegistryName() + " (" + getSizeName(kk) + ")", vv))
@@ -163,64 +163,59 @@ public class MoneyConfig {
         public final ForgeConfigSpec.BooleanValue allowExchanger;
         public final ForgeConfigSpec.IntValue emeraldValue;
         public final ForgeConfigSpec.IntValue goldValue;
-        public final Map<EntityType<?>, DropValues> ENTITIES = new HashMap<>();
-        public final Map<EntityType<?>, Map<Integer, DropValues>> SLIMES = new HashMap<>();
+        public final Map<EntityType<?>, DropValues> mobDrops = new HashMap<>();
+        public final Map<EntityType<?>, Map<Integer, DropValues>> slimeDrops = new HashMap<>();
         public final DropValues dogDrop;
 
         public CommonConfig(ForgeConfigSpec.Builder builder) {
             builder.push("Villager Exchanger");
-            allowExchanger = builder
-                .comment("Allow new villagers to become exchangers")
-                .translation(MoneyMod.MOD_ID + ".config." + "allowExchanger")
-                .define("allowExchanger", true);
-            emeraldValue = builder
-                .comment("Value of one emerald in cents when trading with the exchanger")
-                .translation(MoneyMod.MOD_ID + ".config." + "emeraldValue")
-                .defineInRange("emeraldValue", 500, 1, 3200000);
-            goldValue = builder
-                .comment("Value of one gold ingot in cents when trading with the exchanger")
-                .translation(MoneyMod.MOD_ID + ".config." + "goldValue")
-                .defineInRange("goldValue", 100, 1, 3200000);
+            allowExchanger = defineBoolean(builder, "allowExchanger", "Allow new villagers to become exchangers", true);
+            emeraldValue = defineInt(builder, "emeraldValue", "Value of one emerald in cents when trading with the exchanger", 500, 1);
+            goldValue = defineInt(builder, "goldValue", "Value of one gold ingot in cents when trading with the exchanger", 100, 1);
             builder.pop();
 
             builder.push("Mob Drops");
-            doMobsDropMoney = builder
-                .comment("Allow mobs to drop money when killed")
-                .translation(MoneyMod.MOD_ID + ".config." + "doMobsDropMoney")
-                .define("doMobsDropMoney", true);
-            MoneyConfig.ENTITIES.forEach((entityType, drop) -> {
-                builder.push(Objects.requireNonNull(entityType.getRegistryName()).getPath());
-                this.ENTITIES.put(entityType, defineDrop(builder, drop));
-                builder.pop();
-            });
+            doMobsDropMoney = defineBoolean(builder, "doMobsDropMoney", "Allow mobs to drop money when killed", true);
+            MoneyConfig.ENTITIES.forEach((type, drop) -> mobDrops.put(type, defineDrop(builder, getName(type), drop)));
             // Dogs are tamed wolves, so they have no entity type of their own
-            builder.push("dog");
-            dogDrop = defineDrop(builder, new DropRange(0, 0));
-            builder.pop();
-            MoneyConfig.SLIMES.forEach((entityType, map) -> {
-                Map<Integer, DropValues> slimes = new HashMap<>();
-                builder.push(Objects.requireNonNull(entityType.getRegistryName()).getPath());
-                map.forEach((slimeSize, drop) -> {
-                    builder.push(getSizeName(slimeSize));
-                    slimes.put(slimeSize, defineDrop(builder, drop));
-                    builder.pop();
-                });
-                this.SLIMES.put(entityType, slimes);
-                builder.pop();
-            });
+            dogDrop = defineDrop(builder, "dog", new DropRange(0, 0));
+            MoneyConfig.SLIMES.forEach((type, sizes) -> slimeDrops.put(type, defineSlimeDrops(builder, getName(type), sizes)));
             builder.pop();
         }
 
-        private static DropValues defineDrop(ForgeConfigSpec.Builder builder, DropRange defaults) {
-            final ForgeConfigSpec.IntValue min = builder
-                .comment("Minimum money dropped, in cents")
-                .translation(MoneyMod.MOD_ID + ".config." + "min")
-                .defineInRange("min", defaults.min, 0, 3200000);
-            final ForgeConfigSpec.IntValue max = builder
-                .comment("Maximum money dropped, in cents")
-                .translation(MoneyMod.MOD_ID + ".config." + "max")
-                .defineInRange("max", defaults.max, 0, 3200000);
+        private static String getName(EntityType<?> type) {
+            return Objects.requireNonNull(type.getRegistryName()).getPath();
+        }
+
+        private static Map<Integer, DropValues> defineSlimeDrops(ForgeConfigSpec.Builder builder, String name,
+                                                                Map<Integer, DropRange> sizes) {
+            final Map<Integer, DropValues> drops = new HashMap<>();
+            builder.push(name);
+            sizes.forEach((size, drop) -> drops.put(size, defineDrop(builder, getSizeName(size), drop)));
+            builder.pop();
+            return drops;
+        }
+
+        private static DropValues defineDrop(ForgeConfigSpec.Builder builder, String name, DropRange defaults) {
+            builder.push(name);
+            final ForgeConfigSpec.IntValue min = defineInt(builder, "min", "Minimum money dropped, in cents", defaults.min, 0);
+            final ForgeConfigSpec.IntValue max = defineInt(builder, "max", "Maximum money dropped, in cents", defaults.max, 0);
+            builder.pop();
             return new DropValues(min, max);
+        }
+
+        private static ForgeConfigSpec.BooleanValue defineBoolean(ForgeConfigSpec.Builder builder, String key, String comment,
+                                                                  boolean defaultValue) {
+            return describe(builder, key, comment).define(key, defaultValue);
+        }
+
+        private static ForgeConfigSpec.IntValue defineInt(ForgeConfigSpec.Builder builder, String key, String comment,
+                                                          int defaultValue, int minValue) {
+            return describe(builder, key, comment).defineInRange(key, defaultValue, minValue, 3200000);
+        }
+
+        private static ForgeConfigSpec.Builder describe(ForgeConfigSpec.Builder builder, String key, String comment) {
+            return builder.comment(comment).translation(MoneyMod.MOD_ID + ".config." + key);
         }
     }
 
