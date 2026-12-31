@@ -56,6 +56,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -64,6 +65,7 @@ public class MoneyConfig {
     private static final Logger LOGGER = LogManager.getLogger();
     private static final String DROPS_CATEGORY = "mob drops";
     private static final String VILLAGER_CATEGORY = "villager exchanger";
+    private static final int MAX_VALUE = 3200000;
 
     public static boolean doMobsDropMoney;
     public static boolean allowExchanger;
@@ -71,7 +73,7 @@ public class MoneyConfig {
     public static int emeraldValue;
     public static int goldValue;
     public static final Map<Class<? extends Entity>, DropRange> ENTITIES = new HashMap<>();
-    public static final Map<Class<? extends Entity>, Map<Integer, DropRange>> SLIMES = new HashMap<>();
+    public static final Map<Class<? extends Entity>, Map<SlimeSize, DropRange>> SLIMES = new HashMap<>();
     public static DropRange dogDrop;
     public static DropRange catDrop;
 
@@ -89,8 +91,8 @@ public class MoneyConfig {
 
     private static void loadExchanger(Configuration config) {
         allowExchanger = config.getBoolean("allowExchanger", VILLAGER_CATEGORY, true, "Allow new villagers to become exchangers");
-        emeraldValue = config.getInt("emeraldValue", VILLAGER_CATEGORY, 500, 1, 3200000, "Value of one emerald in cents when trading with the exchanger");
-        goldValue = config.getInt("goldValue", VILLAGER_CATEGORY, 100, 1, 3200000, "Value of one gold ingot in cents when trading with the exchanger");
+        emeraldValue = config.getInt("emeraldValue", VILLAGER_CATEGORY, 500, 1, MAX_VALUE, "Value of one emerald in cents when trading with the exchanger");
+        goldValue = config.getInt("goldValue", VILLAGER_CATEGORY, 100, 1, MAX_VALUE, "Value of one gold ingot in cents when trading with the exchanger");
     }
 
     private static void loadMobDrops(Configuration config) {
@@ -151,19 +153,19 @@ public class MoneyConfig {
             new DropRange(1, 10), new DropRange(10, 20), new DropRange(20, 40)));
     }
 
-    private static Map<Integer, DropRange> readSlimeDrops(Configuration config, String mob,
-                                                          DropRange small, DropRange medium, DropRange large) {
-        final Map<Integer, DropRange> sizes = new HashMap<>();
-        sizes.put(1, readDrop(config, mob + ".small", small.min, small.max));
-        sizes.put(2, readDrop(config, mob + ".medium", medium.min, medium.max));
-        sizes.put(4, readDrop(config, mob + ".large", large.min, large.max));
+    private static Map<SlimeSize, DropRange> readSlimeDrops(Configuration config, String mob,
+                                                            DropRange small, DropRange medium, DropRange large) {
+        final Map<SlimeSize, DropRange> sizes = new EnumMap<>(SlimeSize.class);
+        sizes.put(SlimeSize.SMALL, readDrop(config, mob + "." + SlimeSize.SMALL.getName(), small.min, small.max));
+        sizes.put(SlimeSize.MEDIUM, readDrop(config, mob + "." + SlimeSize.MEDIUM.getName(), medium.min, medium.max));
+        sizes.put(SlimeSize.LARGE, readDrop(config, mob + "." + SlimeSize.LARGE.getName(), large.min, large.max));
         return sizes;
     }
 
     private static DropRange readDrop(Configuration config, String mob, int defaultMin, int defaultMax) {
         final String category = DROPS_CATEGORY + "." + mob;
-        final int min = config.getInt("min", category, defaultMin, 0, 3200000, "Minimum money dropped, in cents");
-        final int max = config.getInt("max", category, defaultMax, 0, 3200000, "Maximum money dropped, in cents");
+        final int min = config.getInt("min", category, defaultMin, 0, MAX_VALUE, "Minimum money dropped, in cents");
+        final int max = config.getInt("max", category, defaultMax, 0, MAX_VALUE, "Maximum money dropped, in cents");
         if (min > max)
             LOGGER.warn("{}: minimum drop ({}) is higher than maximum drop ({}), every drop will be {} cents", mob, min, max, min);
 
