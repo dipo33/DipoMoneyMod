@@ -18,7 +18,7 @@ public class ModPOITypes {
     public static RegistryObject<PointOfInterestType> ATM = POI_TYPES.register("exchanger", () -> new PointOfInterestType("exchanger", getAllStates(ModBlocks.ATM_BLOCK.get()), 1, 1) {
         @Override
         public int getMaxFreeTickets() {
-            return MoneyConfig.allowVillager ? super.getMaxFreeTickets() : 0;
+            return MoneyConfig.allowExchanger ? super.getMaxFreeTickets() : 0;
         }
     });
 
