@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.event.EventHandler;
 import com.dipo33.moneymod.network.GuiHandler;
@@ -29,6 +30,8 @@ public class ModRegistration {
     public static void registerVillagers() {
         VillagerRegistry.instance().registerVillageTradeHandler(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
             new ModVillagerTrades());
-        VillagerRegistry.instance().registerVillagerId(ModVillagerTrades.VILLAGER_EXCHANGER_ID);
+        // Not a synced registry, it only adds the ID to the random professions of new villagers.
+        if (MoneyConfig.allowVillager)
+            VillagerRegistry.instance().registerVillagerId(ModVillagerTrades.VILLAGER_EXCHANGER_ID);
     }
 }

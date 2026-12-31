@@ -24,8 +24,7 @@ public class CommonProxy {
     public void init(FMLInitializationEvent event) {
         ModOreDictionary.registerEntries();
         ModRecipes.registerRecipes();
-        if (MoneyConfig.allowVillager)
-            ModRegistration.registerVillagers();
+        ModRegistration.registerVillagers();
         ModRegistration.registerHandlers();
         ModRegistration.registerTileEntities();
     }

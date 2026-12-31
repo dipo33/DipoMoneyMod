@@ -3,7 +3,6 @@ package com.dipo33.moneymod.proxy;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.client.renderer.AtmItemRenderer;
 import com.dipo33.moneymod.client.renderer.AtmTileEntityRenderer;
-import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
@@ -33,8 +32,7 @@ public class ClientProxy extends CommonProxy {
     private void registerRenderers() {
         ClientRegistry.bindTileEntitySpecialRenderer(AtmTileEntity.class, new AtmTileEntityRenderer());
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.atm), new AtmItemRenderer());
-        if (MoneyConfig.allowVillager)
-            VillagerRegistry.instance().registerVillagerSkin(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
-                new ResourceLocation(MoneyMod.MOD_ID, "textures/entity/exchanger.png"));
+        VillagerRegistry.instance().registerVillagerSkin(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
+            new ResourceLocation(MoneyMod.MOD_ID, "textures/entity/exchanger.png"));
     }
 }
