@@ -18,7 +18,13 @@ public class ModVillagerTrades implements VillagerRegistry.IVillageTradeHandler 
     @Override
     public void manipulateTradesForVillager(EntityVillager villager, MerchantRecipeList recipeList, Random random) {
         if (villager.getProfession() == VILLAGER_EXCHANGER_ID) {
-            recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.emerald), MoneyUtils.getStackForValue(MoneyConfig.emeraldValue)));
+            final ItemStack goldMoney = MoneyUtils.getStackForValue(MoneyConfig.goldValue);
+            final ItemStack emeraldMoney = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
+
+            recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.gold_ingot), goldMoney));
+            recipeList.addToListWithCheck(new MerchantRecipe(goldMoney, new ItemStack(Items.gold_ingot)));
+            recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.emerald), emeraldMoney));
+            recipeList.addToListWithCheck(new MerchantRecipe(emeraldMoney, new ItemStack(Items.emerald)));
         }
     }
 }
