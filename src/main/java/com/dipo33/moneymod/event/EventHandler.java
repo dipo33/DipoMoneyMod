@@ -52,7 +52,7 @@ public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public static void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.shouldMobsDropMoney || !event.getEntity().getEntityWorld().getGameRules().getBoolean("doMobLoot"))
+        if (!MoneyConfig.doMobsDropMoney || !event.getEntity().getEntityWorld().getGameRules().getBoolean("doMobLoot"))
             return;
 
         // Like vanilla loot, baby animals drop nothing while baby monsters do
