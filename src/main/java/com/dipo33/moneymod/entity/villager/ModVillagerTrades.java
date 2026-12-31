@@ -19,36 +19,37 @@ public class ModVillagerTrades {
     static {
         EXCHANGER_TRADES.put(1, Arrays.asList(
             new VillagerTrades.ITrade[]{
-                new VillagerTrade(new ItemStack(Items.GOLD_INGOT), MoneyConfig.goldValue, 16, 2),
-                new VillagerTrade(MoneyConfig.goldValue, new ItemStack(Items.GOLD_INGOT), 16, 2)
+                new ExchangeTrade(new ItemStack(Items.GOLD_INGOT), MoneyConfig.goldValue, 16, 2),
+                new ExchangeTrade(MoneyConfig.goldValue, new ItemStack(Items.GOLD_INGOT), 16, 2)
             })
         );
         EXCHANGER_TRADES.put(2, Arrays.asList(
             new VillagerTrades.ITrade[]{
-                new VillagerTrade(new ItemStack(Items.EMERALD), MoneyConfig.emeraldValue, 16, 2),
-                new VillagerTrade(MoneyConfig.emeraldValue, new ItemStack(Items.EMERALD), 16, 2)
+                new ExchangeTrade(new ItemStack(Items.EMERALD), MoneyConfig.emeraldValue, 16, 2),
+                new ExchangeTrade(MoneyConfig.emeraldValue, new ItemStack(Items.EMERALD), 16, 2)
             })
         );
     }
 
-    static class VillagerTrade implements net.minecraft.entity.merchant.villager.VillagerTrades.ITrade {
+    static class ExchangeTrade implements VillagerTrades.ITrade {
 
-        private final ItemStack buyStack;
-        private final ItemStack sellStack;
+        private final ItemStack price;
+        private final ItemStack result;
         private final int maxUses;
         private final int xpValue;
         private final float priceMultiplier;
 
-        public VillagerTrade(ItemStack buyStack, ItemStack sellStack, int maxUsesIn, int xpValueIn) {
-            this.buyStack = buyStack;
-            this.sellStack = sellStack;
-            this.maxUses = maxUsesIn;
-            this.xpValue = xpValueIn;
+        public ExchangeTrade(ItemStack price, ItemStack result, int maxUses, int xpValue) {
+            this.price = price;
+            this.result = result;
+            this.maxUses = maxUses;
+            this.xpValue = xpValue;
             this.priceMultiplier = 0.05F;
         }
 
+        @Override
         public MerchantOffer getOffer(Entity trader, Random rand) {
-            return new MerchantOffer(sellStack, buyStack, this.maxUses, this.xpValue, this.priceMultiplier);
+            return new MerchantOffer(price, result, maxUses, xpValue, priceMultiplier);
         }
     }
 }
