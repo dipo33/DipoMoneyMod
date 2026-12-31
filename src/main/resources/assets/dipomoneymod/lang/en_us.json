@@ -17,5 +17,6 @@
   "item.dipomoneymod.euro200": "200.00€",
   "item.dipomoneymod.euro500": "500.00€",
   "item.dipomoneymod.wallet": "Wallet",
-  "itemGroup.dipomoneymod": "Dipo's Money Mod"
+  "itemGroup.dipomoneymod": "Dipo's Money Mod",
+  "entity.minecraft.villager.exchanger": "Exchanger"
 }

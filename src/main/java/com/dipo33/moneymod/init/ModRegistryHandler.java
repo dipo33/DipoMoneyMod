@@ -8,6 +8,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfession;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModRegistryHandler {
@@ -32,6 +33,12 @@ public class ModRegistryHandler {
             createMoneyItem("euro500", 50000),
             new WalletItem(properties()).setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "wallet"))
         );
+    }
+
+    @SubscribeEvent
+    public static void onVillagerRegister(final RegistryEvent.Register<VillagerProfession> event) {
+        event.getRegistry().register(new VillagerProfession(MoneyMod.MOD_ID + ":exchanger", MoneyMod.MOD_ID + ":textures/entity/exchanger.png",
+            MoneyMod.MOD_ID + ":textures/entity/zombie_exchanger.png"));
     }
 
     private static Item createMoneyItem(String name, int value) {
