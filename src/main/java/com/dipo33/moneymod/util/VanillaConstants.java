@@ -1,0 +1,19 @@
+package com.dipo33.moneymod.util;
+
+/**
+ * Values the game has no constants for in this version.
+ */
+public final class VanillaConstants {
+
+    public static final String DO_MOB_LOOT = "doMobLoot";
+
+    public static final int WITHER_SKELETON_TYPE = 1;
+
+    public static final int DONKEY_TYPE = 1;
+    public static final int MULE_TYPE = 2;
+    public static final int ZOMBIE_HORSE_TYPE = 3;
+    public static final int SKELETON_HORSE_TYPE = 4;
+
+    private VanillaConstants() {
+    }
+}

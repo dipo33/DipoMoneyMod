@@ -2,11 +2,13 @@ package com.dipo33.moneymod.event;
 
 import com.dipo33.moneymod.config.DropRange;
 import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.config.SlimeSize;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.ItemUtils;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.VanillaConstants;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -52,7 +54,7 @@ public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.doMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot"))
+        if (!MoneyConfig.doMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue(VanillaConstants.DO_MOB_LOOT))
             return;
 
         // Like vanilla loot, baby animals drop nothing while baby monsters do
@@ -70,7 +72,7 @@ public class EventHandler {
             return getSlimeDrop((EntitySlime) entity);
         if (entity instanceof EntityZombie && ((EntityZombie) entity).isVillager())
             return MoneyConfig.zombieVillagerDrop;
-        if (entity instanceof EntitySkeleton && ((EntitySkeleton) entity).getSkeletonType() == 1)
+        if (entity instanceof EntitySkeleton && ((EntitySkeleton) entity).getSkeletonType() == VanillaConstants.WITHER_SKELETON_TYPE)
             return MoneyConfig.witherSkeletonDrop;
         if (entity instanceof EntityWolf && ((EntityWolf) entity).isTamed())
             return MoneyConfig.dogDrop;
@@ -84,22 +86,20 @@ public class EventHandler {
 
     @Nullable
     private static DropRange getSlimeDrop(EntitySlime slime) {
-        final Map<Integer, DropRange> sizes = Objects.requireNonNull(findByClass(MoneyConfig.SLIMES, slime));
-        // Other sizes use the values of the nearest smaller configured one
-        final int size = slime.getSlimeSize();
-        return sizes.get(size >= 4 ? 4 : size >= 2 ? 2 : 1);
+        final Map<SlimeSize, DropRange> sizes = Objects.requireNonNull(findByClass(MoneyConfig.SLIMES, slime));
+        return sizes.get(SlimeSize.fromSize(slime.getSlimeSize()));
     }
 
     @Nullable
     private static DropRange getHorseDrop(EntityHorse horse) {
         switch (horse.getHorseType()) {
-            case 1:
+            case VanillaConstants.DONKEY_TYPE:
                 return MoneyConfig.donkeyDrop;
-            case 2:
+            case VanillaConstants.MULE_TYPE:
                 return MoneyConfig.muleDrop;
-            case 3:
+            case VanillaConstants.ZOMBIE_HORSE_TYPE:
                 return MoneyConfig.zombieHorseDrop;
-            case 4:
+            case VanillaConstants.SKELETON_HORSE_TYPE:
                 return MoneyConfig.skeletonHorseDrop;
             default:
                 return findByClass(MoneyConfig.ENTITIES, horse);
