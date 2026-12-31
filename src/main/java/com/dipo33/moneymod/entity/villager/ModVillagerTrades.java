@@ -11,28 +11,25 @@ import net.minecraft.item.MerchantOffer;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class ModVillagerTrades {
 
-    public static final HashMap<Integer, List<VillagerTrades.ITrade>> EXCHANGER_TRADES = new HashMap<>();
-
-    static {
+    public static Map<Integer, List<VillagerTrades.ITrade>> getExchangerTrades() {
         final ItemStack goldMoney = MoneyUtils.getStackForValue(MoneyConfig.goldValue);
         final ItemStack emeraldMoney = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
 
-        EXCHANGER_TRADES.put(1, Arrays.asList(
-            new VillagerTrades.ITrade[]{
-                new ExchangeTrade(new ItemStack(Items.GOLD_INGOT), goldMoney, 16, 2),
-                new ExchangeTrade(goldMoney, new ItemStack(Items.GOLD_INGOT), 16, 2)
-            })
-        );
-        EXCHANGER_TRADES.put(2, Arrays.asList(
-            new VillagerTrades.ITrade[]{
-                new ExchangeTrade(new ItemStack(Items.EMERALD), emeraldMoney, 16, 2),
-                new ExchangeTrade(emeraldMoney, new ItemStack(Items.EMERALD), 16, 2)
-            })
-        );
+        final Map<Integer, List<VillagerTrades.ITrade>> trades = new HashMap<>();
+        trades.put(1, Arrays.asList(
+            new ExchangeTrade(new ItemStack(Items.GOLD_INGOT), goldMoney, 16, 2),
+            new ExchangeTrade(goldMoney, new ItemStack(Items.GOLD_INGOT), 16, 2)
+        ));
+        trades.put(2, Arrays.asList(
+            new ExchangeTrade(new ItemStack(Items.EMERALD), emeraldMoney, 16, 2),
+            new ExchangeTrade(emeraldMoney, new ItemStack(Items.EMERALD), 16, 2)
+        ));
+        return trades;
     }
 
     static class ExchangeTrade implements VillagerTrades.ITrade {

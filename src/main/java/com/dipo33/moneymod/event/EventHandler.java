@@ -63,7 +63,7 @@ public class EventHandler {
     @SubscribeEvent
     public static void onVillagerAddTrades(VillagerTradesEvent event) {
         if (event.getType() == ModVillagerProfessions.EXCHANGER.get()) {
-            event.getTrades().putAll(ModVillagerTrades.EXCHANGER_TRADES);
+            event.getTrades().putAll(ModVillagerTrades.getExchangerTrades());
         }
     }
 
