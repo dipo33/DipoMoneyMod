@@ -39,7 +39,7 @@ public class ExchangerSelectionFilter extends RegistryNamespaced<ResourceLocatio
         VillagerProfession profession;
         do {
             profession = registry.getRandomObject(random);
-        } while (profession == MoneyVillager.exchanger);
+        } while (profession == ModVillagerTrades.EXCHANGER);
         return profession;
     }
 

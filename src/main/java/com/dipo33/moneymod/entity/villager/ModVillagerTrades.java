@@ -15,18 +15,18 @@ import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfessio
 
 import java.util.Random;
 
+import static com.dipo33.moneymod.util.ForgeInjection.injected;
+
 @ObjectHolder(MoneyMod.MOD_ID)
-public class MoneyVillager {
+public class ModVillagerTrades {
 
-    public final static VillagerProfession exchanger = null;
-
-    public static VillagerCareer exchangerCareer;
+    public static final VillagerProfession EXCHANGER = injected();
 
     public static void associateCareersAndTrades() {
         final ItemStack goldMoney = MoneyUtils.getStackForValue(MoneyConfig.goldValue);
         final ItemStack emeraldMoney = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
 
-        exchangerCareer = new VillagerCareer(exchanger, "exchanger")
+        new VillagerCareer(EXCHANGER, "exchanger")
             .addTrade(1,
                 new ExchangeTrade(new ItemStack(Items.GOLD_INGOT), goldMoney),
                 new ExchangeTrade(goldMoney, new ItemStack(Items.GOLD_INGOT)))
