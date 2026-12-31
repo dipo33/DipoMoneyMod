@@ -54,7 +54,7 @@ public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.shouldMobsDropMoney)
+        if (!MoneyConfig.shouldMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot"))
             return;
         if (event.entity instanceof EntityPigZombie) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
