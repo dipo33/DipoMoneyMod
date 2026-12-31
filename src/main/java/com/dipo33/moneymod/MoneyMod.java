@@ -14,6 +14,7 @@ import com.dipo33.moneymod.network.ModPacketHandler;
 import net.minecraft.village.PointOfInterestType;
 import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DeferredWorkQueue;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -40,8 +41,9 @@ public class MoneyMod {
         ModVillagerProfessions.PROFESSIONS.register(modEventBus);
     }
 
+    @SuppressWarnings("deprecation")
     private void setup(final FMLCommonSetupEvent event) {
-        PointOfInterestType.registerBlockStates(ModPOITypes.ATM.get());
+        DeferredWorkQueue.runLater(() -> PointOfInterestType.registerBlockStates(ModPOITypes.ATM.get()));
 
         CapabilityManager.INSTANCE.register(ICreditCardInfo.class, new CreditCardStorage(), CreditCardInfo::new);
 
