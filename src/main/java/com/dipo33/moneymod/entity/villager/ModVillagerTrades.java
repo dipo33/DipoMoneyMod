@@ -15,12 +15,12 @@ public class ModVillagerTrades implements VillagerRegistry.IVillageTradeHandler 
 
     public static final int VILLAGER_EXCHANGER_ID = 10;
 
+    private final ItemStack goldMoney = MoneyUtils.getStackForValue(MoneyConfig.goldValue);
+    private final ItemStack emeraldMoney = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
+
     @Override
     public void manipulateTradesForVillager(EntityVillager villager, MerchantRecipeList recipeList, Random random) {
         if (villager.getProfession() == VILLAGER_EXCHANGER_ID) {
-            final ItemStack goldMoney = MoneyUtils.getStackForValue(MoneyConfig.goldValue);
-            final ItemStack emeraldMoney = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
-
             recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.gold_ingot), goldMoney));
             recipeList.addToListWithCheck(new MerchantRecipe(goldMoney, new ItemStack(Items.gold_ingot)));
             recipeList.addToListWithCheck(new MerchantRecipe(new ItemStack(Items.emerald), emeraldMoney));
