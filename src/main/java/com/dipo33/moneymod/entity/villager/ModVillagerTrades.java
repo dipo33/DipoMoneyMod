@@ -19,10 +19,14 @@ public class ModVillagerTrades {
     static {
         EXCHANGER_TRADES.put(1, Arrays.asList(
             new VillagerTrades.ITrade[]{
-                new VillagerTrade(new ItemStack(Items.EMERALD), MoneyConfig.emeraldValue, 16, 0),
-                new VillagerTrade(MoneyConfig.emeraldValue, new ItemStack(Items.EMERALD), 16, 0),
-                new VillagerTrade(new ItemStack(Items.GOLD_INGOT), MoneyConfig.goldValue, 16, 0),
-                new VillagerTrade(MoneyConfig.goldValue, new ItemStack(Items.GOLD_INGOT), 16, 0)
+                new VillagerTrade(new ItemStack(Items.GOLD_INGOT), MoneyConfig.goldValue, 16, 2),
+                new VillagerTrade(MoneyConfig.goldValue, new ItemStack(Items.GOLD_INGOT), 16, 2)
+            })
+        );
+        EXCHANGER_TRADES.put(2, Arrays.asList(
+            new VillagerTrades.ITrade[]{
+                new VillagerTrade(new ItemStack(Items.EMERALD), MoneyConfig.emeraldValue, 16, 2),
+                new VillagerTrade(MoneyConfig.emeraldValue, new ItemStack(Items.EMERALD), 16, 2)
             })
         );
     }
