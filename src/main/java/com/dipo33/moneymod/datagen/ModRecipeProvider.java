@@ -43,6 +43,15 @@ public class ModRecipeProvider extends RecipeProvider {
             .addCriterion("string", hasItem(Items.STRING))
             .build(consumer);
 
+        ShapelessRecipeBuilder.shapelessRecipe(ModItems.CREDIT_CARD.get())
+            .addIngredient(Items.GOLD_INGOT)
+            .addIngredient(ModItems.EURO_5.get())
+            .addIngredient(Items.REDSTONE)
+            .addCriterion("gold_ingot", hasItem(Items.GOLD_INGOT))
+            .addCriterion("euro5", hasItem(ModItems.EURO_5.get()))
+            .addCriterion("redstone", hasItem(Items.REDSTONE))
+            .build(consumer);
+
         ShapedRecipeBuilder.shapedRecipe(ModBlocks.ATM_BLOCK.get())
             .patternLine("QQQ")
             .patternLine("QDQ")
@@ -57,60 +66,92 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private void registerCombiningRecipes(Consumer<IFinishedRecipe> consumer) {
-        registerMoneyRecipe(consumer, ModItems.EURO_500.get(), 1,
-            ModItems.EURO_200.get(), ModItems.EURO_200.get(), ModItems.EURO_100.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_50.get(), 1,
-            ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_10.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_5.get(), 1,
-            ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_1.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_50.get(), 1,
-            ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_10.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_5.get(), 1,
-            ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_1.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_500.get(), 1,
-            ModItems.EURO_100.get(), ModItems.EURO_100.get(), ModItems.EURO_100.get(), ModItems.EURO_100.get(), ModItems.EURO_100.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_50.get(), 1,
-            ModItems.EURO_10.get(), ModItems.EURO_10.get(), ModItems.EURO_10.get(), ModItems.EURO_10.get(), ModItems.EURO_10.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_5.get(), 1,
-            ModItems.EURO_1.get(), ModItems.EURO_1.get(), ModItems.EURO_1.get(), ModItems.EURO_1.get(), ModItems.EURO_1.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_50.get(), 1,
-            ModItems.CENT_10.get(), ModItems.CENT_10.get(), ModItems.CENT_10.get(), ModItems.CENT_10.get(), ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_2.get(), 1, ModItems.CENT_1.get(), ModItems.CENT_1.get());
         registerMoneyRecipe(consumer, ModItems.CENT_5.get(), 1,
             ModItems.CENT_1.get(), ModItems.CENT_1.get(), ModItems.CENT_1.get(), ModItems.CENT_1.get(), ModItems.CENT_1.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_200.get(), 1, ModItems.EURO_100.get(), ModItems.EURO_100.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_20.get(), 1, ModItems.EURO_10.get(), ModItems.EURO_10.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_2.get(), 1, ModItems.EURO_1.get(), ModItems.EURO_1.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_20.get(), 1, ModItems.CENT_10.get(), ModItems.CENT_10.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_2.get(), 1, ModItems.CENT_1.get(), ModItems.CENT_1.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 1, ModItems.EURO_50.get(), ModItems.EURO_50.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 1,
-            ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 1, ModItems.EURO_5.get(), ModItems.EURO_5.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 1,
-            ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 1, ModItems.CENT_50.get(), ModItems.CENT_50.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 1,
-            ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_5.get(), 1,
+            ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_1.get());
         registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 1, ModItems.CENT_5.get(), ModItems.CENT_5.get());
         registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 1,
+            ModItems.CENT_5.get(), ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_1.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 1,
             ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_2.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_20.get(), 1, ModItems.CENT_10.get(), ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_20.get(), 1,
+            ModItems.CENT_10.get(), ModItems.CENT_5.get(), ModItems.CENT_5.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_20.get(), 1,
+            ModItems.CENT_5.get(), ModItems.CENT_5.get(), ModItems.CENT_5.get(), ModItems.CENT_5.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_20.get(), 1,
+            ModItems.CENT_10.get(), ModItems.CENT_5.get(), ModItems.CENT_2.get(), ModItems.CENT_2.get(), ModItems.CENT_1.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_50.get(), 1,
+            ModItems.CENT_10.get(), ModItems.CENT_10.get(), ModItems.CENT_10.get(), ModItems.CENT_10.get(), ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_50.get(), 1,
+            ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 1, ModItems.CENT_50.get(), ModItems.CENT_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 1,
+            ModItems.CENT_50.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 1,
+            ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_2.get(), 1, ModItems.EURO_1.get(), ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_2.get(), 1,
+            ModItems.EURO_1.get(), ModItems.CENT_50.get(), ModItems.CENT_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_2.get(), 1,
+            ModItems.CENT_50.get(), ModItems.CENT_50.get(), ModItems.CENT_50.get(), ModItems.CENT_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_2.get(), 1,
+            ModItems.EURO_1.get(), ModItems.CENT_50.get(), ModItems.CENT_20.get(), ModItems.CENT_20.get(), ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_5.get(), 1,
+            ModItems.EURO_1.get(), ModItems.EURO_1.get(), ModItems.EURO_1.get(), ModItems.EURO_1.get(), ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_5.get(), 1,
+            ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 1, ModItems.EURO_5.get(), ModItems.EURO_5.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 1,
+            ModItems.EURO_5.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 1,
+            ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_20.get(), 1, ModItems.EURO_10.get(), ModItems.EURO_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_20.get(), 1,
+            ModItems.EURO_10.get(), ModItems.EURO_5.get(), ModItems.EURO_5.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_20.get(), 1,
+            ModItems.EURO_5.get(), ModItems.EURO_5.get(), ModItems.EURO_5.get(), ModItems.EURO_5.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_20.get(), 1,
+            ModItems.EURO_10.get(), ModItems.EURO_5.get(), ModItems.EURO_2.get(), ModItems.EURO_2.get(), ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_50.get(), 1,
+            ModItems.EURO_10.get(), ModItems.EURO_10.get(), ModItems.EURO_10.get(), ModItems.EURO_10.get(), ModItems.EURO_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_50.get(), 1,
+            ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 1, ModItems.EURO_50.get(), ModItems.EURO_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 1,
+            ModItems.EURO_50.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 1,
+            ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_200.get(), 1, ModItems.EURO_100.get(), ModItems.EURO_100.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_200.get(), 1,
+            ModItems.EURO_100.get(), ModItems.EURO_50.get(), ModItems.EURO_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_200.get(), 1,
+            ModItems.EURO_50.get(), ModItems.EURO_50.get(), ModItems.EURO_50.get(), ModItems.EURO_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_200.get(), 1,
+            ModItems.EURO_100.get(), ModItems.EURO_50.get(), ModItems.EURO_20.get(), ModItems.EURO_20.get(), ModItems.EURO_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_500.get(), 1,
+            ModItems.EURO_100.get(), ModItems.EURO_100.get(), ModItems.EURO_100.get(), ModItems.EURO_100.get(), ModItems.EURO_100.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_500.get(), 1,
+            ModItems.EURO_200.get(), ModItems.EURO_200.get(), ModItems.EURO_100.get());
     }
 
     private void registerSplittingRecipes(Consumer<IFinishedRecipe> consumer) {
-        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 5, ModItems.EURO_500.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 5, ModItems.EURO_50.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 5, ModItems.EURO_5.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 2, ModItems.EURO_200.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 2, ModItems.EURO_20.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 2, ModItems.EURO_2.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 5, ModItems.CENT_50.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_1.get(), 5, ModItems.CENT_5.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 2, ModItems.CENT_20.get());
         registerMoneyRecipe(consumer, ModItems.CENT_1.get(), 2, ModItems.CENT_2.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_50.get(), 2, ModItems.EURO_100.get());
-        registerMoneyRecipe(consumer, ModItems.EURO_5.get(), 2, ModItems.EURO_10.get());
-        registerMoneyRecipe(consumer, ModItems.CENT_50.get(), 2, ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_1.get(), 5, ModItems.CENT_5.get());
         registerMoneyRecipe(consumer, ModItems.CENT_5.get(), 2, ModItems.CENT_10.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 2, ModItems.CENT_20.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_10.get(), 5, ModItems.CENT_50.get());
+        registerMoneyRecipe(consumer, ModItems.CENT_50.get(), 2, ModItems.EURO_1.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 2, ModItems.EURO_2.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_1.get(), 5, ModItems.EURO_5.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_5.get(), 2, ModItems.EURO_10.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 2, ModItems.EURO_20.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_10.get(), 5, ModItems.EURO_50.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_50.get(), 2, ModItems.EURO_100.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 2, ModItems.EURO_200.get());
+        registerMoneyRecipe(consumer, ModItems.EURO_100.get(), 5, ModItems.EURO_500.get());
     }
 
     private void registerMoneyRecipe(Consumer<IFinishedRecipe> consumer, Item result, int count, Item... ingredients) {
@@ -127,7 +168,7 @@ public class ModRecipeProvider extends RecipeProvider {
             int cents = ((MoneyItem) ingredient).getValue();
             String value = cents < 100 ? Integer.toString(cents) : Integer.toString(cents / 100);
             builder.addIngredient(ingredient, amount)
-                .addCriterion(value + (cents < 100 ? "c" : "e"), hasItem(ingredient));
+                .addCriterion(Objects.requireNonNull(ingredient.getRegistryName()).getPath(), hasItem(ingredient));
             name.add(amount > 1 ? amount + "x" + value : value);
         });
         builder.build(consumer, new ResourceLocation(MoneyMod.MOD_ID, name.toString()));

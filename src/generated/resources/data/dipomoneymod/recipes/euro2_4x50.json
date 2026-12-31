@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "dipomoneymod:euro2",
+  "ingredients": [
+    {
+      "item": "dipomoneymod:cent50"
+    },
+    {
+      "item": "dipomoneymod:cent50"
+    },
+    {
+      "item": "dipomoneymod:cent50"
+    },
+    {
+      "item": "dipomoneymod:cent50"
+    }
+  ],
+  "result": {
+    "item": "dipomoneymod:euro2"
+  }
+}
