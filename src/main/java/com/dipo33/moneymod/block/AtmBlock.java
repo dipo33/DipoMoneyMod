@@ -5,8 +5,10 @@ import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.HorizontalBlock;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.item.ItemStack;
 import net.minecraft.state.StateContainer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Direction;
@@ -35,6 +37,13 @@ public class AtmBlock extends HorizontalBlock {
     @Override
     public TileEntity createTileEntity(BlockState state, IBlockReader world) {
         return ModTileEntityTypes.ATM.get().create();
+    }
+
+    @Override
+    public void onBlockPlacedBy(World worldIn, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        final TileEntity tileEntity = worldIn.getTileEntity(pos);
+        if (stack.hasDisplayName() && tileEntity instanceof AtmTileEntity)
+            ((AtmTileEntity) tileEntity).setCustomName(stack.getDisplayName());
     }
 
     @Override

@@ -1,21 +1,17 @@
 package com.dipo33.moneymod.tileentity;
 
-import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.util.MoneyUtils;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.container.Container;
-import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Direction;
-import net.minecraft.util.Hand;
+import net.minecraft.util.INameable;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
@@ -25,15 +21,23 @@ import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import javax.annotation.Nullable;
 
-public class AtmTileEntity extends TileEntity implements INamedContainerProvider {
+public class AtmTileEntity extends TileEntity implements INameable {
 
-    public Hand hand;
+    public static final int INPUT_SLOTS = 18;
+    public static final int OUTPUT_SLOTS = 18;
+    public static final int INV_SIZE = INPUT_SLOTS + OUTPUT_SLOTS;
+
+    private static final String INVENTORY_KEY = "Inventory";
+    private static final String CUSTOM_NAME_KEY = "CustomName";
+
     private boolean isAvailable = true;
+    @Nullable
+    private ITextComponent customName;
 
-    public final ItemStackHandler inventory = new ItemStackHandler(36) {
+    public final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
         public boolean isItemValid(final int slot, final ItemStack stack) {
-            if (slot >= 0 && slot < 18)
+            if (slot >= 0 && slot < INPUT_SLOTS)
                 return MoneyUtils.hasMonetaryValue(stack);
             else
                 return false;
@@ -47,13 +51,13 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     };
 
     private final LazyOptional<IItemHandler> inventoryCapability = LazyOptional.of(() -> inventory);
-    private final LazyOptional<IItemHandler> inputCapability = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 18) {
+    private final LazyOptional<IItemHandler> inputCapability = LazyOptional.of(() -> new RangedWrapper(inventory, 0, INPUT_SLOTS) {
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             return ItemStack.EMPTY;
         }
     });
-    private final LazyOptional<IItemHandler> outputCapability = LazyOptional.of(() -> new RangedWrapper(inventory, 18, 36) {
+    private final LazyOptional<IItemHandler> outputCapability = LazyOptional.of(() -> new RangedWrapper(inventory, INPUT_SLOTS, INV_SIZE) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             return stack;
@@ -67,12 +71,16 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     @Override
     public void read(CompoundNBT compound) {
         super.read(compound);
-        inventory.deserializeNBT(compound.getCompound("Inventory"));
+        inventory.deserializeNBT(compound.getCompound(INVENTORY_KEY));
+        if (compound.contains(CUSTOM_NAME_KEY, Constants.NBT.TAG_STRING))
+            customName = ITextComponent.Serializer.fromJson(compound.getString(CUSTOM_NAME_KEY));
     }
 
     @Override
     public CompoundNBT write(CompoundNBT compound) {
-        compound.put("Inventory", inventory.serializeNBT());
+        compound.put(INVENTORY_KEY, inventory.serializeNBT());
+        if (customName != null)
+            compound.putString(CUSTOM_NAME_KEY, ITextComponent.Serializer.toJson(customName));
         return super.write(compound);
     }
 
@@ -94,20 +102,32 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     }
 
     @Override
-    public ITextComponent getDisplayName() {
-        return new TranslationTextComponent(ModBlocks.ATM_BLOCK.get().getTranslationKey());
+    public ITextComponent getName() {
+        return customName != null ? customName : new TranslationTextComponent(ModBlocks.ATM_BLOCK.get().getTranslationKey());
     }
 
     @Nullable
     @Override
-    public Container createMenu(int windowId, PlayerInventory playerInventory, PlayerEntity playerEntity) {
-        lockAtm();
-        return new AtmContainer(windowId, playerInventory, this);
+    public ITextComponent getCustomName() {
+        return customName;
+    }
+
+    public void setCustomName(ITextComponent customName) {
+        this.customName = customName;
+        markDirty();
+    }
+
+    public int getDepositValue() {
+        int value = 0;
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            value += MoneyUtils.getValueInCents(inventory.getStackInSlot(i));
+        }
+        return value;
     }
 
     public int deposit() {
         int value = 0;
-        for (int i = 0; i < 18; i++) {
+        for (int i = 0; i < INPUT_SLOTS; i++) {
             ItemStack stack = inventory.getStackInSlot(i);
             if (!MoneyUtils.hasMonetaryValue(stack))
                 continue;
@@ -121,7 +141,7 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
     public int withdraw(int value) {
         int leftover = 0;
         for (ItemStack stack : MoneyUtils.getStacksForValue(value)) {
-            for (int i = 18; i < 36 && !stack.isEmpty(); i++) {
+            for (int i = INPUT_SLOTS; i < INV_SIZE && !stack.isEmpty(); i++) {
                 stack = insertItemForce(i, stack, false);
             }
             leftover += MoneyUtils.getValueInCents(stack);
@@ -133,8 +153,8 @@ public class AtmTileEntity extends TileEntity implements INamedContainerProvider
         if (stack.isEmpty())
             return ItemStack.EMPTY;
 
-        if (slot < 0 || slot >= 36)
-            throw new RuntimeException("Slot " + slot + " not in valid range - [0,36)");
+        if (slot < 0 || slot >= INV_SIZE)
+            throw new RuntimeException("Slot " + slot + " not in valid range - [0," + INV_SIZE + ")");
 
         ItemStack existing = inventory.getStackInSlot(slot);
 

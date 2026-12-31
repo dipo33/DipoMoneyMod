@@ -1,11 +1,12 @@
 package com.dipo33.moneymod.container;
 
+import com.dipo33.moneymod.atm.AtmSession;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModContainerTypes;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.container.ClickType;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.inventory.container.Container;
 import net.minecraft.inventory.container.Slot;
 import net.minecraft.item.ItemStack;
@@ -15,39 +16,55 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.IWorldPosCallable;
 import net.minecraftforge.items.SlotItemHandler;
 
+import javax.annotation.Nullable;
 import java.util.Objects;
 
-public class AtmContainer extends Container {
+public class AtmContainer extends HeldItemContainer {
 
-    public final AtmTileEntity tileEntity;
+    private static final int SLOTS_LEFT = 42;
+    private static final int INPUT_TOP = 40;
+    private static final int OUTPUT_TOP = 90;
+    private static final int INVENTORY_TOP = 140;
+
+    private final AtmTileEntity tileEntity;
     private final IWorldPosCallable canInteractWithCallable;
+    /**
+     * Only exists on the server.
+     */
+    @Nullable
+    private final AtmSession session;
 
     public AtmContainer(final int windowId, final PlayerInventory playerInventory, final PacketBuffer data) {
-        this(windowId, playerInventory, getTileEntity(playerInventory, data));
+        this(windowId, playerInventory, getTileEntity(playerInventory, data), data.readEnumValue(Hand.class));
     }
 
-    public AtmContainer(final int windowId, final PlayerInventory playerInventory, final AtmTileEntity tileEntity) {
-        super(ModContainerTypes.ATM.get(), windowId);
+    public AtmContainer(final int windowId, final PlayerInventory playerInventory, final AtmTileEntity tileEntity, final Hand hand) {
+        super(ModContainerTypes.ATM.get(), windowId, playerInventory, hand);
         this.tileEntity = tileEntity;
         this.canInteractWithCallable = IWorldPosCallable.of(Objects.requireNonNull(tileEntity.getWorld()), tileEntity.getPos());
 
-        for (int i = 0; i < 2; i++) {
-            for (int j = 0; j < 2; j++) {
-                for (int k = 0; k < 9; k++) {
-                    this.addSlot(new SlotItemHandler(tileEntity.inventory, i * 18 + j * 9 + k, k * 18 + 42, i * 50 + j * 18 + 40));
-                }
-            }
+        if (playerInventory.player instanceof ServerPlayerEntity) {
+            tileEntity.lockAtm();
+            this.session = new AtmSession((ServerPlayerEntity) playerInventory.player, this.heldStack, tileEntity);
+        } else {
+            this.session = null;
         }
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 9; j++) {
-                this.addSlot(new Slot(playerInventory, i * 9 + j + 9, j * 18 + 42, i * 18 + 140));
-            }
-        }
+        addAtmSlots(0, AtmTileEntity.INPUT_SLOTS, INPUT_TOP);
+        addAtmSlots(AtmTileEntity.INPUT_SLOTS, AtmTileEntity.OUTPUT_SLOTS, OUTPUT_TOP);
+        addPlayerSlots(playerInventory, SLOTS_LEFT, INVENTORY_TOP);
+    }
 
-        for (int i = 0; i < 9; i++) {
-            this.addSlot(new Slot(playerInventory, i, i * 18 + 42, 198));
+    private void addAtmSlots(int firstIndex, int count, int top) {
+        for (int i = 0; i < count; i++) {
+            this.addSlot(new SlotItemHandler(tileEntity.inventory, firstIndex + i,
+                SLOTS_LEFT + i % COLUMNS * SLOT_SIZE, top + i / COLUMNS * SLOT_SIZE));
         }
+    }
+
+    @Nullable
+    public AtmSession getSession() {
+        return session;
     }
 
     private static AtmTileEntity getTileEntity(final PlayerInventory playerInventory, final PacketBuffer data) {
@@ -55,7 +72,6 @@ public class AtmContainer extends Container {
         Objects.requireNonNull(data, "Data is null");
         final TileEntity tileAtPos = playerInventory.player.world.getTileEntity(data.readBlockPos());
         if (tileAtPos instanceof AtmTileEntity) {
-            ((AtmTileEntity) tileAtPos).hand = data.readEnumValue(Hand.class);
             return (AtmTileEntity) tileAtPos;
         }
         throw new IllegalStateException("Tile entity is not correct - " + tileAtPos);
@@ -101,20 +117,13 @@ public class AtmContainer extends Container {
 
     @Override
     public boolean canInteractWith(PlayerEntity playerIn) {
-        return isWithinUsableDistance(canInteractWithCallable, playerIn, ModBlocks.ATM_BLOCK.get());
-    }
-
-    @Override
-    public ItemStack slotClick(int slotId, int dragType, ClickType clickTypeIn, PlayerEntity player) {
-        if (slotId > 0 && getSlot(slotId).getStack() == player.getHeldItem(tileEntity.hand)) {
-            return ItemStack.EMPTY;
-        }
-        return super.slotClick(slotId, dragType, clickTypeIn, player);
+        return super.canInteractWith(playerIn) && isWithinUsableDistance(canInteractWithCallable, playerIn, ModBlocks.ATM_BLOCK.get());
     }
 
     @Override
     public void onContainerClosed(PlayerEntity playerIn) {
-        this.tileEntity.freeAtm();
+        if (this.session != null)
+            this.tileEntity.freeAtm();
         super.onContainerClosed(playerIn);
     }
 }

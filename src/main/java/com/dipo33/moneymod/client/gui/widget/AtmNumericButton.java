@@ -1,13 +1,10 @@
 package com.dipo33.moneymod.client.gui.widget;
 
-import net.minecraft.client.gui.widget.button.Button;
-
 public class AtmNumericButton extends AtmButton {
-
     public int value;
 
-    public AtmNumericButton(int widthIn, int heightIn, int width, int height, int value, Button.IPressable onPress) {
-        super(widthIn, heightIn, width, height, Integer.toString(value), 0, onPress);
+    public AtmNumericButton(int x, int y, int value, IPressable onPress) {
+        super(x, y, Integer.toString(value), Style.PLAIN, onPress);
         this.value = value;
     }
 }

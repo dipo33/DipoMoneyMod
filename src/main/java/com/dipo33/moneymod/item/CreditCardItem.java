@@ -1,16 +1,19 @@
 package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
+import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUseContext;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Hand;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.fml.network.NetworkHooks;
 
@@ -41,10 +44,13 @@ public class CreditCardItem extends Item {
                 context.getPlayer().sendMessage(new TranslationTextComponent(ContainerHelper.getUnlocalizedText("atm_not_available")));
                 return ActionResultType.SUCCESS;
             }
-            atmTileEntity.hand = context.getHand();
-            NetworkHooks.openGui((ServerPlayerEntity) Objects.requireNonNull(context.getPlayer()), atmTileEntity, packet -> {
+            final Hand hand = context.getHand();
+            NetworkHooks.openGui((ServerPlayerEntity) Objects.requireNonNull(context.getPlayer()), new SimpleNamedContainerProvider(
+                    (windowId, playerInventory, player) -> new AtmContainer(windowId, playerInventory, atmTileEntity, hand),
+                    atmTileEntity.getDisplayName()
+                ), packet -> {
                     packet.writeBlockPos(context.getPos());
-                    packet.writeByte(context.getHand().ordinal());
+                    packet.writeEnumValue(hand);
                 }
             );
         }

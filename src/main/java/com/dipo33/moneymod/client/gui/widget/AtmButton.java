@@ -13,28 +13,21 @@ public class AtmButton extends Button {
 
     private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(MoneyMod.MOD_ID,
         "textures/gui/container/atm.png");
+    private static final int HEIGHT = 16;
+    private static final int TEXTURE_Y = 225;
+    /*
+     * Order of the looks in the texture.
+     */
+    private static final int PRESSED = 0;
+    private static final int IDLE = 1;
+    private static final int HOVERED = 2;
 
-    private final int offset;
+    private final int textureX;
     private boolean isClicked = false;
 
-    public AtmButton(int widthIn, int heightIn, int width, int height, String text, int buttonType, Button.IPressable onPress) {
-        super(widthIn, heightIn, width, height, text, onPress);
-        this.offset = getButtonOffset(buttonType);
-    }
-
-    private static int getButtonOffset(int buttonType) {
-        switch (buttonType) {
-            case 0:
-                return 0;
-            case 1:
-                return 48;
-            case 2:
-                return 96;
-            case 3:
-                return 165;
-        }
-
-        return 0;
+    public AtmButton(int x, int y, String text, Style style, Button.IPressable onPress) {
+        super(x, y, style.width, HEIGHT, text, onPress);
+        this.textureX = style.textureX;
     }
 
     @Override
@@ -48,7 +41,7 @@ public class AtmButton extends Button {
         RenderSystem.defaultBlendFunc();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
 
-        this.blit(this.x, this.y, this.width * getState() + this.offset, 225, this.width, this.height);
+        this.blit(this.x, this.y, this.textureX + this.width * getState(), TEXTURE_Y, this.width, this.height);
         this.renderBg(minecraft, p_renderButton_1_, p_renderButton_2_);
         int j = getFGColor();
         this.drawCenteredString(fontrenderer, this.getMessage(), this.x + this.width / 2, this.y + (this.height - 8) / 2, j | MathHelper.ceil(this.alpha * 255.0F) << 24);
@@ -68,11 +61,23 @@ public class AtmButton extends Button {
 
     private int getState() {
         if (isHovered())
-            if (isClicked)
-                return 0;
-            else
-                return 2;
+            return isClicked ? PRESSED : HOVERED;
         isClicked = false;
-        return 1;
+        return IDLE;
+    }
+
+    public enum Style {
+        PLAIN(0, 16),
+        CLEAR(48, 16),
+        CONFIRM(96, 23),
+        BACK(165, 23);
+
+        private final int textureX;
+        private final int width;
+
+        Style(int textureX, int width) {
+            this.textureX = textureX;
+            this.width = width;
+        }
     }
 }
