@@ -8,12 +8,16 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import org.apache.commons.lang3.tuple.Pair;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.util.HashMap;
 import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class MoneyConfig {
+
+    private static final Logger LOGGER = LogManager.getLogger();
 
     public static final CommonConfig COMMON;
     public static final ForgeConfigSpec COMMON_SPEC;
@@ -121,15 +125,24 @@ public class MoneyConfig {
         goldValue = COMMON.goldValue.get();
 
         COMMON.ENTITIES.forEach((k, v) ->
-            ENTITIES.put(k, new Tuple<>(v.getA().get(), v.getB().get()))
+            ENTITIES.put(k, bakeDrop(String.valueOf(k.getRegistryName()), v))
         );
 
         COMMON.SLIMES.forEach((k, v) -> {
             final Map<Integer, Tuple<Integer, Integer>> slimes = SLIMES.get(k);
             v.forEach((kk, vv) ->
-                slimes.put(kk, new Tuple<>(vv.getA().get(), vv.getB().get()))
+                slimes.put(kk, bakeDrop(k.getRegistryName() + " of size " + kk, vv))
             );
         });
+    }
+
+    private static Tuple<Integer, Integer> bakeDrop(String mob, Tuple<ForgeConfigSpec.IntValue, ForgeConfigSpec.IntValue> drop) {
+        final int min = drop.getA().get();
+        final int max = drop.getB().get();
+        if (min > max)
+            LOGGER.warn("{}: minimum drop ({}) is higher than maximum drop ({}), every drop will be {} cents", mob, min, max, min);
+
+        return new Tuple<>(min, max);
     }
 
     @SubscribeEvent
