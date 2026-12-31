@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.event;
 
+import com.dipo33.moneymod.config.DropRange;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.dipo33.moneymod.init.ModItems;
@@ -11,20 +12,9 @@ import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
-import net.minecraft.entity.boss.EntityDragon;
-import net.minecraft.entity.boss.EntityWither;
-import net.minecraft.entity.monster.EntityBlaze;
-import net.minecraft.entity.monster.EntityCaveSpider;
-import net.minecraft.entity.monster.EntityCreeper;
-import net.minecraft.entity.monster.EntityEnderman;
-import net.minecraft.entity.monster.EntityGhast;
-import net.minecraft.entity.monster.EntityMagmaCube;
-import net.minecraft.entity.monster.EntityPigZombie;
-import net.minecraft.entity.monster.EntitySilverfish;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySlime;
-import net.minecraft.entity.monster.EntitySpider;
-import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -32,6 +22,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.world.WorldEvent;
+
+import java.util.Map;
+import java.util.Objects;
+import javax.annotation.Nullable;
 
 public class EventHandler {
 
@@ -56,59 +50,44 @@ public class EventHandler {
     public void onEntityDropEvent(LivingDropsEvent event) {
         if (!MoneyConfig.shouldMobsDropMoney || !event.entity.worldObj.getGameRules().getGameRuleBooleanValue("doMobLoot"))
             return;
-        if (event.entity instanceof EntityPigZombie) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
-        } else if (event.entity instanceof EntityZombie) {
-            if (!((EntityZombie) event.entity).isVillager()) {
-                MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieDropMin, MoneyConfig.zombieDropMax);
-            } else {
-                MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieVillagerDropMin, MoneyConfig.zombieVillagerDropMax);
-            }
-        } else if (event.entity instanceof EntitySkeleton) {
-            if (((EntitySkeleton) event.entity).getSkeletonType() == 0) {
-                MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.skeletonDropMin, MoneyConfig.skeletonDropMax);
-            } else if (((EntitySkeleton) event.entity).getSkeletonType() == 1) {
-                MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witherSkeletonDropMin, MoneyConfig.witherSkeletonDropMax);
-            }
-        } else if (event.entity instanceof EntityCaveSpider) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
-        } else if (event.entity instanceof EntitySpider) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.spiderDropMin, MoneyConfig.spiderDropMax);
-        } else if (event.entity instanceof EntityCreeper) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.creeperDropMin, MoneyConfig.creeperDropMax);
-        } else if (event.entity instanceof EntitySilverfish) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.silverfishDropMin, MoneyConfig.silverfishDropMax);
-        } else if (event.entity instanceof EntitySlime) {
-            if (event.entity instanceof EntityMagmaCube) {
-                if (((EntityMagmaCube) event.entity).getSlimeSize() >= 4) {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeLDropMin, MoneyConfig.magmaCubeLDropMax);
-                } else if (((EntityMagmaCube) event.entity).getSlimeSize() >= 2) {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeMDropMin, MoneyConfig.magmaCubeMDropMax);
-                } else {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeSDropMin, MoneyConfig.magmaCubeSDropMax);
-                }
-            } else {
-                if (((EntitySlime) event.entity).getSlimeSize() >= 4) {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeLDropMin, MoneyConfig.slimeLDropMax);
-                } else if (((EntitySlime) event.entity).getSlimeSize() >= 2) {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeMDropMin, MoneyConfig.slimeMDropMax);
-                } else {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeSDropMin, MoneyConfig.slimeSDropMax);
-                }
-            }
-        } else if (event.entity instanceof EntityGhast) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.ghastDropMin, MoneyConfig.ghastDropMax);
-        } else if (event.entity instanceof EntityBlaze) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.blazeDropMin, MoneyConfig.blazeDropMax);
-        } else if (event.entity instanceof EntityEnderman) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.endermanDropMin, MoneyConfig.endermanDropMax);
-        } else if (event.entity instanceof EntityWitch) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witchDropMin, MoneyConfig.witchDropMax);
-        } else if (event.entity instanceof EntityWither) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witherDropMin, MoneyConfig.witherDropMax);
-        } else if (event.entity instanceof EntityDragon) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.enderDragonDropMin, MoneyConfig.enderDragonDropMax);
+
+        final Entity entity = event.entity;
+        final DropRange drop;
+        if (entity instanceof EntitySlime) {
+            // Other sizes use the values of the nearest smaller configured one
+            final int slimeSize = ((EntitySlime) entity).getSlimeSize();
+            final int size = slimeSize >= 4 ? 4 : slimeSize >= 2 ? 2 : 1;
+            drop = Objects.requireNonNull(findByClass(MoneyConfig.SLIMES, entity)).get(size);
+        } else {
+            drop = getDrop(entity);
         }
+
+        if (drop != null)
+            MoneyUtils.addRandomMoneyDrop(event, drop.min, drop.max);
+    }
+
+    @Nullable
+    private static DropRange getDrop(Entity entity) {
+        // Zombie villagers and wither skeletons don't have their own classes in this version
+        if (entity instanceof EntityZombie && ((EntityZombie) entity).isVillager())
+            return MoneyConfig.zombieVillagerDrop;
+        if (entity instanceof EntitySkeleton && ((EntitySkeleton) entity).getSkeletonType() == 1)
+            return MoneyConfig.witherSkeletonDrop;
+
+        return findByClass(MoneyConfig.ENTITIES, entity);
+    }
+
+    /**
+     * Returns the value of the entity's class or of its closest superclass, so subclasses from other mods are covered.
+     */
+    @Nullable
+    private static <T> T findByClass(Map<Class<? extends Entity>, T> values, Entity entity) {
+        for (Class<?> type = entity.getClass(); type != null; type = type.getSuperclass()) {
+            final T value = values.get(type);
+            if (value != null)
+                return value;
+        }
+        return null;
     }
 
     @SubscribeEvent
