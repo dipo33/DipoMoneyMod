@@ -13,6 +13,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Tuple;
+import net.minecraft.world.GameRules;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -48,7 +49,7 @@ public class EventHandler {
 
     @SubscribeEvent
     public static void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.doMobsDropMoney)
+        if (!MoneyConfig.doMobsDropMoney || !event.getEntity().world.getGameRules().getBoolean(GameRules.DO_MOB_LOOT))
             return;
         if (MoneyConfig.ENTITIES.containsKey(event.getEntity().getType())) {
             Tuple<Integer, Integer> values = MoneyConfig.ENTITIES.get(event.getEntity().getType());
