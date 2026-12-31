@@ -10,6 +10,8 @@ import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.monster.IMob;
+import net.minecraft.entity.passive.EntityOcelot;
+import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
@@ -67,11 +69,22 @@ public class EventHandler {
             final int size = slimeSize >= 4 ? 4 : slimeSize >= 2 ? 2 : 1;
             drop = Objects.requireNonNull(findByClass(MoneyConfig.SLIMES, entity)).get(size);
         } else {
-            drop = findByClass(MoneyConfig.ENTITIES, entity);
+            drop = getDrop(entity);
         }
 
         if (drop != null)
             MoneyUtils.addRandomMoneyDrop(event, drop.min, drop.max);
+    }
+
+    @Nullable
+    private static DropRange getDrop(Entity entity) {
+        // Dogs and cats don't have their own classes in this version
+        if (entity instanceof EntityWolf && ((EntityWolf) entity).isTamed())
+            return MoneyConfig.dogDrop;
+        if (entity instanceof EntityOcelot && ((EntityOcelot) entity).isTamed())
+            return MoneyConfig.catDrop;
+
+        return findByClass(MoneyConfig.ENTITIES, entity);
     }
 
     /**
