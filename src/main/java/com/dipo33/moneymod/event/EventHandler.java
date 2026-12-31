@@ -72,7 +72,7 @@ public class EventHandler {
 
     @SubscribeEvent(priority = EventPriority.NORMAL, receiveCanceled = true)
     public static void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.shouldMobsDropMoney)
+        if (!MoneyConfig.shouldMobsDropMoney || !event.getEntity().getEntityWorld().getGameRules().getBoolean("doMobLoot"))
             return;
 
         if (event.getEntity() instanceof EntityPigZombie) {
