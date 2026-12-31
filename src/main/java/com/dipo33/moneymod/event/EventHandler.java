@@ -55,7 +55,9 @@ public class EventHandler {
             MoneyUtils.addRandomMoneyDrop(event, values.getA(), values.getB());
         } else if (event.getEntity() instanceof SlimeEntity && MoneyConfig.SLIMES.containsKey(event.getEntity().getType())) {
             final SlimeEntity slime = (SlimeEntity) event.getEntity();
-            Tuple<Integer, Integer> values = MoneyConfig.SLIMES.get(event.getEntity().getType()).get(slime.getSlimeSize());
+            // Other sizes use the values of the nearest smaller configured one
+            final int size = slime.getSlimeSize() >= 4 ? 4 : slime.getSlimeSize() >= 2 ? 2 : 1;
+            Tuple<Integer, Integer> values = MoneyConfig.SLIMES.get(event.getEntity().getType()).get(size);
             MoneyUtils.addRandomMoneyDrop(event, values.getA(), values.getB());
         }
     }
