@@ -8,7 +8,6 @@ import com.dipo33.moneymod.init.ModVillagerProfessions;
 import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
-import net.minecraft.entity.merchant.villager.VillagerTrades;
 import net.minecraft.entity.monster.SlimeEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -23,8 +22,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.server.FMLServerStartingEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
-
-import java.util.List;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandler {
@@ -66,14 +63,9 @@ public class EventHandler {
     @SubscribeEvent
     public static void onVillagerAddTrades(VillagerTradesEvent event) {
         if (event.getType() == ModVillagerProfessions.EXCHANGER.get()) {
-            for (int i = 1; i < 6; i++) {
-                List<VillagerTrades.ITrade> trades = ModVillagerTrades.EXCHANGER_TRADES.get(i);
-                if (trades != null)
-                    event.getTrades().put(i, trades);
-            }
+            event.getTrades().putAll(ModVillagerTrades.EXCHANGER_TRADES);
         }
-    }/*
-     */
+    }
 
     @SubscribeEvent
     public static void onServerStarting(FMLServerStartingEvent event) {
