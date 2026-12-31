@@ -12,6 +12,7 @@ import net.minecraft.data.ShapedRecipeBuilder;
 import net.minecraft.data.ShapelessRecipeBuilder;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.LinkedHashMap;
@@ -118,9 +119,10 @@ public class ModRecipeProvider extends RecipeProvider {
             amounts.merge(ingredient, 1, Integer::sum);
         }
 
+        String resultName = Objects.requireNonNull(result.getRegistryName()).getPath();
         ShapelessRecipeBuilder builder = ShapelessRecipeBuilder.shapelessRecipe(result, count)
-            .setGroup(MoneyMod.MOD_ID);
-        StringJoiner name = new StringJoiner("_", Objects.requireNonNull(result.getRegistryName()).getPath() + "_", "");
+            .setGroup(MoneyMod.MOD_ID + ":" + resultName);
+        StringJoiner name = new StringJoiner("_", resultName + "_", "");
         amounts.forEach((ingredient, amount) -> {
             int cents = ((MoneyItem) ingredient).getValue();
             String value = cents < 100 ? Integer.toString(cents) : Integer.toString(cents / 100);
@@ -128,6 +130,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .addCriterion(value + (cents < 100 ? "c" : "e"), hasItem(ingredient));
             name.add(amount > 1 ? amount + "x" + value : value);
         });
-        builder.build(consumer, name.toString());
+        builder.build(consumer, new ResourceLocation(MoneyMod.MOD_ID, name.toString()));
     }
 }
