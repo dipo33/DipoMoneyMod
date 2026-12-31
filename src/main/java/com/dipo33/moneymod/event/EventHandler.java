@@ -80,20 +80,20 @@ public class EventHandler {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.silverfishDropMin, MoneyConfig.silverfishDropMax);
         } else if (event.entity instanceof EntitySlime) {
             if (event.entity instanceof EntityMagmaCube) {
-                if (((EntityMagmaCube) event.entity).getSlimeSize() == 1) {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeSDropMin, MoneyConfig.magmaCubeSDropMax);
-                } else if (((EntityMagmaCube) event.entity).getSlimeSize() == 4) {
+                if (((EntityMagmaCube) event.entity).getSlimeSize() >= 4) {
                     MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeLDropMin, MoneyConfig.magmaCubeLDropMax);
-                } else {
+                } else if (((EntityMagmaCube) event.entity).getSlimeSize() >= 2) {
                     MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeMDropMin, MoneyConfig.magmaCubeMDropMax);
+                } else {
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.magmaCubeSDropMin, MoneyConfig.magmaCubeSDropMax);
                 }
             } else {
-                if (((EntitySlime) event.entity).getSlimeSize() == 1) {
-                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeSDropMin, MoneyConfig.slimeSDropMax);
-                } else if (((EntitySlime) event.entity).getSlimeSize() == 4) {
+                if (((EntitySlime) event.entity).getSlimeSize() >= 4) {
                     MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeLDropMin, MoneyConfig.slimeLDropMax);
-                } else {
+                } else if (((EntitySlime) event.entity).getSlimeSize() >= 2) {
                     MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeMDropMin, MoneyConfig.slimeMDropMax);
+                } else {
+                    MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeSDropMin, MoneyConfig.slimeSDropMax);
                 }
             }
         } else if (event.entity instanceof EntityGhast) {
