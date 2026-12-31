@@ -5,6 +5,8 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
 public class MoneyConfig {
 
+    private static final String VILLAGER_CATEGORY = "villager exchanger";
+
     public static boolean shouldMobsDropMoney;
     public static boolean allowVillager;
 
@@ -81,10 +83,11 @@ public class MoneyConfig {
         Configuration config = new Configuration(event.getSuggestedConfigurationFile());
         config.load();
 
-        allowVillager = config.getBoolean("allowVillager", Configuration.CATEGORY_GENERAL, true, "Allow custom villager to exchange emeralds and gold for money");
-        emeraldValue = config.getInt("emeraldValue", Configuration.CATEGORY_GENERAL, 500, 1, 50000,
-            "Value of emerald in cents when trading with villager");
-        goldValue = config.getInt("goldValue", Configuration.CATEGORY_GENERAL, 100, 1, 50000, "Value of gold ingot in cents when trading with villager");
+        migrateConfiguration(config);
+
+        allowVillager = config.getBoolean("allowVillager", VILLAGER_CATEGORY, true, "Allow new villagers to become exchangers");
+        emeraldValue = config.getInt("emeraldValue", VILLAGER_CATEGORY, 500, 1, 3200000, "Value of one emerald in cents when trading with the exchanger");
+        goldValue = config.getInt("goldValue", VILLAGER_CATEGORY, 100, 1, 3200000, "Value of one gold ingot in cents when trading with the exchanger");
 
         shouldMobsDropMoney = config.getBoolean("shouldMobsDropMoney", "Mobs", true, "Allow mobs to drop money when killed");
         zombieDropMin = config.getInt("zombieDropMin", "Mobs.Zombie", 1, 0, 500000, "Minimum amount of money dropped by zombie (value is in cents)");
@@ -213,5 +216,11 @@ public class MoneyConfig {
             "Maximum amount of money dropped by ender dragon (value is in cents)");
 
         config.save();
+    }
+
+    private static void migrateConfiguration(Configuration config) {
+        config.moveProperty(Configuration.CATEGORY_GENERAL, "allowVillager", VILLAGER_CATEGORY);
+        config.moveProperty(Configuration.CATEGORY_GENERAL, "emeraldValue", VILLAGER_CATEGORY);
+        config.moveProperty(Configuration.CATEGORY_GENERAL, "goldValue", VILLAGER_CATEGORY);
     }
 }
