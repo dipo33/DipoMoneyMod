@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "dipomoneymod:euro50_2x20_10"
+    ]
+  },
+  "criteria": {
+    "euro20": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "dipomoneymod:euro20"
+          }
+        ]
+      }
+    },
+    "euro10": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "dipomoneymod:euro10"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "dipomoneymod:euro50_2x20_10"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "euro20",
+      "euro10",
+      "has_the_recipe"
+    ]
+  ]
+}

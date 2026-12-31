@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "group": "dipomoneymod:euro500",
   "ingredients": [
     {
       "item": "dipomoneymod:euro100"
