@@ -59,24 +59,15 @@ public class EventHandler {
         if (event.entityLiving.isChild() && !(event.entity instanceof IMob))
             return;
 
-        final Entity entity = event.entity;
-        final DropRange drop;
-        if (entity instanceof EntitySlime) {
-            // Other sizes use the values of the nearest smaller configured one
-            final int slimeSize = ((EntitySlime) entity).getSlimeSize();
-            final int size = slimeSize >= 4 ? 4 : slimeSize >= 2 ? 2 : 1;
-            drop = Objects.requireNonNull(findByClass(MoneyConfig.SLIMES, entity)).get(size);
-        } else {
-            drop = getDrop(entity);
-        }
-
+        final DropRange drop = getDrop(event.entity);
         if (drop != null)
             MoneyUtils.addRandomMoneyDrop(event, drop.min, drop.max);
     }
 
     @Nullable
     private static DropRange getDrop(Entity entity) {
-        // Zombie villagers, wither skeletons, the horse variants, dogs and cats don't have their own classes in this version
+        if (entity instanceof EntitySlime)
+            return getSlimeDrop((EntitySlime) entity);
         if (entity instanceof EntityZombie && ((EntityZombie) entity).isVillager())
             return MoneyConfig.zombieVillagerDrop;
         if (entity instanceof EntitySkeleton && ((EntitySkeleton) entity).getSkeletonType() == 1)
@@ -85,20 +76,34 @@ public class EventHandler {
             return MoneyConfig.dogDrop;
         if (entity instanceof EntityOcelot && ((EntityOcelot) entity).isTamed())
             return MoneyConfig.catDrop;
-        if (entity instanceof EntityHorse) {
-            switch (((EntityHorse) entity).getHorseType()) {
-                case 1:
-                    return MoneyConfig.donkeyDrop;
-                case 2:
-                    return MoneyConfig.muleDrop;
-                case 3:
-                    return MoneyConfig.zombieHorseDrop;
-                case 4:
-                    return MoneyConfig.skeletonHorseDrop;
-            }
-        }
+        if (entity instanceof EntityHorse)
+            return getHorseDrop((EntityHorse) entity);
 
         return findByClass(MoneyConfig.ENTITIES, entity);
+    }
+
+    @Nullable
+    private static DropRange getSlimeDrop(EntitySlime slime) {
+        final Map<Integer, DropRange> sizes = Objects.requireNonNull(findByClass(MoneyConfig.SLIMES, slime));
+        // Other sizes use the values of the nearest smaller configured one
+        final int size = slime.getSlimeSize();
+        return sizes.get(size >= 4 ? 4 : size >= 2 ? 2 : 1);
+    }
+
+    @Nullable
+    private static DropRange getHorseDrop(EntityHorse horse) {
+        switch (horse.getHorseType()) {
+            case 1:
+                return MoneyConfig.donkeyDrop;
+            case 2:
+                return MoneyConfig.muleDrop;
+            case 3:
+                return MoneyConfig.zombieHorseDrop;
+            case 4:
+                return MoneyConfig.skeletonHorseDrop;
+            default:
+                return findByClass(MoneyConfig.ENTITIES, horse);
+        }
     }
 
     /**
