@@ -56,7 +56,9 @@ public class EventHandler {
     public void onEntityDropEvent(LivingDropsEvent event) {
         if (!MoneyConfig.shouldMobsDropMoney)
             return;
-        if (event.entity instanceof EntityZombie) {
+        if (event.entity instanceof EntityPigZombie) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
+        } else if (event.entity instanceof EntityZombie) {
             if (!((EntityZombie) event.entity).isVillager()) {
                 MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieDropMin, MoneyConfig.zombieDropMax);
             } else {
@@ -68,6 +70,8 @@ public class EventHandler {
             } else if (((EntitySkeleton) event.entity).getSkeletonType() == 1) {
                 MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witherSkeletonDropMin, MoneyConfig.witherSkeletonDropMax);
             }
+        } else if (event.entity instanceof EntityCaveSpider) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
         } else if (event.entity instanceof EntitySpider) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.spiderDropMin, MoneyConfig.spiderDropMax);
         } else if (event.entity instanceof EntityCreeper) {
@@ -92,14 +96,10 @@ public class EventHandler {
                     MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeMDropMin, MoneyConfig.slimeMDropMax);
                 }
             }
-        } else if (event.entity instanceof EntityCaveSpider) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
         } else if (event.entity instanceof EntityGhast) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.ghastDropMin, MoneyConfig.ghastDropMax);
         } else if (event.entity instanceof EntityBlaze) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.blazeDropMin, MoneyConfig.blazeDropMax);
-        } else if (event.entity instanceof EntityPigZombie) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
         } else if (event.entity instanceof EntityEnderman) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.endermanDropMin, MoneyConfig.endermanDropMax);
         } else if (event.entity instanceof EntityWitch) {
