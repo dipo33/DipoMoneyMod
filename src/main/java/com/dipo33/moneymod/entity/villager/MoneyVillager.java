@@ -23,23 +23,31 @@ public class MoneyVillager {
     public static VillagerCareer exchangerCareer;
 
     public static void associateCareersAndTrades() {
-        exchangerCareer = (new VillagerCareer(exchanger, "exchanger")).addTrade(1, new TradeEmeraldsForMoney());
+        final ItemStack goldMoney = MoneyUtils.getStackForValue(MoneyConfig.goldValue);
+        final ItemStack emeraldMoney = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
+
+        exchangerCareer = new VillagerCareer(exchanger, "exchanger")
+            .addTrade(1,
+                new ExchangeTrade(new ItemStack(Items.GOLD_INGOT), goldMoney),
+                new ExchangeTrade(goldMoney, new ItemStack(Items.GOLD_INGOT)))
+            .addTrade(2,
+                new ExchangeTrade(new ItemStack(Items.EMERALD), emeraldMoney),
+                new ExchangeTrade(emeraldMoney, new ItemStack(Items.EMERALD)));
     }
 
-    public static class TradeEmeraldsForMoney implements ITradeList {
+    public static class ExchangeTrade implements ITradeList {
 
-        public ItemStack stack;
+        private final ItemStack price;
+        private final ItemStack result;
 
-        public TradeEmeraldsForMoney() {
-            stack = MoneyUtils.getStackForValue(MoneyConfig.emeraldValue);
+        public ExchangeTrade(ItemStack price, ItemStack result) {
+            this.price = price;
+            this.result = result;
         }
 
         @Override
         public void addMerchantRecipe(IMerchant merchant, MerchantRecipeList recipeList, Random random) {
-            int actualPrice = 1;
-
-            ItemStack stackToPay = new ItemStack(Items.EMERALD, actualPrice, 0);
-            recipeList.add(new MerchantRecipe(stackToPay, stack));
+            recipeList.add(new MerchantRecipe(price, result));
         }
     }
 }
