@@ -75,14 +75,20 @@ public class EventHandler {
         if (!MoneyConfig.shouldMobsDropMoney)
             return;
 
-        if (event.getEntity() instanceof EntityZombie) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieDropMin, MoneyConfig.zombieDropMax);
+        if (event.getEntity() instanceof EntityPigZombie) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
+        } else if (event.getEntity() instanceof EntityHusk) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.huskDropMin, MoneyConfig.huskDropMax);
         } else if (event.getEntity() instanceof EntityZombieVillager) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieVillagerDropMin, MoneyConfig.zombieVillagerDropMax);
+        } else if (event.getEntity() instanceof EntityZombie) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.zombieDropMin, MoneyConfig.zombieDropMax);
         } else if (event.getEntity() instanceof EntitySkeleton) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.skeletonDropMin, MoneyConfig.skeletonDropMax);
         } else if (event.getEntity() instanceof EntityWitherSkeleton) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.witherSkeletonDropMin, MoneyConfig.witherSkeletonDropMax);
+        } else if (event.getEntity() instanceof EntityCaveSpider) {
+            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
         } else if (event.getEntity() instanceof EntitySpider) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.spiderDropMin, MoneyConfig.spiderDropMax);
         } else if (event.getEntity() instanceof EntityCreeper) {
@@ -107,14 +113,10 @@ public class EventHandler {
                     MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.slimeMDropMin, MoneyConfig.slimeMDropMax);
                 }
             }
-        } else if (event.getEntity() instanceof EntityCaveSpider) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.caveSpiderDropMin, MoneyConfig.caveSpiderDropMax);
         } else if (event.getEntity() instanceof EntityGhast) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.ghastDropMin, MoneyConfig.ghastDropMax);
         } else if (event.getEntity() instanceof EntityBlaze) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.blazeDropMin, MoneyConfig.blazeDropMax);
-        } else if (event.getEntity() instanceof EntityPigZombie) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.pigZombieDropMin, MoneyConfig.pigZombieDropMax);
         } else if (event.getEntity() instanceof EntityEnderman) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.endermanDropMin, MoneyConfig.endermanDropMax);
         } else if (event.getEntity() instanceof EntityWitch) {
@@ -131,8 +133,6 @@ public class EventHandler {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.evokerDropMin, MoneyConfig.evokerDropMax);
         } else if (event.getEntity() instanceof EntityGuardian) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.guardianDropMin, MoneyConfig.guardianDropMax);
-        } else if (event.getEntity() instanceof EntityHusk) {
-            MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.huskDropMin, MoneyConfig.huskDropMax);
         } else if (event.getEntity() instanceof EntityPolarBear) {
             MoneyUtils.addRandomMoneyDrop(event, MoneyConfig.polarBearDropMin, MoneyConfig.polarBearDropMax);
         } else if (event.getEntity() instanceof EntityShulker) {
