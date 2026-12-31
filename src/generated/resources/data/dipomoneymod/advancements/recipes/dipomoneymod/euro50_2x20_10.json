@@ -6,7 +6,7 @@
     ]
   },
   "criteria": {
-    "20e": {
+    "euro20": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -16,7 +16,7 @@
         ]
       }
     },
-    "10e": {
+    "euro10": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -35,8 +35,8 @@
   },
   "requirements": [
     [
-      "20e",
-      "10e",
+      "euro20",
+      "euro10",
       "has_the_recipe"
     ]
   ]

@@ -6,7 +6,7 @@
     ]
   },
   "criteria": {
-    "20c": {
+    "cent20": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -16,7 +16,7 @@
         ]
       }
     },
-    "10c": {
+    "cent10": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
@@ -35,8 +35,8 @@
   },
   "requirements": [
     [
-      "20c",
-      "10c",
+      "cent20",
+      "cent10",
       "has_the_recipe"
     ]
   ]
