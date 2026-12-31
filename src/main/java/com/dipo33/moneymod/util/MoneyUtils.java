@@ -74,7 +74,8 @@ public class MoneyUtils {
     }
 
     public static void addRandomMoneyDrop(LivingDropsEvent event, int low, int high) {
-        int value = new Random().nextInt(high - low + 1) + low;
+        // The config allows a minimum above the maximum, the minimum wins then
+        int value = new Random().nextInt(Math.max(high - low, 0) + 1) + low;
         Entity entity = event.getEntity();
         for (ItemStack stack : getStacksForValue(value)) {
             event.getDrops().add(new EntityItem(entity.getEntityWorld(), entity.posX, entity.posY, entity.posZ, stack));
