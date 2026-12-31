@@ -3,9 +3,11 @@ package com.dipo33.moneymod.event;
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.config.DropRange;
 import com.dipo33.moneymod.config.MoneyConfig;
+import com.dipo33.moneymod.config.SlimeSize;
 import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.item.WalletItem;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.monster.EntitySlime;
@@ -51,7 +53,7 @@ public class EventHandler {
 
     @SubscribeEvent
     public static void onEntityDropEvent(LivingDropsEvent event) {
-        if (!MoneyConfig.doMobsDropMoney || !event.getEntity().world.getGameRules().getBoolean("doMobLoot"))
+        if (!MoneyConfig.doMobsDropMoney || !event.getEntity().world.getGameRules().getBoolean(VanillaConstants.DO_MOB_LOOT))
             return;
 
         // Like vanilla loot, baby animals drop nothing while baby monsters do
@@ -77,12 +79,10 @@ public class EventHandler {
 
     @Nullable
     private static DropRange getSlimeDrop(EntitySlime slime) {
-        final Map<Integer, DropRange> sizes = MoneyConfig.SLIMES.get(slime.getType());
+        final Map<SlimeSize, DropRange> sizes = MoneyConfig.SLIMES.get(slime.getType());
         if (sizes == null)
             return null;
 
-        // Other sizes use the values of the nearest smaller configured one
-        final int size = slime.getSlimeSize();
-        return sizes.get(size >= 4 ? 4 : size >= 2 ? 2 : 1);
+        return sizes.get(SlimeSize.fromSize(slime.getSlimeSize()));
     }
 }
