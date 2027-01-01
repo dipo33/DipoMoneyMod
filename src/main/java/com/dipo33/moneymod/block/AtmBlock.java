@@ -8,6 +8,9 @@ import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.util.NonNullList;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
@@ -61,6 +64,31 @@ public class AtmBlock extends MoneyBlock {
                 InventoryHelper.spawnItemStack(world, pos.getX(), pos.getY(), pos.getZ(), inventory.getStackInSlot(slot));
         }
         super.breakBlock(world, pos, state);
+    }
+
+    @Override
+    public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
+        super.getDrops(drops, world, pos, state, fortune);
+
+        final TileEntity tileEntity = world.getTileEntity(pos);
+        if (tileEntity instanceof AtmTileEntity && ((AtmTileEntity) tileEntity).hasCustomName()) {
+            for (ItemStack drop : drops)
+                drop.setStackDisplayName(((AtmTileEntity) tileEntity).getName());
+        }
+    }
+
+    /*
+     * Keeps the tile entity until the drops are made, so that they can take the ATM's name.
+     */
+    @Override
+    public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
+        return willHarvest || super.removedByPlayer(state, world, pos, player, false);
+    }
+
+    @Override
+    public void harvestBlock(World world, EntityPlayer player, BlockPos pos, IBlockState state, @Nullable TileEntity tileEntity, ItemStack tool) {
+        super.harvestBlock(world, player, pos, state, tileEntity, tool);
+        world.setBlockToAir(pos);
     }
 
     @Override
