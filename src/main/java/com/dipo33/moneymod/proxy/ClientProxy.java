@@ -30,8 +30,9 @@ public class ClientProxy extends CommonProxy {
     }
 
     private void registerRenderers() {
-        ClientRegistry.bindTileEntitySpecialRenderer(AtmTileEntity.class, new AtmTileEntityRenderer());
-        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.atm), new AtmItemRenderer());
+        final AtmTileEntityRenderer atmRenderer = new AtmTileEntityRenderer();
+        ClientRegistry.bindTileEntitySpecialRenderer(AtmTileEntity.class, atmRenderer);
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(ModBlocks.atm), new AtmItemRenderer(atmRenderer));
         VillagerRegistry.instance().registerVillagerSkin(ModVillagerTrades.VILLAGER_EXCHANGER_ID,
             new ResourceLocation(MoneyMod.MOD_ID, "textures/entity/exchanger.png"));
     }
