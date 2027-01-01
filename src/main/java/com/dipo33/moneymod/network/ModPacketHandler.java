@@ -4,7 +4,6 @@ import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.network.message.client.AbstractClientMessageHandler;
 import com.dipo33.moneymod.network.message.client.AtmDisplayMessage;
 import com.dipo33.moneymod.network.message.server.AtmActionMessage;
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -18,8 +17,6 @@ public class ModPacketHandler {
     private static int id = 0;
 
     public static void registerMessages() {
-        FMLCommonHandler.instance().bus().register(new MainThreadTasks());
-
         ModPacketHandler.registerMessage(AtmActionMessage.Handler.class, AtmActionMessage.class);
         ModPacketHandler.registerMessage(AtmDisplayMessage.Handler.class, AtmDisplayMessage.class);
     }

@@ -5,6 +5,7 @@ import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
 import com.dipo33.moneymod.event.EventHandler;
 import com.dipo33.moneymod.network.GuiHandler;
+import com.dipo33.moneymod.network.MainThreadTasks;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.network.NetworkRegistry;
@@ -21,6 +22,7 @@ public class ModRegistration {
         MinecraftForge.EVENT_BUS.register(eventHandler);
         // Player login events are posted on FML's bus.
         FMLCommonHandler.instance().bus().register(eventHandler);
+        FMLCommonHandler.instance().bus().register(new MainThreadTasks());
     }
 
     public static void registerTileEntities() {

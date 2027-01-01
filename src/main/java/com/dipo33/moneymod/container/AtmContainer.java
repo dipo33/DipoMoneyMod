@@ -69,7 +69,7 @@ public class AtmContainer extends HeldItemContainer {
 
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
-        final Slot slot = (Slot) this.inventorySlots.get(index);
+        final Slot slot = this.inventorySlots.get(index);
         if (!slot.getHasStack())
             return null;
 

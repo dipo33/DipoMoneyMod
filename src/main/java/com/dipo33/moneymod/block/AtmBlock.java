@@ -4,7 +4,6 @@ import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
@@ -16,6 +15,7 @@ public class AtmBlock extends MoneyBlock {
 
     public AtmBlock(String name) {
         super(Material.iron, name);
+        setBlockTextureName(VanillaConstants.QUARTZ_BLOCK_TEXTURE);
         setHardness(2F);
         setLightLevel(1F);
         setResistance(VanillaConstants.INDESTRUCTIBLE_RESISTANCE);
@@ -59,13 +59,8 @@ public class AtmBlock extends MoneyBlock {
     }
 
     @Override
-    public void registerBlockIcons(IIconRegister icon) {
-        this.blockIcon = icon.registerIcon("minecraft:quartz_block_side");// MoneyMod.MOD_ID + ":" + "atm"
-    }
-
-    @Override
     public int getRenderType() {
-        return -1;
+        return VanillaConstants.NO_RENDER_TYPE;
     }
 
     @Override

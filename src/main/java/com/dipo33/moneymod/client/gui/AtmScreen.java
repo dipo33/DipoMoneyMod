@@ -42,7 +42,8 @@ public class AtmScreen extends GuiContainer {
     private static final int MESSAGE_WIDTH = 156;
     private static final int MESSAGE_CLIP_BOTTOM = 28;
     private static final int MESSAGE_CLIP_HEIGHT = 14;
-    private static final int TYPED_X = 219;
+    private static final int AMOUNT_X = 219;
+    private static final int PIN_CENTER_X = 243;
     private static final int TYPED_Y = 27;
     /**
      * The background is drawn this far right of the screen's left edge.
@@ -94,7 +95,7 @@ public class AtmScreen extends GuiContainer {
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         drawLabels();
         if (state != null)
-            this.fontRendererObj.drawString(getTypedText(), TYPED_X, TYPED_Y, DISPLAY_COLOR);
+            this.fontRendererObj.drawString(getTypedText(), getTypedX(), TYPED_Y, DISPLAY_COLOR);
         if (message != null)
             drawMessage(message);
     }
@@ -131,6 +132,13 @@ public class AtmScreen extends GuiContainer {
         if (state == AtmState.MENU)
             return keypad.getAmountText();
         return keypad.getMaskedPin();
+    }
+
+    private int getTypedX() {
+        if (state == AtmState.MENU)
+            return AMOUNT_X;
+        // Centred once the PIN is complete, its width depends on the font
+        return PIN_CENTER_X - this.fontRendererObj.getStringWidth(AtmKeypad.getFullPinMask()) / 2;
     }
 
     @Override

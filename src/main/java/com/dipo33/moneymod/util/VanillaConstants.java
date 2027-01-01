@@ -9,6 +9,11 @@ public final class VanillaConstants {
     public static final String PICKAXE_TOOL_CLASS = "pickaxe";
     public static final int WOOD_HARVEST_LEVEL = 0;
     public static final float INDESTRUCTIBLE_RESISTANCE = 6_000_000.0F;
+    public static final String QUARTZ_BLOCK_TEXTURE = "minecraft:quartz_block_side";
+    /**
+     * No block model, something else draws the block.
+     */
+    public static final int NO_RENDER_TYPE = -1;
 
     public static final int WITHER_SKELETON_TYPE = 1;
 
