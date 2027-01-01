@@ -19,7 +19,7 @@ public class CreditCardProvider implements ICapabilitySerializable<INBT> {
     @CapabilityInject(ICreditCardInfo.class)
     public static final Capability<ICreditCardInfo> CREDIT_CARD_CAPABILITY = injected();
 
-    private final ICreditCardInfo instance = CREDIT_CARD_CAPABILITY.getDefaultInstance();
+    private final ICreditCardInfo instance = Objects.requireNonNull(CREDIT_CARD_CAPABILITY.getDefaultInstance());
     private final LazyOptional<ICreditCardInfo> lazyOptional = LazyOptional.of(() -> instance);
 
     public static ICreditCardInfo get(ItemStack stack) {
