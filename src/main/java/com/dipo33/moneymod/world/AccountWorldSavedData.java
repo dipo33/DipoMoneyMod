@@ -80,10 +80,9 @@ public class AccountWorldSavedData extends WorldSavedData {
         this.markDirty();
     }
 
-    public int withdraw(UUID player, int amount) {
-        final int withdrawal = accounts.get(player).withdraw(amount);
+    public void withdraw(UUID player, int amount) {
+        accounts.get(player).withdraw(amount);
         this.markDirty();
-        return withdrawal;
     }
 
     /**
@@ -195,10 +194,8 @@ public class AccountWorldSavedData extends WorldSavedData {
             this.balance += amount;
         }
 
-        public int withdraw(int amount) {
-            final int withdrawn = Math.max(Math.min(amount, balance), 0);
-            balance -= withdrawn;
-            return withdrawn;
+        public void withdraw(int amount) {
+            balance -= Math.max(Math.min(amount, balance), 0);
         }
     }
 
