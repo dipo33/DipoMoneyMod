@@ -86,6 +86,7 @@ public class WalletInventory implements IInventory {
 
     @Override
     public void markDirty() {
+        onInventoryChanged();
     }
 
     @Override
