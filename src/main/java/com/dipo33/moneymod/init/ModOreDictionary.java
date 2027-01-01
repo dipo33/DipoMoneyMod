@@ -6,12 +6,14 @@ import net.minecraftforge.oredict.OreDictionary;
 
 public class ModOreDictionary {
 
-    public static final String MONEY = "money";
-
     public static String denomination(int cents) {
-        return MONEY + cents + "Cents";
+        return "money" + cents + "Cents";
     }
 
+    /**
+     * Registers every money item under its denomination only. There is deliberately no name shared by all money,
+     * because mods like Custom NPCs treat items with a common ore name as interchangeable.
+     */
     public static void registerEntries() {
         for (int cents : MoneyUtils.DENOMINATIONS) {
             String oreName = denomination(cents);
@@ -19,7 +21,6 @@ public class ModOreDictionary {
 
             MoneyItem item = MoneyItem.getByValue().get(cents);
             if (item != null) {
-                OreDictionary.registerOre(MONEY, item);
                 OreDictionary.registerOre(oreName, item);
             }
         }
