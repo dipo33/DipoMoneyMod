@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.tileentity;
 
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -17,6 +18,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import javax.annotation.Nullable;
+import net.minecraftforge.common.util.Constants;
 
 public class AtmTileEntity extends TileEntity implements IWorldNameable {
 
@@ -30,6 +32,8 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
     private boolean isAvailable = true;
     @Nullable
     private String customName;
+    @Nullable
+    private Integer repairCost;
 
     public final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
@@ -84,6 +88,9 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
         if (compound.hasKey(CUSTOM_NAME_KEY)) {
             this.customName = compound.getString(CUSTOM_NAME_KEY);
         }
+        if (compound.hasKey(VanillaConstants.REPAIR_COST_KEY, Constants.NBT.TAG_INT)) {
+            this.repairCost = compound.getInteger(VanillaConstants.REPAIR_COST_KEY);
+        }
     }
 
     @Override
@@ -91,6 +98,9 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
         compound.setTag(INVENTORY_KEY, this.inventory.serializeNBT());
         if (this.customName != null) {
             compound.setString(CUSTOM_NAME_KEY, this.customName);
+        }
+        if (this.repairCost != null) {
+            compound.setInteger(VanillaConstants.REPAIR_COST_KEY, this.repairCost);
         }
         return super.writeToNBT(compound);
     }
@@ -129,6 +139,16 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
 
     public void setCustomName(String customName) {
         this.customName = customName;
+        markDirty();
+    }
+
+    @Nullable
+    public Integer getRepairCost() {
+        return repairCost;
+    }
+
+    public void setRepairCost(int repairCost) {
+        this.repairCost = repairCost;
         markDirty();
     }
 

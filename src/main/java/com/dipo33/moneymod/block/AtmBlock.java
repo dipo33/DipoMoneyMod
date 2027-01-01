@@ -13,6 +13,7 @@ import net.minecraft.util.NonNullList;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
@@ -51,8 +52,15 @@ public class AtmBlock extends MoneyBlock {
     @Override
     public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
         final TileEntity tileEntity = world.getTileEntity(pos);
-        if (stack.hasDisplayName() && tileEntity instanceof AtmTileEntity)
-            ((AtmTileEntity) tileEntity).setCustomName(stack.getDisplayName());
+        if (!(tileEntity instanceof AtmTileEntity))
+            return;
+
+        final AtmTileEntity atm = (AtmTileEntity) tileEntity;
+        if (stack.hasDisplayName())
+            atm.setCustomName(stack.getDisplayName());
+        final NBTTagCompound tag = stack.getTagCompound();
+        if (tag != null && tag.hasKey(VanillaConstants.REPAIR_COST_KEY))
+            atm.setRepairCost(stack.getRepairCost());
     }
 
     @Override
@@ -71,14 +79,19 @@ public class AtmBlock extends MoneyBlock {
         super.getDrops(drops, world, pos, state, fortune);
 
         final TileEntity tileEntity = world.getTileEntity(pos);
-        if (tileEntity instanceof AtmTileEntity && ((AtmTileEntity) tileEntity).hasCustomName()) {
-            for (ItemStack drop : drops)
-                drop.setStackDisplayName(((AtmTileEntity) tileEntity).getName());
+        if (tileEntity instanceof AtmTileEntity) {
+            final AtmTileEntity atm = (AtmTileEntity) tileEntity;
+            for (ItemStack drop : drops) {
+                if (atm.hasCustomName())
+                    drop.setStackDisplayName(atm.getName());
+                if (atm.getRepairCost() != null)
+                    drop.setRepairCost(atm.getRepairCost());
+            }
         }
     }
 
     /*
-     * Keeps the tile entity until the drops are made, so that they can take the ATM's name.
+     * Keeps the tile entity until the drops are made, so that they can take the ATM's name and repair cost.
      */
     @Override
     public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
