@@ -44,6 +44,12 @@ public class AtmTileEntity extends TileEntity implements INameable {
         }
 
         @Override
+        public ItemStack insertItem(final int slot, final ItemStack stack, final boolean simulate) {
+            // ItemStackHandler doesn't check isItemValid on its own
+            return isItemValid(slot, stack) ? super.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
         protected void onContentsChanged(final int slot) {
             super.onContentsChanged(slot);
             markDirty();
