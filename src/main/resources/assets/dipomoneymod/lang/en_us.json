@@ -23,8 +23,8 @@
 
   "entity.minecraft.villager.exchanger": "Exchanger",
 
-  "container.dipomoneymod.auto_pickup_on": "Auto-pickup: on",
-  "container.dipomoneymod.auto_pickup_off": "Auto-pickup: off",
+  "container.dipomoneymod.wallet_auto_pickup_on": "Auto-pickup: on",
+  "container.dipomoneymod.wallet_auto_pickup_off": "Auto-pickup: off",
 
   "container.dipomoneymod.atm_in": "ATM Input",
   "container.dipomoneymod.atm_out": "ATM Output",
