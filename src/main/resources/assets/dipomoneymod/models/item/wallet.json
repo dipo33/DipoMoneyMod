@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "dipomoneymod:items/wallet"
+    "layer0": "dipomoneymod:item/wallet"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "dipomoneymod:items/euro500"
+    "layer0": "dipomoneymod:item/euro500"
   }
 }
