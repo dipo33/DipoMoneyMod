@@ -23,8 +23,8 @@
 
   "entity.minecraft.villager.dipomoneymod.exchanger": "Scambiatore",
 
-  "container.dipomoneymod.auto_pickup_on": "Raccolta automatica: attiva",
-  "container.dipomoneymod.auto_pickup_off": "Raccolta automatica: disattivata",
+  "container.dipomoneymod.wallet_auto_pickup_on": "Raccolta automatica: attiva",
+  "container.dipomoneymod.wallet_auto_pickup_off": "Raccolta automatica: disattivata",
 
   "container.dipomoneymod.atm_in": "Ingresso",
   "container.dipomoneymod.atm_out": "Uscita",

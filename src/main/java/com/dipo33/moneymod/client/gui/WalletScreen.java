@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.client.gui;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -47,8 +48,8 @@ public class WalletScreen extends ContainerScreen<WalletContainer> {
         this.renderHoveredTooltip(matrixStack, mouseX, mouseY);
         if (this.autoPickupButton.isHovered()) {
             String key = this.container.isAutoPickupEnabled(this.playerInventory)
-                ? "container.dipomoneymod.auto_pickup_on" : "container.dipomoneymod.auto_pickup_off";
-            this.renderTooltip(matrixStack, new TranslationTextComponent(key), mouseX, mouseY);
+                ? "wallet_auto_pickup_on" : "wallet_auto_pickup_off";
+            this.renderTooltip(matrixStack, new TranslationTextComponent(ContainerHelper.getTranslationKey(key)), mouseX, mouseY);
         }
     }
 
