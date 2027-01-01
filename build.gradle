@@ -66,7 +66,7 @@ minecraft {
             property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
             property 'forge.logging.console.level', 'debug'
 
-            args '--mod', 'dipomoneymod', '--all', '--output', file('src/generated/resources/')
+            args '--mod', 'dipomoneymod', '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
 
             mods {
                 dipomoneymod {

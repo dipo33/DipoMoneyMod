@@ -11,6 +11,10 @@ public class DataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
+        if (event.includeClient()) {
+            generator.addProvider(new ModBlockStateProvider(generator, event.getExistingFileHelper()));
+            generator.addProvider(new ModItemModelProvider(generator, event.getExistingFileHelper()));
+        }
         if (event.includeServer()) {
             generator.addProvider(new ModRecipeProvider(generator));
             generator.addProvider(new ModLootTableProvider(generator));
