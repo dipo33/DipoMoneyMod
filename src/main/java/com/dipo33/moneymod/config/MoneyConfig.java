@@ -77,7 +77,7 @@ public class MoneyConfig {
 
     private static void loadExchanger(Configuration config) {
         allowExchanger = config.getBoolean("allowExchanger", VILLAGER_CATEGORY, true, "Allow new villagers to become exchangers");
-        emeraldValue = config.getInt("emeraldValue", VILLAGER_CATEGORY, 500, 1, MAX_VALUE, "Value of one emerald in cents when trading with the exchanger");
+        emeraldValue = config.getInt("emeraldValue", VILLAGER_CATEGORY, 300, 1, MAX_VALUE, "Value of one emerald in cents when trading with the exchanger");
         goldValue = config.getInt("goldValue", VILLAGER_CATEGORY, 100, 1, MAX_VALUE, "Value of one gold ingot in cents when trading with the exchanger");
     }
 
