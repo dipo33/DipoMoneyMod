@@ -5,8 +5,10 @@ import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.HorizontalBlock;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.item.ItemStack;
 import net.minecraft.state.StateContainer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Direction;
@@ -20,7 +22,7 @@ import javax.annotation.Nullable;
 public class AtmBlock extends HorizontalBlock {
 
     public AtmBlock(Properties properties) {
-        super(properties);
+        super(properties.setLightLevel(state -> 15));
         super.setDefaultState(this.getDefaultState()
             .with(HORIZONTAL_FACING, Direction.NORTH)
         );
@@ -38,16 +40,24 @@ public class AtmBlock extends HorizontalBlock {
     }
 
     @Override
-    public void onReplaced(BlockState state, World worldIn, BlockPos pos, BlockState newState, boolean isMoving) {
+    public void onBlockPlacedBy(World world, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        final TileEntity tileEntity = world.getTileEntity(pos);
+        if (stack.hasDisplayName() && tileEntity instanceof AtmTileEntity)
+            ((AtmTileEntity) tileEntity).setCustomName(stack.getDisplayName());
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean isMoving) {
         if (state.getBlock() != newState.getBlock()) {
-            final TileEntity tileEntity = worldIn.getTileEntity(pos);
+            final TileEntity tileEntity = world.getTileEntity(pos);
             if (tileEntity instanceof AtmTileEntity) {
                 final ItemStackHandler inventory = ((AtmTileEntity) tileEntity).inventory;
                 for (int slot = 0; slot < inventory.getSlots(); ++slot)
-                    InventoryHelper.spawnItemStack(worldIn, pos.getX(), pos.getY(), pos.getZ(), inventory.getStackInSlot(slot));
+                    InventoryHelper.spawnItemStack(world, pos.getX(), pos.getY(), pos.getZ(), inventory.getStackInSlot(slot));
             }
         }
-        super.onReplaced(state, worldIn, pos, newState, isMoving);
+        super.onReplaced(state, world, pos, newState, isMoving);
     }
 
     @Override
@@ -59,10 +69,5 @@ public class AtmBlock extends HorizontalBlock {
     protected void fillStateContainer(StateContainer.Builder<Block, BlockState> builder) {
         super.fillStateContainer(builder);
         builder.add(HORIZONTAL_FACING);
-    }
-
-    @Override
-    public int getLightValue(BlockState state, IBlockReader world, BlockPos pos) {
-        return 15;
     }
 }

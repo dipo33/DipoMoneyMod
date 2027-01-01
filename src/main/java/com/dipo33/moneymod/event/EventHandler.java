@@ -29,8 +29,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.server.FMLServerStartingEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
 
-import java.util.Map;
 import javax.annotation.Nullable;
+import java.util.Map;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandler {

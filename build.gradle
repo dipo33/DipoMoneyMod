@@ -21,6 +21,10 @@ archivesBaseName = 'dipomoneymod'
 
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
 
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
 minecraft {
     mappings channel: 'snapshot', version: project.mcp_mappings
 

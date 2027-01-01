@@ -249,7 +249,7 @@ public class AccountWorldSavedData extends WorldSavedData {
             Files.walkFileTree(worldFolder, new SimpleFileVisitor<Path>() {
                 @Override
                 public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
-                    // A folder with its own level.dat is a copy of a world, not a dimension.
+                    // A subfolder with its own level.dat is a copy of a world, not a dimension.
                     return !dir.equals(worldFolder) && Files.exists(dir.resolve("level.dat"))
                         ? FileVisitResult.SKIP_SUBTREE
                         : FileVisitResult.CONTINUE;

@@ -20,11 +20,7 @@ public interface ICreditCardInfo {
 
     void setCardNumber(int number);
 
-    int getAttemptsLeft();
+    int getFailedAttempts();
 
-    boolean hasAnyAttemptsLeft();
-
-    void decreaseAttempts();
-
-    void resetAttempts();
+    void setFailedAttempts(int failedAttempts);
 }

@@ -1,42 +1,90 @@
 package com.dipo33.moneymod.client.gui;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.atm.AtmDisplay;
+import com.dipo33.moneymod.atm.AtmState;
 import com.dipo33.moneymod.client.gui.widget.AtmButton;
-import com.dipo33.moneymod.client.gui.widget.AtmNumericButton;
-import com.dipo33.moneymod.client.gui.widget.AtmPinTextComponent;
-import com.dipo33.moneymod.client.gui.widget.AtmTextComponent;
+import com.dipo33.moneymod.client.gui.widget.AtmKeypad;
+import com.dipo33.moneymod.client.gui.widget.ScrollingText;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.message.server.AtmDepositMessage;
-import com.dipo33.moneymod.network.message.server.AtmInitSessionMessage;
-import com.dipo33.moneymod.network.message.server.AtmLoginMessage;
-import com.dipo33.moneymod.network.message.server.AtmSignCardMessage;
-import com.dipo33.moneymod.network.message.server.AtmWithdrawMessage;
+import com.dipo33.moneymod.network.message.server.AtmActionMessage;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
-import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import org.lwjgl.opengl.GL11;
 
+import javax.annotation.Nullable;
+import java.util.Objects;
+
 public class AtmScreen extends ContainerScreen<AtmContainer> {
 
-    private static final ResourceLocation GUI = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
 
-    public AtmPinTextComponent displayPIN = new AtmPinTextComponent();
-    public AtmTextComponent displayMain;
-    public KeyPadMode keyPadMode = KeyPadMode.KeyPadOff;
+    private static final int LABEL_COLOR = 0x404040;
+    private static final int DISPLAY_COLOR = 0xFFFFFF;
 
-    public AtmScreen(AtmContainer container, PlayerInventory inv, ITextComponent name) {
-        super(container, inv, name);
-        this.displayMain = new AtmTextComponent(ContainerHelper.getUnlocalizedText("loading"));
+    /*
+     * Positions relative to the screen's left and top edge.
+     */
+    private static final int LABEL_X = 42;
+    private static final int TITLE_Y = 5;
+    private static final int INVENTORY_LABEL_Y = 129;
+    private static final int INPUT_LABEL_Y = 31;
+    private static final int OUTPUT_LABEL_Y = 81;
+    private static final int MESSAGE_X = 44;
+    private static final int MESSAGE_Y = 17;
+    private static final int MESSAGE_WIDTH = 156;
+    private static final int MESSAGE_CLIP_BOTTOM = 28;
+    private static final int MESSAGE_CLIP_HEIGHT = 14;
+    private static final int TYPED_X = 219;
+    private static final int TYPED_Y = 27;
+    /**
+     * The background is drawn this far right of the screen's left edge.
+     */
+    private static final int BACKGROUND_X = 34;
+
+    /*
+     * Button positions relative to the middle of the window.
+     */
+    private static final int KEYPAD_LEFT = 95;
+    private static final int KEYPAD_ZERO_ROW = -7;
+    private static final int KEY_SPACING = 18;
+    private static final int BACK_BUTTON_LEFT = 124;
+
+    private final AtmKeypad keypad = new AtmKeypad();
+    /**
+     * Null until the server has said what to show.
+     */
+    @Nullable
+    private AtmState state;
+    @Nullable
+    private ScrollingText message;
+
+    public AtmScreen(AtmContainer container, PlayerInventory playerInventory, ITextComponent title) {
+        super(container, playerInventory, title);
         this.xSize = 243;
         this.ySize = 222;
-        ModPacketHandler.INSTANCE.sendToServer(new AtmInitSessionMessage(this.getContainer().tileEntity.hand));
+    }
+
+    public static void receive(int windowId, AtmDisplay display) {
+        final Screen screen = Minecraft.getInstance().currentScreen;
+        if (screen instanceof AtmScreen && ((AtmScreen) screen).container.windowId == windowId)
+            ((AtmScreen) screen).show(display);
+    }
+
+    private void show(AtmDisplay display) {
+        final String text = translate(display.message.getTranslationName(), display.argument);
+        this.state = display.state;
+        this.message = new ScrollingText(text, this.font, MESSAGE_WIDTH);
+        this.keypad.clear();
     }
 
     @Override
@@ -47,94 +95,124 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
     }
 
     @Override
-    protected void drawGuiContainerForegroundLayer(MatrixStack matrixStack, int x, int y) {
-        this.font.drawString(matrixStack, this.title.getString(), 42.0F, 5.0F, 0x404040);
-        this.font.drawString(matrixStack, this.playerInventory.getDisplayName().getString(), 42.0F, (float) (this.ySize - 93), 0x404040);
-        this.font.drawString(matrixStack, new TranslationTextComponent(ContainerHelper.getUnlocalizedText("atm_in")).getString(), 42, 31, 4210752);
-        this.font.drawString(matrixStack, new TranslationTextComponent(ContainerHelper.getUnlocalizedText("atm_out")).getString(), 42, 81, 4210752);
-        this.font.drawString(matrixStack, displayPIN.getFormattedText(), 219, 27, 16777215);
+    protected void drawGuiContainerForegroundLayer(MatrixStack matrixStack, int mouseX, int mouseY) {
+        drawLabels(matrixStack);
+        if (state != null)
+            this.font.drawString(matrixStack, getTypedText(), TYPED_X, TYPED_Y, DISPLAY_COLOR);
+        if (message != null)
+            drawMessage(matrixStack, message);
+    }
 
+    private void drawLabels(MatrixStack matrixStack) {
+        this.font.drawString(matrixStack, this.title.getString(), LABEL_X, TITLE_Y, LABEL_COLOR);
+        this.font.drawString(matrixStack, this.playerInventory.getDisplayName().getString(), LABEL_X, INVENTORY_LABEL_Y, LABEL_COLOR);
+        this.font.drawString(matrixStack, translate("atm_in"), LABEL_X, INPUT_LABEL_Y, LABEL_COLOR);
+        this.font.drawString(matrixStack, translate("atm_out"), LABEL_X, OUTPUT_LABEL_Y, LABEL_COLOR);
+    }
+
+    /**
+     * Draws the message cut off at the edges of the ATM's display.
+     */
+    private void drawMessage(MatrixStack matrixStack, ScrollingText message) {
         final double scale = this.getMinecraft().getMainWindow().getGuiScaleFactor();
-        final double height = this.getMinecraft().getMainWindow().getFramebufferHeight();
+        final double windowHeight = this.getMinecraft().getMainWindow().getFramebufferHeight();
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
-        GL11.glScissor((int) ((this.guiLeft + 34 + 10) * scale), (int) (height - (this.guiTop + 28) * scale),
-            (int) (156 * scale), (int) (14 * scale));
-        displayMain.tick();
-        this.font.drawString(matrixStack, displayMain.getFormattedText(), 44 - displayMain.getOffset(), 17, 16777215);
+        GL11.glScissor((int) ((this.guiLeft + MESSAGE_X) * scale), (int) (windowHeight - (this.guiTop + MESSAGE_CLIP_BOTTOM) * scale),
+            (int) (MESSAGE_WIDTH * scale), (int) (MESSAGE_CLIP_HEIGHT * scale));
+        this.font.drawString(matrixStack, message.getText(), MESSAGE_X - message.getOffset(), MESSAGE_Y, DISPLAY_COLOR);
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
     }
 
-    @Override
-    protected void drawGuiContainerBackgroundLayer(MatrixStack matrixStack, float partialTicks, int x, int y) {
-        assert this.minecraft != null : "Minecraft is null";
+    private String translate(String name, Object... args) {
+        return new TranslationTextComponent(ContainerHelper.getTranslationKey(name), args).getString();
+    }
 
+    private String getTypedText() {
+        if (state == AtmState.MENU)
+            return keypad.getAmountText();
+        return keypad.getMaskedPin();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void drawGuiContainerBackgroundLayer(MatrixStack matrixStack, float partialTicks, int mouseX, int mouseY) {
         RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
-        this.minecraft.getTextureManager().bindTexture(GUI);
-        int relX = (this.width - this.xSize + 68) / 2;
-        int relY = (this.height - this.ySize) / 2;
-        this.blit(matrixStack, relX, relY, 0, 0, this.xSize, this.ySize);
+        this.getMinecraft().getTextureManager().bindTexture(TEXTURE);
+        final int left = (this.width - this.xSize) / 2 + BACKGROUND_X;
+        final int top = (this.height - this.ySize) / 2;
+        this.blit(matrixStack, left, top, 0, 0, this.xSize, this.ySize);
     }
 
     @Override
     protected void init() {
         super.init();
-        Button.IPressable onPressNum = (button) -> {
-            switch (keyPadMode) {
-                case SetPin:
-                case Login:
-                    displayPIN.appendPinDigit(((AtmNumericButton) button).value);
-                    break;
-                case Balance:
-                    displayPIN.appendDigit(((AtmNumericButton) button).value);
-                    break;
-            }
-        };
 
-        this.addButton(new AtmNumericButton(this.width / 2 + 95, this.height / 2 - 25, 16, 16, 1, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 113, this.height / 2 - 25, 16, 16, 2, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 131, this.height / 2 - 25, 16, 16, 3, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 95, this.height / 2 - 43, 16, 16, 4, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 113, this.height / 2 - 43, 16, 16, 5, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 131, this.height / 2 - 43, 16, 16, 6, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 95, this.height / 2 - 61, 16, 16, 7, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 113, this.height / 2 - 61, 16, 16, 8, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 131, this.height / 2 - 61, 16, 16, 9, onPressNum));
-        this.addButton(new AtmNumericButton(this.width / 2 + 95, this.height / 2 - 7, 16, 16, 0, onPressNum));
+        addKeypad();
 
-        this.addButton(new AtmButton(this.width / 2 + 113, this.height / 2 - 7, 16, 16, ".", 0,
-            (button) -> {
-                if (keyPadMode == KeyPadMode.Balance)
-                    displayPIN.appendDot();
-            }));
-        this.addButton(new AtmButton(this.width / 2 + 131, this.height / 2 - 7, 16, 16, "C", 1,
-            (button) -> displayPIN.clear()));
-        this.addButton(new AtmButton(this.width / 2 + 95, this.height / 2 + 11, 23, 16, Character.toString((char) 0x2B06), 2,
-            (button) -> {
-                switch (keyPadMode) {
-                    case SetPin:
-                        if (displayPIN.isPinFull())
-                            ModPacketHandler.INSTANCE.sendToServer(new AtmSignCardMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
-                        break;
-                    case Login:
-                        if (displayPIN.isPinFull())
-                            ModPacketHandler.INSTANCE.sendToServer(new AtmLoginMessage(this.getContainer().tileEntity.hand, displayPIN.getPinCode()));
-                        break;
-                    case Balance:
-                        ModPacketHandler.INSTANCE.sendToServer(new AtmDepositMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos()));
-                        break;
-                }
-            }));
-        this.addButton(new AtmButton(this.width / 2 + 124, this.height / 2 + 11, 23, 16, Character.toString((char) 0x2B07), 3,
-            (button) -> {
-                if (keyPadMode == KeyPadMode.Balance)
-                    ModPacketHandler.INSTANCE.sendToServer(new AtmWithdrawMessage(this.getContainer().tileEntity.hand, this.getContainer().tileEntity.getPos(), displayPIN.getValue()));
-            }));
+        // Also reached when the window is resized, so this only asks for what to show
+        send(AtmActionMessage.refresh(this.container.windowId));
     }
 
-    public enum KeyPadMode {
-        KeyPadOff,
-        SetPin,
-        Login,
-        Balance
+    private void addKeypad() {
+        final int left = this.width / 2 + KEYPAD_LEFT;
+        final int zeroRow = this.height / 2 + KEYPAD_ZERO_ROW;
+        for (int digit = 1; digit <= 9; digit++) {
+            addDigitButton(digit, left + (digit - 1) % 3 * KEY_SPACING, zeroRow - ((digit - 1) / 3 + 1) * KEY_SPACING);
+        }
+        addDigitButton(0, left, zeroRow);
+        this.addButton(new AtmButton(left + KEY_SPACING, zeroRow, ".", AtmButton.Style.PLAIN, button -> pressDot()));
+        this.addButton(new AtmButton(left + 2 * KEY_SPACING, zeroRow, "C", AtmButton.Style.CLEAR, button -> keypad.clear()));
+        this.addButton(new AtmButton(left, zeroRow + KEY_SPACING, "⬆", AtmButton.Style.CONFIRM, button -> confirm()));
+        this.addButton(new AtmButton(this.width / 2 + BACK_BUTTON_LEFT, zeroRow + KEY_SPACING, "⬇", AtmButton.Style.BACK, button -> back()));
+    }
+
+    private void addDigitButton(int digit, int x, int y) {
+        this.addButton(new AtmButton(x, y, Integer.toString(digit), AtmButton.Style.PLAIN, button -> pressDigit(digit)));
+    }
+
+    private void pressDigit(int digit) {
+        if (state == null)
+            return;
+
+        if (state.isPinEntry())
+            keypad.pressPinDigit(digit);
+        else if (state == AtmState.MENU)
+            keypad.pressAmountDigit(digit);
+    }
+
+    private void pressDot() {
+        if (state == AtmState.MENU)
+            keypad.pressDot();
+    }
+
+    /**
+     * The green button: submits the PIN, or deposits from the menu.
+     */
+    private void confirm() {
+        if (state == null)
+            return;
+
+        if (state == AtmState.MENU) {
+            send(AtmActionMessage.deposit(this.container.windowId));
+        } else if (state.isPinEntry() && keypad.isPinComplete()) {
+            send(AtmActionMessage.submitPin(this.container.windowId, keypad.getPin()));
+            keypad.clear();
+        }
+    }
+
+    /**
+     * The down button: withdraws from the menu, otherwise leaves the ATM.
+     */
+    private void back() {
+        if (state != AtmState.MENU) {
+            Objects.requireNonNull(this.getMinecraft().player).closeScreen();
+        } else if (keypad.getAmountInCents() > 0) {
+            send(AtmActionMessage.withdraw(this.container.windowId, keypad.getAmountInCents()));
+            keypad.clear();
+        }
+    }
+
+    private void send(AtmActionMessage action) {
+        ModPacketHandler.INSTANCE.sendToServer(action);
     }
 }

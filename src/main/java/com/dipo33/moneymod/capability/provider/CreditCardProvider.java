@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.capability.provider;
 
 import com.dipo33.moneymod.capability.ICreditCardInfo;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.INBT;
 import net.minecraft.util.Direction;
 import net.minecraftforge.common.capabilities.Capability;
@@ -9,6 +10,7 @@ import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.util.LazyOptional;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 import static com.dipo33.moneymod.util.ForgeInjection.injected;
 
@@ -20,14 +22,20 @@ public class CreditCardProvider implements ICapabilitySerializable<INBT> {
     private final ICreditCardInfo instance = CREDIT_CARD_CAPABILITY.getDefaultInstance();
     private final LazyOptional<ICreditCardInfo> lazyOptional = LazyOptional.of(() -> instance);
 
+    public static ICreditCardInfo get(ItemStack stack) {
+        return stack.getCapability(CREDIT_CARD_CAPABILITY).orElseThrow(
+            () -> new IllegalStateException("Credit card without card data: " + stack)
+        );
+    }
+
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        return cap == CREDIT_CARD_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        return capability == CREDIT_CARD_CAPABILITY ? lazyOptional.cast() : LazyOptional.empty();
     }
 
     @Override
     public INBT serializeNBT() {
-        return CREDIT_CARD_CAPABILITY.writeNBT(this.instance, null);
+        return Objects.requireNonNull(CREDIT_CARD_CAPABILITY.writeNBT(this.instance, null));
     }
 
     @Override
