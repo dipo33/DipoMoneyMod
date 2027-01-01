@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 public class AtmContainer extends HeldItemContainer {
 
-    private static final int SLOTS_LEFT = 42;
+    private static final int SLOTS_LEFT = 8;
     private static final int INPUT_TOP = 40;
     private static final int OUTPUT_TOP = 90;
     private static final int INVENTORY_TOP = 140;
