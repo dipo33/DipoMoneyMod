@@ -37,10 +37,7 @@ public class AtmTileEntity extends TileEntity implements INameable {
     public final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
         public boolean isItemValid(final int slot, final ItemStack stack) {
-            if (slot >= 0 && slot < INPUT_SLOTS)
-                return MoneyUtils.hasMonetaryValue(stack);
-            else
-                return false;
+            return MoneyUtils.hasMonetaryValue(stack);
         }
 
         @Override
@@ -85,9 +82,9 @@ public class AtmTileEntity extends TileEntity implements INameable {
     }
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (cap != CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
-            return super.getCapability(cap, side);
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability != CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+            return super.getCapability(capability, side);
         if (side == null)
             return inventoryCapability.cast();
         return side == Direction.DOWN ? outputCapability.cast() : inputCapability.cast();
@@ -125,63 +122,32 @@ public class AtmTileEntity extends TileEntity implements INameable {
         return value;
     }
 
+    /**
+     * Empties the money out of the input slots.
+     *
+     * @return its value in cents
+     */
     public int deposit() {
-        int value = 0;
+        final int value = getDepositValue();
         for (int i = 0; i < INPUT_SLOTS; i++) {
-            ItemStack stack = inventory.getStackInSlot(i);
-            if (!MoneyUtils.hasMonetaryValue(stack))
-                continue;
-
-            value += MoneyUtils.getValueInCents(stack);
-            inventory.setStackInSlot(i, ItemStack.EMPTY);
+            if (MoneyUtils.hasMonetaryValue(inventory.getStackInSlot(i)))
+                inventory.setStackInSlot(i, ItemStack.EMPTY);
         }
         return value;
     }
 
+    /**
+     * Puts money of the given value in the output slots.
+     *
+     * @return the value in cents that didn't fit
+     */
     public int withdraw(int value) {
+        final IItemHandler output = new RangedWrapper(inventory, INPUT_SLOTS, INV_SIZE);
         int leftover = 0;
         for (ItemStack stack : MoneyUtils.getStacksForValue(value)) {
-            for (int i = INPUT_SLOTS; i < INV_SIZE && !stack.isEmpty(); i++) {
-                stack = insertItemForce(i, stack, false);
-            }
-            leftover += MoneyUtils.getValueInCents(stack);
+            leftover += MoneyUtils.getValueInCents(ItemHandlerHelper.insertItemStacked(output, stack, false));
         }
         return leftover;
-    }
-
-    public ItemStack insertItemForce(int slot, ItemStack stack, boolean simulate) {
-        if (stack.isEmpty())
-            return ItemStack.EMPTY;
-
-        if (slot < 0 || slot >= INV_SIZE)
-            throw new RuntimeException("Slot " + slot + " not in valid range - [0," + INV_SIZE + ")");
-
-        ItemStack existing = inventory.getStackInSlot(slot);
-
-        int limit = Math.min(inventory.getSlotLimit(slot), stack.getMaxStackSize());
-
-        if (!existing.isEmpty()) {
-            if (!ItemHandlerHelper.canItemStacksStack(stack, existing))
-                return stack;
-
-            limit -= existing.getCount();
-        }
-
-        if (limit <= 0)
-            return stack;
-
-        boolean reachedLimit = stack.getCount() > limit;
-
-        if (!simulate) {
-            if (existing.isEmpty()) {
-                inventory.setStackInSlot(slot, reachedLimit ? ItemHandlerHelper.copyStackWithSize(stack, limit) : stack);
-            } else {
-                final ItemStack newStack = ItemHandlerHelper.copyStackWithSize(stack, (reachedLimit ? limit : stack.getCount() + existing.getCount()));
-                inventory.setStackInSlot(slot, newStack);
-            }
-        }
-
-        return reachedLimit ? ItemHandlerHelper.copyStackWithSize(stack, stack.getCount() - limit) : ItemStack.EMPTY;
     }
 
     public boolean isAvailable() {

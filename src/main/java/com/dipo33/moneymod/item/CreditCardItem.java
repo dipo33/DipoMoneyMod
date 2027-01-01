@@ -1,11 +1,13 @@
 package com.dipo33.moneymod.item;
 
+import com.dipo33.moneymod.atm.AtmSession;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.container.AtmContainer;
 import com.dipo33.moneymod.container.ContainerHelper;
-import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.inventory.container.INamedContainerProvider;
 import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -15,6 +17,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ActionResultType;
 import net.minecraft.util.Hand;
 import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.world.World;
 import net.minecraftforge.fml.network.NetworkHooks;
 
 import javax.annotation.Nullable;
@@ -32,30 +35,33 @@ public class CreditCardItem extends Item {
 
     @Override
     public ActionResultType onItemUse(ItemUseContext context) {
-        if (context.getWorld().isRemote)
-            return super.onItemUse(context);
-        if (context.getWorld().getBlockState(context.getPos()).getBlock() != ModBlocks.ATM_BLOCK.get())
+        final World world = context.getWorld();
+        final PlayerEntity player = context.getPlayer();
+        if (!(player instanceof ServerPlayerEntity))
             return super.onItemUse(context);
 
-        TileEntity tileEntity = context.getWorld().getTileEntity(context.getPos());
-        if (tileEntity instanceof AtmTileEntity) {
-            AtmTileEntity atmTileEntity = (AtmTileEntity) tileEntity;
-            if (!atmTileEntity.isAvailable()) {
-                context.getPlayer().sendMessage(new TranslationTextComponent(ContainerHelper.getUnlocalizedText("atm_not_available")));
-                return ActionResultType.SUCCESS;
-            }
-            final Hand hand = context.getHand();
-            NetworkHooks.openGui((ServerPlayerEntity) Objects.requireNonNull(context.getPlayer()), new SimpleNamedContainerProvider(
-                    (windowId, playerInventory, player) -> new AtmContainer(windowId, playerInventory, atmTileEntity, hand),
-                    atmTileEntity.getDisplayName()
-                ), packet -> {
-                    packet.writeBlockPos(context.getPos());
-                    packet.writeEnumValue(hand);
-                }
-            );
-        }
+        final TileEntity tileEntity = world.getTileEntity(context.getPos());
+        if (!(tileEntity instanceof AtmTileEntity))
+            return super.onItemUse(context);
 
+        final AtmTileEntity atm = (AtmTileEntity) tileEntity;
+        if (atm.isAvailable())
+            openAtm((ServerPlayerEntity) player, atm, context.getHand());
+        else
+            player.sendMessage(new TranslationTextComponent(ContainerHelper.getTranslationKey("atm_not_available")));
         return ActionResultType.SUCCESS;
+    }
+
+    private void openAtm(ServerPlayerEntity player, AtmTileEntity atm, Hand hand) {
+        final INamedContainerProvider provider = new SimpleNamedContainerProvider(
+            (windowId, playerInventory, opener) -> new AtmContainer(windowId, playerInventory, atm, hand,
+                new AtmSession(player, player.getHeldItem(hand), atm)),
+            atm.getDisplayName()
+        );
+        NetworkHooks.openGui(player, provider, data -> {
+            data.writeBlockPos(atm.getPos());
+            data.writeEnumValue(hand);
+        });
     }
 
     /*

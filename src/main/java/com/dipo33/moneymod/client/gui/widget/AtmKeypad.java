@@ -9,7 +9,7 @@ import java.math.BigDecimal;
  */
 public class AtmKeypad {
 
-    private static final String EURO = "\u20AC";
+    private static final String EURO = "€";
     private static final int MAX_AMOUNT_LENGTH = 7;
     private static final int DECIMALS = 2;
 

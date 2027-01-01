@@ -142,9 +142,7 @@ public class AtmSession {
     }
 
     private ICreditCardInfo getCardInfo() {
-        return card.getCapability(CreditCardProvider.CREDIT_CARD_CAPABILITY).orElseThrow(
-            () -> new NullPointerException("Null CreditCard capability")
-        );
+        return CreditCardProvider.get(card);
     }
 
     private AccountWorldSavedData getAccounts() {

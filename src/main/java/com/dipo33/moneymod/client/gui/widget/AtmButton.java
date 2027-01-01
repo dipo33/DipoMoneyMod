@@ -1,20 +1,18 @@
 package com.dipo33.moneymod.client.gui.widget;
 
 import com.dipo33.moneymod.MoneyMod;
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
 public class AtmButton extends Button {
 
-    private static final ResourceLocation BUTTON_TEXTURES = new ResourceLocation(MoneyMod.MOD_ID,
-        "textures/gui/container/atm.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
     private static final int HEIGHT = 16;
     private static final int TEXTURE_Y = 225;
+    private static final int TEXT_HEIGHT = 8;
     /*
      * Order of the looks in the texture.
      */
@@ -23,47 +21,53 @@ public class AtmButton extends Button {
     private static final int HOVERED = 2;
 
     private final int textureX;
-    private boolean isClicked = false;
+    private boolean isPressed = false;
 
-    public AtmButton(int x, int y, String text, Style style, Button.IPressable onPress) {
+    public AtmButton(int x, int y, String text, Style style, IPressable onPress) {
         super(x, y, style.width, HEIGHT, text, onPress);
         this.textureX = style.textureX;
     }
 
     @Override
-    public void renderButton(int p_renderButton_1_, int p_renderButton_2_, float p_renderButton_3_) {
-        Minecraft minecraft = Minecraft.getInstance();
-        FontRenderer fontrenderer = minecraft.fontRenderer;
-        minecraft.getTextureManager().bindTexture(BUTTON_TEXTURES);
+    public void renderButton(int mouseX, int mouseY, float partialTicks) {
+        // Releasing the mouse outside the button doesn't reach onRelease
+        if (!isHovered())
+            isPressed = false;
+
+        drawBackground();
+        drawLabel();
+    }
+
+    @Override
+    public void onClick(double mouseX, double mouseY) {
+        super.onClick(mouseX, mouseY);
+        this.isPressed = true;
+    }
+
+    @Override
+    public void onRelease(double mouseX, double mouseY) {
+        super.onRelease(mouseX, mouseY);
+        this.isPressed = false;
+    }
+
+    private void drawBackground() {
+        Minecraft.getInstance().getTextureManager().bindTexture(TEXTURE);
         RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
-        // idk
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-
-        this.blit(this.x, this.y, this.textureX + this.width * getState(), TEXTURE_Y, this.width, this.height);
-        this.renderBg(minecraft, p_renderButton_1_, p_renderButton_2_);
-        int j = getFGColor();
-        this.drawCenteredString(fontrenderer, this.getMessage(), this.x + this.width / 2, this.y + (this.height - 8) / 2, j | MathHelper.ceil(this.alpha * 255.0F) << 24);
+        this.blit(this.x, this.y, this.textureX + this.width * getLook(), TEXTURE_Y, this.width, this.height);
     }
 
-    @Override
-    public void onClick(double p_onClick_1_, double p_onClick_3_) {
-        super.onClick(p_onClick_1_, p_onClick_3_);
-        this.isClicked = true;
+    private void drawLabel() {
+        final int color = getFGColor() | MathHelper.ceil(this.alpha * 255.0F) << 24;
+        this.drawCenteredString(Minecraft.getInstance().fontRenderer, this.getMessage(),
+            this.x + this.width / 2, this.y + (this.height - TEXT_HEIGHT) / 2, color);
     }
 
-    @Override
-    public void onRelease(double p_onRelease_1_, double p_onRelease_3_) {
-        super.onRelease(p_onRelease_1_, p_onRelease_3_);
-        this.isClicked = false;
-    }
-
-    private int getState() {
-        if (isHovered())
-            return isClicked ? PRESSED : HOVERED;
-        isClicked = false;
-        return IDLE;
+    private int getLook() {
+        if (isPressed)
+            return PRESSED;
+        return isHovered() ? HOVERED : IDLE;
     }
 
     public enum Style {
