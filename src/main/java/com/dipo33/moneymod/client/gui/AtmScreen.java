@@ -82,7 +82,8 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
     }
 
     private void show(AtmDisplay display) {
-        final String text = translate(display.message.getTranslationName(), display.argument);
+        final String argument = display.message.showsAmount() ? localizeAmount(display.argument) : display.argument;
+        final String text = translate(display.message.getTranslationName(), argument);
         this.state = display.state;
         this.message = new ScrollingText(text, this.font, MESSAGE_WIDTH);
         this.keypad.clear();
@@ -124,13 +125,17 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
     }
 
+    private String localizeAmount(String amount) {
+        return amount.replace(".", translate("atm_decimal_separator"));
+    }
+
     private String translate(String name, Object... args) {
         return new TranslationTextComponent(ContainerHelper.getTranslationKey(name), args).getString();
     }
 
     private String getTypedText() {
         if (state == AtmState.MENU)
-            return keypad.getAmountText();
+            return localizeAmount(keypad.getAmountText());
         return keypad.getMaskedPin();
     }
 
@@ -168,7 +173,8 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
             addDigitButton(digit, left + (digit - 1) % 3 * KEY_SPACING, zeroRow - ((digit - 1) / 3 + 1) * KEY_SPACING);
         }
         addDigitButton(0, left, zeroRow);
-        this.addButton(new AtmButton(left + KEY_SPACING, zeroRow, ".", AtmButton.Style.PLAIN, button -> pressDot()));
+        this.addButton(new AtmButton(left + KEY_SPACING, zeroRow, translate("atm_decimal_separator"), AtmButton.Style.PLAIN,
+            button -> pressDot()));
         this.addButton(new AtmButton(left + 2 * KEY_SPACING, zeroRow, "C", AtmButton.Style.CLEAR, button -> keypad.clear()));
         this.addButton(new AtmButton(left, zeroRow + KEY_SPACING, "⬆", AtmButton.Style.CONFIRM, button -> confirm()));
         this.addButton(new AtmButton(this.width / 2 + BACK_BUTTON_LEFT, zeroRow + KEY_SPACING, "⬇", AtmButton.Style.BACK, button -> back()));
