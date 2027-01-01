@@ -28,29 +28,30 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(MoneyMod.MOD_ID, "textures/gui/container/atm.png");
 
+    /**
+     * Width of the panel without the keypad, which is what gets centred.
+     */
+    private static final int MAIN_PANEL_WIDTH = 176;
+
     private static final int LABEL_COLOR = 0x404040;
     private static final int DISPLAY_COLOR = 0xFFFFFF;
 
     /*
      * Positions relative to the screen's left and top edge.
      */
-    private static final int LABEL_X = 42;
+    private static final int LABEL_X = 8;
     private static final int TITLE_Y = 5;
     private static final int INVENTORY_LABEL_Y = 129;
     private static final int INPUT_LABEL_Y = 31;
     private static final int OUTPUT_LABEL_Y = 81;
-    private static final int MESSAGE_X = 44;
+    private static final int MESSAGE_X = 10;
     private static final int MESSAGE_Y = 17;
     private static final int MESSAGE_WIDTH = 156;
     private static final int MESSAGE_CLIP_BOTTOM = 28;
     private static final int MESSAGE_CLIP_HEIGHT = 14;
-    private static final int AMOUNT_X = 219;
-    private static final int PIN_CENTER_X = 243;
+    private static final int AMOUNT_X = 185;
+    private static final int PIN_CENTER_X = 209;
     private static final int TYPED_Y = 27;
-    /**
-     * The background is drawn this far right of the screen's left edge.
-     */
-    private static final int BACKGROUND_X = 34;
 
     /*
      * Button positions relative to the middle of the window.
@@ -151,14 +152,13 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
     protected void drawGuiContainerBackgroundLayer(MatrixStack matrixStack, float partialTicks, int mouseX, int mouseY) {
         RenderSystem.color4f(1.0F, 1.0F, 1.0F, 1.0F);
         this.getMinecraft().getTextureManager().bindTexture(TEXTURE);
-        final int left = (this.width - this.xSize) / 2 + BACKGROUND_X;
-        final int top = (this.height - this.ySize) / 2;
-        this.blit(matrixStack, left, top, 0, 0, this.xSize, this.ySize);
+        this.blit(matrixStack, this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
     }
 
     @Override
     protected void init() {
         super.init();
+        this.guiLeft = (this.width - MAIN_PANEL_WIDTH) / 2;
 
         addKeypad();
 
