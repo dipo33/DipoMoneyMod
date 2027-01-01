@@ -6,10 +6,13 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
+
+import java.util.ArrayList;
 
 public class AtmBlock extends MoneyBlock {
 
@@ -56,6 +59,32 @@ public class AtmBlock extends MoneyBlock {
         }
 
         super.breakBlock(world, x, y, z, block, meta);
+    }
+
+    @Override
+    public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int metadata, int fortune) {
+        final ArrayList<ItemStack> drops = super.getDrops(world, x, y, z, metadata, fortune);
+
+        final TileEntity tileEntity = world.getTileEntity(x, y, z);
+        if (tileEntity instanceof AtmTileEntity && ((AtmTileEntity) tileEntity).hasCustomInventoryName()) {
+            for (ItemStack drop : drops)
+                drop.setStackDisplayName(((AtmTileEntity) tileEntity).getInventoryName());
+        }
+        return drops;
+    }
+
+    /*
+     * Keeps the tile entity until the drops are made, so that they can take the ATM's name.
+     */
+    @Override
+    public boolean removedByPlayer(World world, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
+        return willHarvest || super.removedByPlayer(world, player, x, y, z, false);
+    }
+
+    @Override
+    public void harvestBlock(World world, EntityPlayer player, int x, int y, int z, int metadata) {
+        super.harvestBlock(world, player, x, y, z, metadata);
+        world.setBlockToAir(x, y, z);
     }
 
     @Override
