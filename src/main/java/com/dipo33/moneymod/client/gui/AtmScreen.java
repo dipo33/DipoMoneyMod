@@ -87,7 +87,8 @@ public class AtmScreen extends GuiContainer {
     }
 
     private void show(AtmDisplay display) {
-        final String text = translate(display.message.getTranslationName(), display.argument);
+        final String argument = display.message.showsAmount() ? localizeAmount(display.argument) : display.argument;
+        final String text = translate(display.message.getTranslationName(), argument);
         this.state = display.state;
         this.message = new ScrollingText(text, this.fontRenderer, MESSAGE_WIDTH);
         this.keypad.clear();
@@ -129,13 +130,17 @@ public class AtmScreen extends GuiContainer {
         GL11.glDisable(GL11.GL_SCISSOR_TEST);
     }
 
+    private String localizeAmount(String amount) {
+        return amount.replace(".", translate("atm_decimal_separator"));
+    }
+
     private String translate(String name, Object... args) {
         return I18n.format(ContainerHelper.getTranslationKey(name), args);
     }
 
     private String getTypedText() {
         if (state == AtmState.MENU)
-            return keypad.getAmountText();
+            return localizeAmount(keypad.getAmountText());
         return keypad.getMaskedPin();
     }
 
@@ -182,7 +187,7 @@ public class AtmScreen extends GuiContainer {
             addDigitButton(digit, left + (digit - 1) % 3 * KEY_SPACING, zeroRow - ((digit - 1) / 3 + 1) * KEY_SPACING);
         }
         addDigitButton(0, left, zeroRow);
-        addAtmButton(left + KEY_SPACING, zeroRow, ".", AtmButton.Style.PLAIN, this::pressDot);
+        addAtmButton(left + KEY_SPACING, zeroRow, translate("atm_decimal_separator"), AtmButton.Style.PLAIN, this::pressDot);
         addAtmButton(left + 2 * KEY_SPACING, zeroRow, "C", AtmButton.Style.CLEAR, keypad::clear);
         addAtmButton(left, zeroRow + KEY_SPACING, "⬆", AtmButton.Style.CONFIRM, this::confirm);
         addAtmButton(this.width / 2 + BACK_BUTTON_LEFT, zeroRow + KEY_SPACING, "⬇", AtmButton.Style.BACK, this::back);
