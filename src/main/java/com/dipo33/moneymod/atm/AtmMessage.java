@@ -19,4 +19,8 @@ public enum AtmMessage {
     public String getTranslationName() {
         return "atm_" + name().toLowerCase(Locale.ROOT);
     }
+
+    public boolean showsAmount() {
+        return this == BALANCE || this == NOT_ENOUGH_MONEY || this == BALANCE_FULL;
+    }
 }
