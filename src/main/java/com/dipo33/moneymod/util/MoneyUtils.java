@@ -60,7 +60,7 @@ public class MoneyUtils {
     public static boolean isMoney(ItemStack stack) {
         if (stack.isEmpty())
             return false;
-        return ArrayUtils.contains(OreDictionary.getOreIDs(stack), OreDictionary.getOreID(ModOreDictionary.MONEY));
+        return getUnitValueInCents(stack) > 0;
     }
 
     public static boolean hasMonetaryValue(ItemStack stack) {
