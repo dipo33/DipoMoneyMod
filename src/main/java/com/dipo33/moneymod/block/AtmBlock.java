@@ -28,6 +28,7 @@ public class AtmBlock extends MoneyBlock {
     public AtmBlock(String name) {
         super(Material.IRON, name);
         setHardness(2F);
+        setLightLevel(1F);
         setResistance(VanillaConstants.INDESTRUCTIBLE_RESISTANCE);
         setHarvestLevel(VanillaConstants.PICKAXE_TOOL_CLASS, VanillaConstants.WOOD_HARVEST_LEVEL);
         setDefaultState(this.blockState.getBaseState().withProperty(FACING, EnumFacing.NORTH));
