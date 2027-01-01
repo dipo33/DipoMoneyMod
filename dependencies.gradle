@@ -39,4 +39,6 @@ dependencies {
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:ServerUtilities:2.5.16:dev")
     // NotEnoughItems needs a newer GTNHLib than it declares.
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.30:dev")
+    // Custom NPCs, whose shops are used with the money. Not part of the built mod.
+    runtimeOnlyNonPublishable(rfg.deobf("curse.maven:custom-npcs-221826:2495406"))
 }
