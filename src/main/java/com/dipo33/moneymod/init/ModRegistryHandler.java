@@ -1,9 +1,18 @@
 package com.dipo33.moneymod.init;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.block.AtmBlock;
+import com.dipo33.moneymod.item.CreditCardItem;
 import com.dipo33.moneymod.item.MoneyItem;
 import com.dipo33.moneymod.item.WalletItem;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.util.VanillaConstants;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.block.material.MaterialColor;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.tileentity.TileEntityType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -12,6 +21,23 @@ import net.minecraftforge.fml.common.registry.VillagerRegistry.VillagerProfessio
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModRegistryHandler {
+
+    @SubscribeEvent
+    public static void onBlockRegister(final RegistryEvent.Register<Block> event) {
+        event.getRegistry().register(
+            new AtmBlock(Block.Properties.create(Material.ROCK, MaterialColor.QUARTZ)
+                .hardnessAndResistance(2F, VanillaConstants.INDESTRUCTIBLE_RESISTANCE))
+                .setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "atm"))
+        );
+    }
+
+    @SubscribeEvent
+    public static void onTileEntityRegister(final RegistryEvent.Register<TileEntityType<?>> event) {
+        event.getRegistry().register(
+            TileEntityType.Builder.create(AtmTileEntity::new).build(null)
+                .setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "atm"))
+        );
+    }
 
     @SubscribeEvent
     public static void onItemRegister(final RegistryEvent.Register<Item> event) {
@@ -31,7 +57,9 @@ public class ModRegistryHandler {
             createMoneyItem("euro100", 10000),
             createMoneyItem("euro200", 20000),
             createMoneyItem("euro500", 50000),
-            new WalletItem(properties()).setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "wallet"))
+            new WalletItem(properties()).setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "wallet")),
+            new CreditCardItem(properties()).setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "credit_card")),
+            new ItemBlock(ModBlocks.ATM, properties()).setRegistryName(new ResourceLocation(MoneyMod.MOD_ID, "atm"))
         );
     }
 

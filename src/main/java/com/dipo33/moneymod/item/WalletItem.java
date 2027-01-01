@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.container.WalletContainerProvider;
+import com.dipo33.moneymod.init.ModItems;
 import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -38,7 +39,7 @@ public class WalletItem extends Item {
      * Whether the stack can be kept in a wallet.
      */
     public static boolean canHold(ItemStack stack) {
-        return MoneyUtils.isMoney(stack);
+        return MoneyUtils.isMoney(stack) || stack.getItem() == ModItems.CREDIT_CARD;
     }
 
     /**

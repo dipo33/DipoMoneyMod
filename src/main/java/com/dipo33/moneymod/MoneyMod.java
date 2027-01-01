@@ -1,8 +1,13 @@
 package com.dipo33.moneymod;
 
+import com.dipo33.moneymod.capability.CreditCardInfo;
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.storage.CreditCardStorage;
 import com.dipo33.moneymod.config.MoneyConfig;
 import com.dipo33.moneymod.entity.villager.ExchangerSelectionFilter;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import net.minecraftforge.common.capabilities.CapabilityManager;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -24,5 +29,9 @@ public class MoneyMod {
         ModVillagerTrades.associateCareersAndTrades();
         if (!MoneyConfig.allowExchanger)
             ExchangerSelectionFilter.install();
+
+        CapabilityManager.INSTANCE.register(ICreditCardInfo.class, new CreditCardStorage(), CreditCardInfo::new);
+
+        ModPacketHandler.registerMessages();
     }
 }

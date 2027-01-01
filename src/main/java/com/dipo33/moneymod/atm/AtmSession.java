@@ -1,0 +1,151 @@
+package com.dipo33.moneymod.atm;
+
+import com.dipo33.moneymod.capability.ICreditCardInfo;
+import com.dipo33.moneymod.capability.provider.CreditCardProvider;
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.world.AccountWorldSavedData;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.item.ItemStack;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import java.util.regex.Pattern;
+
+/**
+ * One player's use of an ATM. Lives on the server, which is the only side that decides what may happen.
+ * Actions that don't fit the current state are ignored.
+ */
+public class AtmSession {
+
+    public static final int PIN_LENGTH = 4;
+
+    private static final int MAX_ATTEMPTS = 3;
+    private static final Pattern PIN_PATTERN = Pattern.compile("\\d{" + PIN_LENGTH + "}");
+    private static final Logger LOGGER = LogManager.getLogger();
+
+    private final EntityPlayerMP player;
+    private final ItemStack card;
+    private final AtmTileEntity atm;
+    private String chosenPin;
+    private AtmDisplay display;
+
+    public AtmSession(EntityPlayerMP player, ItemStack card, AtmTileEntity atm) {
+        this.player = player;
+        this.card = card;
+        this.atm = atm;
+
+        final ICreditCardInfo info = getCardInfo();
+        if (info.hasOwner() && getAccounts().getCardPIN(info.getCardNumber()) != null)
+            show(AtmState.ENTER_PIN, AtmMessage.LOGIN, getAccounts().getPlayerName(info.getOwner()));
+        else
+            show(AtmState.CHOOSE_PIN, AtmMessage.CHOOSE_PIN);
+    }
+
+    public AtmDisplay getDisplay() {
+        return display;
+    }
+
+    public void submitPin(String pin) {
+        if (!PIN_PATTERN.matcher(pin).matches())
+            return;
+
+        switch (display.state) {
+            case CHOOSE_PIN:
+                chosenPin = pin;
+                show(AtmState.REPEAT_PIN, AtmMessage.REPEAT_PIN);
+                break;
+            case REPEAT_PIN:
+                signCard(pin);
+                break;
+            case ENTER_PIN:
+                logIn(pin);
+                break;
+        }
+    }
+
+    public void deposit() {
+        if (display.state != AtmState.MENU)
+            return;
+
+        final int value = atm.getDepositValue();
+        if (value > Integer.MAX_VALUE - getBalance()) {
+            showBalance(AtmMessage.BALANCE_FULL);
+            return;
+        }
+
+        getAccounts().deposit(getCardInfo().getOwner(), atm.deposit());
+        showBalance(AtmMessage.BALANCE);
+    }
+
+    public void withdraw(int amount) {
+        if (display.state != AtmState.MENU || amount <= 0)
+            return;
+
+        if (amount > getBalance()) {
+            showBalance(AtmMessage.NOT_ENOUGH_MONEY);
+            return;
+        }
+
+        // What doesn't fit in the output stays in the account
+        final int leftover = atm.withdraw(amount);
+        getAccounts().withdraw(getCardInfo().getOwner(), amount - leftover);
+        showBalance(AtmMessage.BALANCE);
+    }
+
+    private void signCard(String pin) {
+        if (!pin.equals(chosenPin)) {
+            show(AtmState.CHOOSE_PIN, AtmMessage.PIN_MISMATCH);
+            return;
+        }
+
+        final ICreditCardInfo info = getCardInfo();
+        info.init(player.getUniqueID(), player.getServerWorld());
+        getAccounts().setCardPIN(info.getCardNumber(), pin);
+        showBalance(AtmMessage.BALANCE);
+    }
+
+    private void logIn(String pin) {
+        final ICreditCardInfo info = getCardInfo();
+        if (pin.equals(getAccounts().getCardPIN(info.getCardNumber()))) {
+            info.setFailedAttempts(0);
+            showBalance(AtmMessage.BALANCE);
+            return;
+        }
+
+        info.setFailedAttempts(info.getFailedAttempts() + 1);
+        final int attemptsLeft = MAX_ATTEMPTS - info.getFailedAttempts();
+        if (attemptsLeft > 0) {
+            show(AtmState.ENTER_PIN, AtmMessage.WRONG_PIN, Integer.toString(attemptsLeft));
+            return;
+        }
+
+        LOGGER.info("{} lost card {} to an ATM after too many wrong PINs", player.getGameProfile().getName(), info.getCardNumber());
+        card.shrink(1);
+        show(AtmState.BLOCKED, AtmMessage.CARD_BLOCKED, Integer.toString(MAX_ATTEMPTS));
+    }
+
+    private void show(AtmState state, AtmMessage message) {
+        show(state, message, "");
+    }
+
+    private void show(AtmState state, AtmMessage message, String argument) {
+        display = new AtmDisplay(state, message, argument);
+    }
+
+    private void showBalance(AtmMessage message) {
+        final int balance = getBalance();
+        show(AtmState.MENU, message, String.format("%d.%02d", balance / 100, balance % 100));
+    }
+
+    private int getBalance() {
+        return getAccounts().getBalance(getCardInfo().getOwner());
+    }
+
+    private ICreditCardInfo getCardInfo() {
+        return CreditCardProvider.get(card);
+    }
+
+    private AccountWorldSavedData getAccounts() {
+        return AccountWorldSavedData.get(player.getServerWorld());
+    }
+}
