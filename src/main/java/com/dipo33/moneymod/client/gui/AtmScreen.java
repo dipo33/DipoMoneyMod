@@ -22,6 +22,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import javax.annotation.Nullable;
+import java.awt.Rectangle;
 
 public class AtmScreen extends GuiContainer {
 
@@ -31,6 +32,14 @@ public class AtmScreen extends GuiContainer {
      * Width of the panel without the keypad, which is what gets centred.
      */
     private static final int MAIN_PANEL_WIDTH = 176;
+
+    /*
+     * The keypad's panel, relative to the screen's left and top edge.
+     */
+    private static final int KEYPAD_PANEL_X = 177;
+    private static final int KEYPAD_PANEL_Y = 10;
+    private static final int KEYPAD_PANEL_WIDTH = 66;
+    private static final int KEYPAD_PANEL_HEIGHT = 135;
 
     private static final int LABEL_COLOR = 0x404040;
     private static final int DISPLAY_COLOR = 0xFFFFFF;
@@ -84,6 +93,11 @@ public class AtmScreen extends GuiContainer {
         final GuiScreen screen = Minecraft.getMinecraft().currentScreen;
         if (screen instanceof AtmScreen && ((AtmScreen) screen).container.windowId == windowId)
             ((AtmScreen) screen).show(display);
+    }
+
+    public Rectangle getKeypadPanelArea() {
+        return new Rectangle(this.guiLeft + KEYPAD_PANEL_X, this.guiTop + KEYPAD_PANEL_Y,
+            KEYPAD_PANEL_WIDTH, KEYPAD_PANEL_HEIGHT);
     }
 
     private void show(AtmDisplay display) {

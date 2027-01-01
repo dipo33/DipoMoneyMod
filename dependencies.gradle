@@ -34,8 +34,9 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    // Recipe viewer, and ServerUtilities for its NBT editor (/nbtedit). Not part of the built mod.
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.44-GTNH:dev")
+    // Recipe viewer, optional at runtime, and compiled against to keep its item list off the ATM's keypad.
+    devOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.44-GTNH:dev")
+    // ServerUtilities for its NBT editor (/nbtedit). Not part of the built mod.
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:ServerUtilities:2.5.16:dev")
     // NotEnoughItems needs a newer GTNHLib than it declares.
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.30:dev")
