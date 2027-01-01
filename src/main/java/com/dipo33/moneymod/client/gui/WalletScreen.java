@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.client.gui;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.container.WalletContainer;
 import com.dipo33.moneymod.inventory.WalletInventory;
 import net.minecraft.client.Minecraft;
@@ -48,8 +49,8 @@ public class WalletScreen extends GuiContainer {
         super.drawScreen(mouseX, mouseY, partialTicks);
         if (this.autoPickupButton.func_146115_a()) {
             String key = ((WalletContainer) this.inventorySlots).isAutoPickupEnabled(this.playerInventory)
-                ? "container.wallet.auto_pickup_on" : "container.wallet.auto_pickup_off";
-            this.func_146283_a(Collections.singletonList(I18n.format(key)), mouseX, mouseY);
+                ? "wallet_auto_pickup_on" : "wallet_auto_pickup_off";
+            this.func_146283_a(Collections.singletonList(I18n.format(ContainerHelper.getTranslationKey(key))), mouseX, mouseY);
         }
     }
 

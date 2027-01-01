@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
@@ -43,7 +44,7 @@ public class CreditCardItem extends Item {
         if (((AtmTileEntity) tileEntity).isAvailable())
             player.openGui(MoneyMod.instance, GuiHandler.GUI_ATM, world, x, y, z);
         else
-            player.addChatMessage(new ChatComponentTranslation("container.atm_not_available"));
+            player.addChatMessage(new ChatComponentTranslation(ContainerHelper.getTranslationKey("atm_not_available")));
         return true;
     }
 }
