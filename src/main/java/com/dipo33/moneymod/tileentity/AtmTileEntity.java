@@ -141,7 +141,7 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     @Override
     public String getInventoryName() {
-        return hasCustomInventoryName() ? customName : "container.atm";
+        return hasCustomInventoryName() ? customName : getBlockType().getUnlocalizedName() + ".name";
     }
 
     @Override

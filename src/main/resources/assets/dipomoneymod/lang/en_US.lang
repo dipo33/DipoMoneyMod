@@ -23,7 +23,6 @@ tile.atm.name=ATM Machine
 container.wallet.auto_pickup_on=Auto-pickup: on
 container.wallet.auto_pickup_off=Auto-pickup: off
 
-container.atm=ATM Machine
 container.atm_in=ATM Input
 container.atm_out=ATM Output
 container.atm_not_available=This ATM is currently occupied, please come back later.
