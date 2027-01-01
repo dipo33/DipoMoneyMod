@@ -1,3 +1,5 @@
+itemGroup.money_tab=Dipo's Money Mod
+
 item.cent1.name=0.01€
 item.cent2.name=0.02€
 item.cent5.name=0.05€
@@ -18,11 +20,13 @@ item.credit_card.name=Credit Card
 
 tile.atm.name=ATM Machine
 
-itemGroup.money_tab=Dipo's Money Mod
+container.wallet.auto_pickup_on=Auto-pickup: on
+container.wallet.auto_pickup_off=Auto-pickup: off
 
 container.atm=ATM Machine
 container.atm_in=ATM Input
 container.atm_out=ATM Output
+container.atm_not_available=This ATM is currently occupied, please come back later.
 container.atm_choose_pin=This is a brand new card. Enter a new 4-digit PIN to bind it to your account.
 container.atm_repeat_pin=Enter the same PIN once more.
 container.atm_pin_mismatch=The PINs didn't match. Enter a new 4-digit PIN.
@@ -32,7 +36,3 @@ container.atm_card_blocked=Credit Card was blocked due to %s incorrect attempts.
 container.atm_balance=Balance: %s€
 container.atm_not_enough_money=Not enough money. Balance: %s€
 container.atm_balance_full=Account is full. Balance: %s€
-container.atm_not_available=This ATM is currently occupied, please come back later.
-
-container.wallet.auto_pickup_on=Auto-pickup: on
-container.wallet.auto_pickup_off=Auto-pickup: off
