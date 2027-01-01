@@ -1,0 +1,41 @@
+{
+  "itemGroup.dipomoneymod": "Dipo's Money Mod",
+
+  "item.dipomoneymod.cent1": "0,01€",
+  "item.dipomoneymod.cent2": "0,02€",
+  "item.dipomoneymod.cent5": "0,05€",
+  "item.dipomoneymod.cent10": "0,10€",
+  "item.dipomoneymod.cent20": "0,20€",
+  "item.dipomoneymod.cent50": "0,50€",
+  "item.dipomoneymod.euro1": "1,00€",
+  "item.dipomoneymod.euro2": "2,00€",
+  "item.dipomoneymod.euro5": "5,00€",
+  "item.dipomoneymod.euro10": "10,00€",
+  "item.dipomoneymod.euro20": "20,00€",
+  "item.dipomoneymod.euro50": "50,00€",
+  "item.dipomoneymod.euro100": "100,00€",
+  "item.dipomoneymod.euro200": "200,00€",
+  "item.dipomoneymod.euro500": "500,00€",
+  "item.dipomoneymod.wallet": "Portafoglio",
+  "item.dipomoneymod.credit_card": "Carta di credito",
+
+  "block.dipomoneymod.atm": "Sportello ATM",
+
+  "entity.minecraft.villager.dipomoneymod.exchanger": "Scambiatore",
+
+  "container.dipomoneymod.wallet_auto_pickup_on": "Raccolta automatica: attiva",
+  "container.dipomoneymod.wallet_auto_pickup_off": "Raccolta automatica: disattivata",
+
+  "container.dipomoneymod.atm_in": "Ingresso",
+  "container.dipomoneymod.atm_out": "Uscita",
+  "container.dipomoneymod.atm_not_available": "Questo sportello è occupato. Riprova più tardi.",
+  "container.dipomoneymod.atm_choose_pin": "Questa carta è nuova. Inserisci un PIN di 4 cifre per associarla al tuo conto.",
+  "container.dipomoneymod.atm_repeat_pin": "Inserisci di nuovo lo stesso PIN.",
+  "container.dipomoneymod.atm_pin_mismatch": "I PIN non coincidono. Inserisci un nuovo PIN di 4 cifre.",
+  "container.dipomoneymod.atm_login": "Ciao, %s! Inserisci il PIN per continuare.",
+  "container.dipomoneymod.atm_wrong_pin": "PIN errato. Tentativi rimasti: %s.",
+  "container.dipomoneymod.atm_card_blocked": "La carta di credito è stata bloccata dopo %s tentativi errati.",
+  "container.dipomoneymod.atm_balance": "Saldo: %s€",
+  "container.dipomoneymod.atm_not_enough_money": "Fondi insufficienti. Saldo: %s€",
+  "container.dipomoneymod.atm_balance_full": "Hai raggiunto il saldo massimo. Saldo: %s€"
+}
