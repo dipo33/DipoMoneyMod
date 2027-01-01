@@ -56,4 +56,6 @@ repositories {
 dependencies {
     runtimeOnly(rfg.deobf("mezz.jei:jei_1.12.2:4.24.0.1043"))
     runtimeOnly(rfg.deobf("curse.maven:nbtedit-247580:2448708"))
+    // Custom NPCs, whose shops are used with the money.
+    runtimeOnly(rfg.deobf("curse.maven:custom-npcs-221826:2996912"))
 }
