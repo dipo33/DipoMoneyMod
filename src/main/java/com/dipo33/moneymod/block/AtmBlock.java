@@ -1,8 +1,8 @@
 package com.dipo33.moneymod.block;
 
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.block.Block;
-import net.minecraft.block.ITileEntityProvider;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.EntityLivingBase;
@@ -12,15 +12,34 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
+public class AtmBlock extends MoneyBlock {
 
     public AtmBlock(String name) {
         super(Material.iron, name);
+        setHardness(2F);
+        setLightLevel(1F);
+        setResistance(VanillaConstants.INDESTRUCTIBLE_RESISTANCE);
+        setHarvestLevel(VanillaConstants.PICKAXE_TOOL_CLASS, VanillaConstants.WOOD_HARVEST_LEVEL);
     }
 
     @Override
-    public TileEntity createNewTileEntity(World world, int meta) {
+    public boolean hasTileEntity(int metadata) {
+        return true;
+    }
+
+    @Override
+    public TileEntity createTileEntity(World world, int metadata) {
         return new AtmTileEntity();
+    }
+
+    @Override
+    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
+        final int direction = MathHelper.floor_double((double) (placer.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
+        world.setBlockMetadataWithNotify(x, y, z, direction, 2);
+
+        final TileEntity tileEntity = world.getTileEntity(x, y, z);
+        if (stack.hasDisplayName() && tileEntity instanceof AtmTileEntity)
+            ((AtmTileEntity) tileEntity).setCustomName(stack.getDisplayName());
     }
 
     @Override
@@ -57,11 +76,5 @@ public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
     @Override
     public boolean renderAsNormalBlock() {
         return false;
-    }
-
-    @Override
-    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack stack) {
-        int l = MathHelper.floor_double((double) (entity.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
-        world.setBlockMetadataWithNotify(x, y, z, l, 2);
     }
 }

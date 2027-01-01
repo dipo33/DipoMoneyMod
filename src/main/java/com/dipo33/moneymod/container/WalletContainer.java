@@ -1,54 +1,37 @@
 package com.dipo33.moneymod.container;
 
-import com.dipo33.moneymod.container.slot.LockedSlot;
 import com.dipo33.moneymod.container.slot.WalletSlot;
 import com.dipo33.moneymod.inventory.WalletInventory;
 import com.dipo33.moneymod.item.WalletItem;
-import com.dipo33.moneymod.util.ClickType;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-public class WalletContainer extends Container {
+public class WalletContainer extends HeldItemContainer {
 
-    public static final int COLUMNS = 9;
-    public static final int SLOT_SIZE = 18;
     public static final int ROWS = WalletInventory.INV_SIZE / COLUMNS;
     public static final int AUTO_PICKUP_BUTTON = 0;
 
-    /**
-     * Player inventory index of the opened wallet.
-     */
-    private final int openedWalletIndex;
-    private final ItemStack wallet;
+    private static final int SLOTS_LEFT = 8;
+    private static final int SLOTS_TOP = 18;
+    private static final int INVENTORY_GAP = 13;
+
     private final IInventory walletInventory;
 
     public WalletContainer(InventoryPlayer playerInventory, IInventory walletInventory) {
-        this.openedWalletIndex = playerInventory.currentItem;
-        this.wallet = playerInventory.getStackInSlot(this.openedWalletIndex);
+        super(playerInventory);
         this.walletInventory = walletInventory;
 
         for (int row = 0; row < ROWS; ++row) {
             for (int col = 0; col < COLUMNS; ++col) {
-                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * COLUMNS, 8 + col * SLOT_SIZE, 18 + row * SLOT_SIZE));
+                this.addSlotToContainer(new WalletSlot(walletInventory, col + row * COLUMNS,
+                    SLOTS_LEFT + col * SLOT_SIZE, SLOTS_TOP + row * SLOT_SIZE));
             }
         }
 
-        for (int row = 0; row < 3; ++row) {
-            for (int col = 0; col < COLUMNS; ++col) {
-                this.addSlotToContainer(new Slot(playerInventory, col + row * COLUMNS + COLUMNS,
-                    8 + col * SLOT_SIZE, 31 + ROWS * SLOT_SIZE + row * SLOT_SIZE));
-            }
-        }
-
-        for (int col = 0; col < COLUMNS; ++col) {
-            int x = 8 + col * SLOT_SIZE;
-            int y = 89 + ROWS * SLOT_SIZE;
-            this.addSlotToContainer(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
-        }
+        addPlayerSlots(playerInventory, SLOTS_LEFT, SLOTS_TOP + ROWS * SLOT_SIZE + INVENTORY_GAP);
     }
 
     /**
@@ -58,19 +41,14 @@ public class WalletContainer extends Container {
     public static IInventory getWalletInventory(EntityPlayer player, ItemStack wallet) {
         if (player.openContainer instanceof WalletContainer) {
             WalletContainer container = (WalletContainer) player.openContainer;
-            if (container.wallet == wallet)
+            if (container.heldStack == wallet)
                 return container.walletInventory;
         }
         return new WalletInventory(wallet);
     }
 
-    @Override
-    public boolean canInteractWith(EntityPlayer player) {
-        return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
-    }
-
     public boolean isAutoPickupEnabled(InventoryPlayer playerInventory) {
-        return WalletItem.isAutoPickupEnabled(playerInventory.getStackInSlot(this.openedWalletIndex));
+        return WalletItem.isAutoPickupEnabled(playerInventory.getStackInSlot(this.heldIndex));
     }
 
     /**
@@ -80,7 +58,7 @@ public class WalletContainer extends Container {
     public boolean enchantItem(EntityPlayer player, int id) {
         if (id != AUTO_PICKUP_BUTTON)
             return false;
-        WalletItem.toggleAutoPickup(player.inventory.getStackInSlot(this.openedWalletIndex));
+        WalletItem.toggleAutoPickup(player.inventory.getStackInSlot(this.heldIndex));
         return true;
     }
 
@@ -115,15 +93,5 @@ public class WalletContainer extends Container {
         }
 
         return returnStack;
-    }
-
-    @Override
-    public ItemStack slotClick(int slotId, int dragType, int clickType, EntityPlayer player) {
-        // A swap only asks the hovered slot, not the one it swaps with
-        if (clickType == ClickType.SWAP && dragType == this.openedWalletIndex) {
-            return null;
-        }
-
-        return super.slotClick(slotId, dragType, clickType, player);
     }
 }

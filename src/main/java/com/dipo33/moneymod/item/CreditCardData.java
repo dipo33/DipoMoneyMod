@@ -9,9 +9,14 @@ import net.minecraft.world.World;
 import java.util.UUID;
 
 /**
- * The owner and number of a credit card, kept in the stack's NBT.
+ * The owner, number and failed PIN attempts of a credit card, kept in the stack's NBT.
  */
 public class CreditCardData {
+
+    private static final String HAS_OWNER_KEY = "HasOwner";
+    private static final String OWNER_KEY = "Owner";
+    private static final String NUMBER_KEY = "Number";
+    private static final String FAILED_ATTEMPTS_KEY = "FailedAttempts";
 
     private final ItemStack stack;
 
@@ -25,20 +30,29 @@ public class CreditCardData {
 
     public void init(UUID owner, World world) {
         final NBTTagCompound nbt = NbtUtils.getOrCreateTag(stack);
-        nbt.setBoolean("HasOwner", true);
-        NbtUtils.setUniqueId(nbt, "Owner", owner);
-        nbt.setInteger("Number", AccountWorldSavedData.get(world).getNextCardID());
+        nbt.setBoolean(HAS_OWNER_KEY, true);
+        NbtUtils.setUniqueId(nbt, OWNER_KEY, owner);
+        nbt.setInteger(NUMBER_KEY, AccountWorldSavedData.get(world).getNextCardID());
+        setFailedAttempts(0);
     }
 
     public boolean hasOwner() {
-        return stack.hasTagCompound() && stack.getTagCompound().getBoolean("HasOwner");
+        return stack.hasTagCompound() && stack.getTagCompound().getBoolean(HAS_OWNER_KEY);
     }
 
     public UUID getOwner() {
-        return NbtUtils.getUniqueId(stack.getTagCompound(), "Owner");
+        return NbtUtils.getUniqueId(stack.getTagCompound(), OWNER_KEY);
     }
 
     public int getCardNumber() {
-        return stack.getTagCompound().getInteger("Number");
+        return stack.getTagCompound().getInteger(NUMBER_KEY);
+    }
+
+    public int getFailedAttempts() {
+        return stack.hasTagCompound() ? stack.getTagCompound().getInteger(FAILED_ATTEMPTS_KEY) : 0;
+    }
+
+    public void setFailedAttempts(int failedAttempts) {
+        NbtUtils.getOrCreateTag(stack).setInteger(FAILED_ATTEMPTS_KEY, failedAttempts);
     }
 }

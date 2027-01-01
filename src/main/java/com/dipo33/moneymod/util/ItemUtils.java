@@ -22,7 +22,15 @@ public final class ItemUtils {
      * The moved amount is taken off the given stack.
      */
     public static void insertItemStacked(IInventory inventory, ItemStack stack) {
-        for (int slot = 0; slot < inventory.getSizeInventory() && stack.stackSize > 0; slot++) {
+        insertItemStacked(inventory, stack, 0, inventory.getSizeInventory());
+    }
+
+    /**
+     * Like {@link #insertItemStacked(IInventory, ItemStack)}, but only uses the slots from first up to end, not
+     * including it.
+     */
+    public static void insertItemStacked(IInventory inventory, ItemStack stack, int first, int end) {
+        for (int slot = first; slot < end && stack.stackSize > 0; slot++) {
             ItemStack existing = inventory.getStackInSlot(slot);
             if (existing != null && existing.isItemEqual(stack) && ItemStack.areItemStackTagsEqual(existing, stack)) {
                 int limit = Math.min(inventory.getInventoryStackLimit(), existing.getMaxStackSize());
@@ -33,7 +41,7 @@ public final class ItemUtils {
             }
         }
 
-        for (int slot = 0; slot < inventory.getSizeInventory() && stack.stackSize > 0; slot++) {
+        for (int slot = first; slot < end && stack.stackSize > 0; slot++) {
             if (inventory.getStackInSlot(slot) == null && inventory.isItemValidForSlot(slot, stack)) {
                 int limit = Math.min(inventory.getInventoryStackLimit(), stack.getMaxStackSize());
                 inventory.setInventorySlotContents(slot, stack.splitStack(Math.min(limit, stack.stackSize)));

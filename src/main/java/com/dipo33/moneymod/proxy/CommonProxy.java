@@ -17,7 +17,7 @@ public class CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         ModItems.register();
         ModBlocks.register();
-        ModPacketHandler.registerPackets();
+        ModPacketHandler.registerMessages();
         MoneyConfig.loadConfiguration(event);
     }
 

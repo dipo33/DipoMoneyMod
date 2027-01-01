@@ -1,33 +1,92 @@
 package com.dipo33.moneymod.tileentity;
 
-import com.dipo33.moneymod.item.CreditCardData;
-import com.dipo33.moneymod.migration.LegacyCreditCard;
-import com.dipo33.moneymod.network.ModPacketHandler;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
+import com.dipo33.moneymod.util.ItemUtils;
 import com.dipo33.moneymod.util.MoneyUtils;
-import com.dipo33.moneymod.world.AccountWorldSavedData;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.network.play.server.S2FPacketSetSlot;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraftforge.common.util.Constants;
+
+import java.util.stream.IntStream;
 
 public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
-    public static final int INV_SIZE = 36;
-    private static final int[] SLOTS_TOP = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
-    private static final int[] SLOTS_SIDE = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
-    private static final int[] SLOTS_BOTTOM = {18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35};
+    public static final int INPUT_SLOTS = 18;
+    public static final int OUTPUT_SLOTS = 18;
+    public static final int INV_SIZE = INPUT_SLOTS + OUTPUT_SLOTS;
 
-    public boolean openable = true;
-    public int attempts = 3;
-    private ItemStack[] inventory = new ItemStack[INV_SIZE];
+    private static final String INVENTORY_KEY = "ATMItems";
+    private static final String SLOT_KEY = "Slot";
+    private static final String CUSTOM_NAME_KEY = "CustomName";
+    private static final int BOTTOM_SIDE = 0;
+    private static final int STACK_LIMIT = 64;
+    private static final double MAX_DISTANCE_SQUARED = 64.0;
+    private static final int[] ACCESSIBLE_INPUT_SLOTS = IntStream.range(0, INPUT_SLOTS).toArray();
+    private static final int[] ACCESSIBLE_OUTPUT_SLOTS = IntStream.range(INPUT_SLOTS, INV_SIZE).toArray();
+
+    private boolean isAvailable = true;
     private String customName;
-    private EntityPlayer user;
+    private ItemStack[] inventory = new ItemStack[INV_SIZE];
+
+    @Override
+    public void readFromNBT(NBTTagCompound nbt) {
+        super.readFromNBT(nbt);
+
+        final NBTTagList items = nbt.getTagList(INVENTORY_KEY, Constants.NBT.TAG_COMPOUND);
+        this.inventory = new ItemStack[INV_SIZE];
+        for (int i = 0; i < items.tagCount(); ++i) {
+            final NBTTagCompound item = items.getCompoundTagAt(i);
+            final int slot = item.getByte(SLOT_KEY) & 255;
+            if (slot < INV_SIZE)
+                this.inventory[slot] = ItemStack.loadItemStackFromNBT(item);
+        }
+
+        if (nbt.hasKey(CUSTOM_NAME_KEY, Constants.NBT.TAG_STRING))
+            this.customName = nbt.getString(CUSTOM_NAME_KEY);
+    }
+
+    @Override
+    public void writeToNBT(NBTTagCompound nbt) {
+        super.writeToNBT(nbt);
+
+        final NBTTagList items = new NBTTagList();
+        for (int slot = 0; slot < INV_SIZE; ++slot) {
+            if (this.inventory[slot] != null) {
+                final NBTTagCompound item = new NBTTagCompound();
+                item.setByte(SLOT_KEY, (byte) slot);
+                this.inventory[slot].writeToNBT(item);
+                items.appendTag(item);
+            }
+        }
+        nbt.setTag(INVENTORY_KEY, items);
+
+        if (this.customName != null)
+            nbt.setString(CUSTOM_NAME_KEY, this.customName);
+    }
+
+    /**
+     * Sends the custom name to the client.
+     */
+    @Override
+    public Packet getDescriptionPacket() {
+        final NBTTagCompound nbt = new NBTTagCompound();
+        if (this.customName != null)
+            nbt.setString(CUSTOM_NAME_KEY, this.customName);
+        return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 0, nbt);
+    }
+
+    @Override
+    public void onDataPacket(NetworkManager networkManager, S35PacketUpdateTileEntity packet) {
+        final NBTTagCompound nbt = packet.func_148857_g();
+        if (nbt.hasKey(CUSTOM_NAME_KEY, Constants.NBT.TAG_STRING))
+            this.customName = nbt.getString(CUSTOM_NAME_KEY);
+    }
 
     @Override
     public int getSizeInventory() {
@@ -45,57 +104,13 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
         if (stack != null) {
             if (stack.stackSize > count) {
                 stack = stack.splitStack(count);
+                markDirty();
             } else {
                 setInventorySlotContents(slot, null);
             }
         }
 
         return stack;
-    }
-
-    public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
-        for (int i = 18; i < 36; i++) {
-            if (stack == null || stack.stackSize == 0)
-                return;
-            if (getStackInSlot(i) == null || getStackInSlot(i).stackSize == 0) {
-                setInventorySlotContents(i, stack);
-                ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, stack));
-                return;
-            } else if (getStackInSlot(i).getItem() == stack.getItem() && getStackInSlot(i).stackSize != 64) {
-                int newAmount = getStackInSlot(i).stackSize + stack.stackSize;
-                if (newAmount < 65) {
-                    setInventorySlotContents(i, new ItemStack(stack.getItem(), newAmount));
-                    ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, getStackInSlot(i)));
-                    return;
-                } else {
-                    int amountToRemove = 64 - getStackInSlot(i).stackSize;
-                    setInventorySlotContents(i, new ItemStack(stack.getItem(), 64));
-                    ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, getStackInSlot(i)));
-                    stack = new ItemStack(stack.getItem(), stack.stackSize - amountToRemove);
-                }
-            }
-        }
-
-        if (stack != null && stack.stackSize != 0) {
-            EntityItem item = new EntityItem(player.worldObj, x, y, z, stack);
-            player.worldObj.spawnEntityInWorld(item);
-        }
-    }
-
-    public int depositMoney(EntityPlayer player) {
-        int balance = 0;
-
-        for (int i = 0; i < 18; i++) {
-            ItemStack stack = getStackInSlot(i);
-            if (!MoneyUtils.hasMonetaryValue(stack))
-                continue;
-
-            balance += MoneyUtils.getValueInCents(stack);
-            setInventorySlotContents(i, null);
-            ((EntityPlayerMP) player).playerNetServerHandler.sendPacket(new S2FPacketSetSlot(player.openContainer.windowId, i, null));
-        }
-
-        return balance;
     }
 
     @Override
@@ -113,6 +128,7 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
         if (stack != null && stack.stackSize > getInventoryStackLimit()) {
             stack.stackSize = getInventoryStackLimit();
         }
+        markDirty();
     }
 
     @Override
@@ -122,59 +138,23 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     @Override
     public boolean hasCustomInventoryName() {
-        return customName != null && customName.length() > 0;
+        return customName != null;
     }
 
-    // The item list is read and written much like in WalletInventory, consider extracting it when reworking the ATM
-    @Override
-    public void readFromNBT(NBTTagCompound nbt) {
-        super.readFromNBT(nbt);
-        NBTTagList nbttaglist = nbt.getTagList("ATMItems", 10);
-        this.inventory = new ItemStack[this.getSizeInventory()];
-
-        if (nbt.hasKey("CustomName", 8)) {
-            this.customName = nbt.getString("CustomName");
-        }
-
-        for (int i = 0; i < nbttaglist.tagCount(); ++i) {
-            NBTTagCompound nbttagcompound1 = nbttaglist.getCompoundTagAt(i);
-            int j = nbttagcompound1.getByte("Slot") & 255;
-
-            if (j >= 0 && j < this.inventory.length) {
-                this.inventory[j] = ItemStack.loadItemStackFromNBT(nbttagcompound1);
-            }
-        }
-    }
-
-    @Override
-    public void writeToNBT(NBTTagCompound nbt) {
-        super.writeToNBT(nbt);
-        NBTTagList nbttaglist = new NBTTagList();
-
-        for (int i = 0; i < this.inventory.length; ++i) {
-            if (this.inventory[i] != null) {
-                NBTTagCompound nbttagcompound1 = new NBTTagCompound();
-                nbttagcompound1.setByte("Slot", (byte) i);
-                this.inventory[i].writeToNBT(nbttagcompound1);
-                nbttaglist.appendTag(nbttagcompound1);
-            }
-        }
-
-        nbt.setTag("ATMItems", nbttaglist);
-
-        if (this.hasCustomInventoryName()) {
-            nbt.setString("CustomName", this.customName);
-        }
+    public void setCustomName(String customName) {
+        this.customName = customName;
+        markDirty();
     }
 
     @Override
     public int getInventoryStackLimit() {
-        return 64;
+        return STACK_LIMIT;
     }
 
     @Override
     public boolean isUseableByPlayer(EntityPlayer player) {
-        return true;
+        return worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
+            && player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= MAX_DISTANCE_SQUARED;
     }
 
     @Override
@@ -192,38 +172,66 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
-        return side == 0 ? SLOTS_BOTTOM : (side == 1 ? SLOTS_TOP : SLOTS_SIDE);
+        if (side == BOTTOM_SIDE)
+            return ACCESSIBLE_OUTPUT_SLOTS;
+        return ACCESSIBLE_INPUT_SLOTS;
     }
 
     @Override
     public boolean canInsertItem(int slot, ItemStack stack, int side) {
-        return (slot > -1 && slot < 18 && side != 0 && isItemValidForSlot(slot, stack));
+        return slot < INPUT_SLOTS && side != BOTTOM_SIDE && isItemValidForSlot(slot, stack);
     }
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
-        return (slot > 17 && slot < 36 && side == 0);
+        return slot >= INPUT_SLOTS && side == BOTTOM_SIDE;
     }
 
-    public EntityPlayer getUser() {
-        return user;
+    public int getDepositValue() {
+        int value = 0;
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            value += MoneyUtils.getValueInCents(getStackInSlot(i));
+        }
+        return value;
     }
 
-    public void setUser(EntityPlayer user) {
-        this.user = user;
-        ItemStack creditCard = user.getHeldItem();
-        LegacyCreditCard.upgrade(creditCard, user.worldObj);
-
-        ModPacketHandler.sendTo(getStartMessage(CreditCardData.get(creditCard)), (EntityPlayerMP) this.user);
+    /**
+     * Empties the money out of the input slots.
+     *
+     * @return its value in cents
+     */
+    public int deposit() {
+        final int value = getDepositValue();
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            if (MoneyUtils.hasMonetaryValue(getStackInSlot(i)))
+                setInventorySlotContents(i, null);
+        }
+        return value;
     }
 
-    private AtmMovingTextMessage getStartMessage(CreditCardData card) {
-        if (!card.hasOwner())
-            return new AtmMovingTextMessage("msg.atm.not_signed", (short) 0);
+    /**
+     * Puts money of the given value in the output slots.
+     *
+     * @return the value in cents that didn't fit
+     */
+    public int withdraw(int value) {
+        int leftover = 0;
+        for (ItemStack stack : MoneyUtils.getStacksForValue(value)) {
+            ItemUtils.insertItemStacked(this, stack, INPUT_SLOTS, INV_SIZE);
+            leftover += MoneyUtils.getValueInCents(stack);
+        }
+        return leftover;
+    }
 
-        AccountWorldSavedData data = AccountWorldSavedData.get(user.worldObj);
-        if (data.getCardPIN(card.getCardNumber()) == null)
-            return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
-        return new AtmMovingTextMessage("msg.atm.login", (short) 2, data.getPlayerName(card.getOwner()));
+    public boolean isAvailable() {
+        return isAvailable;
+    }
+
+    public void lockAtm() {
+        isAvailable = false;
+    }
+
+    public void freeAtm() {
+        isAvailable = true;
     }
 }
