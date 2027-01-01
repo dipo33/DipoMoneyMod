@@ -13,6 +13,10 @@ public class DataGenerators {
     public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         ForgeBlockTagsProvider blockTags = new ForgeBlockTagsProvider(generator, event.getExistingFileHelper());
+        if (event.includeClient()) {
+            generator.addProvider(new ModBlockStateProvider(generator, event.getExistingFileHelper()));
+            generator.addProvider(new ModItemModelProvider(generator, event.getExistingFileHelper()));
+        }
         if (event.includeServer()) {
             generator.addProvider(new ModRecipeProvider(generator));
             generator.addProvider(new ModLootTableProvider(generator));
