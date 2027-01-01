@@ -14,6 +14,7 @@ import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
 import net.minecraft.loot.LootTableManager;
 import net.minecraft.loot.conditions.SurvivesExplosion;
+import net.minecraft.loot.functions.CopyName;
 import net.minecraft.util.ResourceLocation;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -42,7 +43,8 @@ public abstract class BaseLootTableProvider extends LootTableProvider {
         LootPool.Builder builder = LootPool.builder()
             .name(name)
             .rolls(ConstantRange.of(1))
-            .addEntry(ItemLootEntry.builder(block))
+            .addEntry(ItemLootEntry.builder(block)
+                .acceptFunction(CopyName.builder(CopyName.Source.BLOCK_ENTITY)))
             .acceptCondition(SurvivesExplosion.builder());
         return LootTable.builder().addLootPool(builder);
     }
