@@ -1,36 +1,37 @@
 package com.dipo33.moneymod.tileentity;
 
-import com.dipo33.moneymod.capability.ICreditCardInfo;
-import com.dipo33.moneymod.capability.provider.CreditCardProvider;
-import com.dipo33.moneymod.migration.LegacyCreditCard;
-import com.dipo33.moneymod.network.message.client.AtmMovingTextMessage;
 import com.dipo33.moneymod.util.MoneyUtils;
-import com.dipo33.moneymod.world.AccountWorldSavedData;
-import net.minecraft.entity.item.EntityItem;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.play.server.SPacketSetSlot;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.world.IWorldNameable;
 import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.items.CapabilityItemHandler;
 import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.wrapper.RangedWrapper;
 
 import javax.annotation.Nullable;
-import java.util.Objects;
 
-public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
+public class AtmTileEntity extends TileEntity implements IWorldNameable {
 
-    public static final int INV_SIZE = 36;
+    public static final int INPUT_SLOTS = 18;
+    public static final int OUTPUT_SLOTS = 18;
+    public static final int INV_SIZE = INPUT_SLOTS + OUTPUT_SLOTS;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
+    private static final String INVENTORY_KEY = "Inventory";
+    private static final String CUSTOM_NAME_KEY = "CustomName";
+
+    private boolean isAvailable = true;
+    @Nullable
+    private String customName;
+
+    public final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return MoneyUtils.hasMonetaryValue(stack);
@@ -47,88 +48,49 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
             markDirty();
         }
     };
-    private final IItemHandler inputInventory = new RangedWrapper(inventory, 0, 18) {
+    private final IItemHandler inputInventory = new RangedWrapper(inventory, 0, INPUT_SLOTS) {
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             return ItemStack.EMPTY;
         }
     };
-    private final IItemHandler outputInventory = new RangedWrapper(inventory, 18, 36) {
+    private final IItemHandler outputInventory = new RangedWrapper(inventory, INPUT_SLOTS, INV_SIZE) {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             return stack;
         }
     };
-    public boolean openable = true;
-    public int attempts = 3;
-    private String customName;
-    private EntityPlayer user;
-    private EnumHand hand;
-
-    public void withdrawMoney(ItemStack stack, EntityPlayer player, int x, int y, int z) {
-        IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
-        for (int i = 18; i < 36; i++) {
-            if (stack.isEmpty())
-                return;
-            stack = inventory.insertItem(i, stack, false);
-            ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, inventory.getStackInSlot(i)));
-        }
-
-        if (!stack.isEmpty()) {
-            EntityItem item = new EntityItem(player.world, x, y, z, stack);
-            player.world.spawnEntity(item);
-        }
-        markDirty();
-    }
-
-    public int depositMoney(EntityPlayer player) {
-        int balance = 0;
-        IItemHandler inventory = Objects.requireNonNull(this.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
-
-        for (int i = 0; i < 18; i++) {
-            ItemStack stack = inventory.getStackInSlot(i);
-            if (!MoneyUtils.hasMonetaryValue(stack))
-                continue;
-
-            balance += MoneyUtils.getValueInCents(stack);
-            inventory.extractItem(i, 64, false);
-            ((EntityPlayerMP) player).connection.sendPacket(new SPacketSetSlot(player.openContainer.windowId, i, ItemStack.EMPTY));
-        }
-        markDirty();
-
-        return balance;
-    }
 
     @Override
     public NBTTagCompound getUpdateTag() {
         NBTTagCompound nbt = super.getUpdateTag();
         if (hasCustomName()) {
-            nbt.setString("CustomName", this.customName);
+            nbt.setString(CUSTOM_NAME_KEY, this.customName);
         }
         return nbt;
     }
 
     @Override
     public void handleUpdateTag(NBTTagCompound tag) {
-        if (tag.hasKey("CustomName"))
-            this.customName = tag.getString("CustomName");
+        if (tag.hasKey(CUSTOM_NAME_KEY))
+            this.customName = tag.getString(CUSTOM_NAME_KEY);
         super.handleUpdateTag(tag);
     }
 
     @Override
     public void readFromNBT(NBTTagCompound compound) {
-        this.inventory.deserializeNBT(compound.getCompoundTag("Inventory"));
-        if (compound.hasKey("CustomName")) {
-            this.customName = compound.getString("CustomName");
-        }
         super.readFromNBT(compound);
+        this.inventory.deserializeNBT(compound.getCompoundTag(INVENTORY_KEY));
+        if (compound.hasKey(CUSTOM_NAME_KEY)) {
+            this.customName = compound.getString(CUSTOM_NAME_KEY);
+        }
     }
 
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound compound) {
-        compound.setTag("Inventory", this.inventory.serializeNBT());
+        compound.setTag(INVENTORY_KEY, this.inventory.serializeNBT());
         if (this.hasCustomName()) {
-            compound.setString("CustomName", this.customName);
+            compound.setString(CUSTOM_NAME_KEY, this.customName);
         }
         return super.writeToNBT(compound);
     }
@@ -150,38 +112,71 @@ public class AtmTileEntity extends TileEntity implements ICapabilityProvider {
         return CapabilityItemHandler.ITEM_HANDLER_CAPABILITY.cast(handler);
     }
 
-    public void setUser(EntityPlayer user, EnumHand hand) {
-        this.user = user;
-        this.hand = hand;
+    @Override
+    public String getName() {
+        return customName != null ? customName : getBlockType().getTranslationKey() + ".name";
     }
 
-    public EnumHand getHand() {
-        return hand;
+    @Override
+    public boolean hasCustomName() {
+        return customName != null && !customName.isEmpty();
     }
 
-    public IMessage init() {
-        ItemStack creditCard = user.getHeldItem(this.hand);
-        LegacyCreditCard.upgrade(creditCard, user.world);
-
-        ICreditCardInfo card = CreditCardProvider.get(creditCard);
-        if (!card.hasOwner())
-            return new AtmMovingTextMessage("msg.atm.not_signed", (short) 0);
-
-        AccountWorldSavedData data = AccountWorldSavedData.get(user.world);
-        if (data.getCardPIN(card.getCardNumber()) == null)
-            return new AtmMovingTextMessage("msg.atm.create_pin", (short) 1);
-        return new AtmMovingTextMessage("msg.atm.login", (short) 2, data.getPlayerName(card.getOwner()));
-    }
-
-    public String getCustomName() {
-        return customName;
+    @Override
+    public ITextComponent getDisplayName() {
+        return hasCustomName() ? new TextComponentString(getName()) : new TextComponentTranslation(getName());
     }
 
     public void setCustomName(String customName) {
         this.customName = customName;
+        markDirty();
     }
 
-    public boolean hasCustomName() {
-        return customName != null && !customName.isEmpty();
+    public int getDepositValue() {
+        int value = 0;
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            value += MoneyUtils.getValueInCents(inventory.getStackInSlot(i));
+        }
+        return value;
+    }
+
+    /**
+     * Empties the money out of the input slots.
+     *
+     * @return its value in cents
+     */
+    public int deposit() {
+        final int value = getDepositValue();
+        for (int i = 0; i < INPUT_SLOTS; i++) {
+            if (MoneyUtils.hasMonetaryValue(inventory.getStackInSlot(i)))
+                inventory.setStackInSlot(i, ItemStack.EMPTY);
+        }
+        return value;
+    }
+
+    /**
+     * Puts money of the given value in the output slots.
+     *
+     * @return the value in cents that didn't fit
+     */
+    public int withdraw(int value) {
+        final IItemHandler output = new RangedWrapper(inventory, INPUT_SLOTS, INV_SIZE);
+        int leftover = 0;
+        for (ItemStack stack : MoneyUtils.getStacksForValue(value)) {
+            leftover += MoneyUtils.getValueInCents(ItemHandlerHelper.insertItemStacked(output, stack, false));
+        }
+        return leftover;
+    }
+
+    public boolean isAvailable() {
+        return isAvailable;
+    }
+
+    public void lockAtm() {
+        isAvailable = false;
+    }
+
+    public void freeAtm() {
+        isAvailable = true;
     }
 }

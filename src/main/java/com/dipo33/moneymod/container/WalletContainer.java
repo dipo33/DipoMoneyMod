@@ -1,66 +1,41 @@
 package com.dipo33.moneymod.container;
 
 import com.dipo33.moneymod.capability.provider.WalletProvider;
-import com.dipo33.moneymod.container.slot.LockedSlot;
 import com.dipo33.moneymod.item.WalletItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.ClickType;
-import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
-public class WalletContainer extends Container {
+public class WalletContainer extends HeldItemContainer {
 
-    public static final int COLUMNS = 9;
-    public static final int SLOT_SIZE = 18;
     public static final int ROWS = WalletProvider.INV_SIZE / COLUMNS;
     public static final int AUTO_PICKUP_BUTTON = 0;
 
-    private static final int OFFHAND_SLOT = 40;
-
-    /**
-     * Player inventory index of the opened wallet.
-     */
-    private final int openedWalletIndex;
-    private final ItemStack wallet;
+    private static final int SLOTS_LEFT = 8;
+    private static final int SLOTS_TOP = 18;
+    private static final int INVENTORY_GAP = 13;
 
     public WalletContainer(InventoryPlayer playerInventory, EnumHand hand) {
-        this.openedWalletIndex = hand == EnumHand.MAIN_HAND ? playerInventory.currentItem : OFFHAND_SLOT;
-        this.wallet = playerInventory.player.getHeldItem(hand);
-        IItemHandler walletInventory = WalletItem.getInventory(this.wallet);
+        super(playerInventory, hand);
+
+        IItemHandler walletInventory = WalletItem.getInventory(this.heldStack);
 
         for (int row = 0; row < ROWS; ++row) {
             for (int col = 0; col < COLUMNS; ++col) {
                 this.addSlotToContainer(new SlotItemHandler(walletInventory, col + row * COLUMNS,
-                    8 + col * SLOT_SIZE, 18 + row * SLOT_SIZE));
+                    SLOTS_LEFT + col * SLOT_SIZE, SLOTS_TOP + row * SLOT_SIZE));
             }
         }
 
-        for (int row = 0; row < 3; ++row) {
-            for (int col = 0; col < COLUMNS; ++col) {
-                this.addSlotToContainer(new Slot(playerInventory, col + row * COLUMNS + COLUMNS,
-                    8 + col * SLOT_SIZE, 31 + ROWS * SLOT_SIZE + row * SLOT_SIZE));
-            }
-        }
-
-        for (int col = 0; col < COLUMNS; ++col) {
-            int x = 8 + col * SLOT_SIZE;
-            int y = 89 + ROWS * SLOT_SIZE;
-            this.addSlotToContainer(col == this.openedWalletIndex ? new LockedSlot(playerInventory, col, x, y) : new Slot(playerInventory, col, x, y));
-        }
-    }
-
-    @Override
-    public boolean canInteractWith(EntityPlayer player) {
-        return player.inventory.getStackInSlot(this.openedWalletIndex) == this.wallet;
+        addPlayerSlots(playerInventory, SLOTS_LEFT, SLOTS_TOP + ROWS * SLOT_SIZE + INVENTORY_GAP);
     }
 
     public boolean isAutoPickupEnabled(InventoryPlayer playerInventory) {
-        return WalletItem.isAutoPickupEnabled(playerInventory.getStackInSlot(this.openedWalletIndex));
+        return WalletItem.isAutoPickupEnabled(playerInventory.getStackInSlot(this.heldIndex));
     }
 
     /**
@@ -70,7 +45,7 @@ public class WalletContainer extends Container {
     public boolean enchantItem(EntityPlayer player, int id) {
         if (id != AUTO_PICKUP_BUTTON)
             return false;
-        WalletItem.toggleAutoPickup(player.inventory.getStackInSlot(this.openedWalletIndex));
+        WalletItem.toggleAutoPickup(player.inventory.getStackInSlot(this.heldIndex));
         return true;
     }
 
@@ -105,15 +80,5 @@ public class WalletContainer extends Container {
         }
 
         return returnStack;
-    }
-
-    @Override
-    public ItemStack slotClick(int slotId, int dragType, ClickType clickType, EntityPlayer player) {
-        // A swap only asks the hovered slot, not the one it swaps with
-        if (clickType == ClickType.SWAP && dragType == this.openedWalletIndex) {
-            return ItemStack.EMPTY;
-        }
-
-        return super.slotClick(slotId, dragType, clickType, player);
     }
 }

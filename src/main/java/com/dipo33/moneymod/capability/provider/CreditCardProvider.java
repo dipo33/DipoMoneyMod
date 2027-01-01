@@ -18,10 +18,13 @@ public class CreditCardProvider implements ICapabilitySerializable<NBTBase> {
     @CapabilityInject(ICreditCardInfo.class)
     public static final Capability<ICreditCardInfo> CREDIT_CARD_CAPABILITY = injected();
 
-    private final ICreditCardInfo instance = CREDIT_CARD_CAPABILITY.getDefaultInstance();
+    private final ICreditCardInfo instance = Objects.requireNonNull(CREDIT_CARD_CAPABILITY.getDefaultInstance());
 
     public static ICreditCardInfo get(ItemStack stack) {
-        return Objects.requireNonNull(stack.getCapability(CREDIT_CARD_CAPABILITY, null), "Null CreditCard capability");
+        final ICreditCardInfo card = stack.getCapability(CREDIT_CARD_CAPABILITY, null);
+        if (card == null)
+            throw new IllegalStateException("Credit card without card data: " + stack);
+        return card;
     }
 
     @Override
@@ -37,7 +40,7 @@ public class CreditCardProvider implements ICapabilitySerializable<NBTBase> {
 
     @Override
     public NBTBase serializeNBT() {
-        return CREDIT_CARD_CAPABILITY.writeNBT(instance, null);
+        return Objects.requireNonNull(CREDIT_CARD_CAPABILITY.writeNBT(instance, null));
     }
 
     @Override

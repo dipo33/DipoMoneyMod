@@ -20,5 +20,7 @@ public interface ICreditCardInfo {
 
     void setCardNumber(int number);
 
-    // TODO: login attempts
+    int getFailedAttempts();
+
+    void setFailedAttempts(int failedAttempts);
 }

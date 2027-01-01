@@ -16,10 +16,7 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraftforge.items.CapabilityItemHandler;
-import net.minecraftforge.items.IItemHandler;
-
-import java.util.Objects;
+import net.minecraftforge.items.ItemStackHandler;
 
 public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
 
@@ -78,10 +75,20 @@ public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
     @Override
     public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
         world.setBlockState(pos, state.withProperty(FACING, placer.getHorizontalFacing().getOpposite()), 2);
-        TileEntity atm = world.getTileEntity(pos);
+        final TileEntity tileEntity = world.getTileEntity(pos);
+        if (stack.hasDisplayName() && tileEntity instanceof AtmTileEntity)
+            ((AtmTileEntity) tileEntity).setCustomName(stack.getDisplayName());
+    }
 
-        if (atm instanceof AtmTileEntity)
-            ((AtmTileEntity) atm).setCustomName(stack.getDisplayName());
+    @Override
+    public void breakBlock(World world, BlockPos pos, IBlockState state) {
+        final TileEntity tileEntity = world.getTileEntity(pos);
+        if (tileEntity instanceof AtmTileEntity) {
+            final ItemStackHandler inventory = ((AtmTileEntity) tileEntity).inventory;
+            for (int slot = 0; slot < inventory.getSlots(); ++slot)
+                InventoryHelper.spawnItemStack(world, pos.getX(), pos.getY(), pos.getZ(), inventory.getStackInSlot(slot));
+        }
+        super.breakBlock(world, pos, state);
     }
 
     public IBlockState getStateFromMeta(int meta) {
@@ -112,23 +119,5 @@ public class AtmBlock extends MoneyBlock implements ITileEntityProvider {
     @Override
     protected BlockStateContainer createBlockState() {
         return new BlockStateContainer(this, FACING);
-    }
-
-    @Override
-    public void breakBlock(World world, BlockPos pos, IBlockState state) {
-        if (world.getTileEntity(pos) instanceof AtmTileEntity) {
-            AtmTileEntity te = (AtmTileEntity) world.getTileEntity(pos);
-            IItemHandler cap = Objects.requireNonNull(te.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null));
-
-            for (int i = 0; i < cap.getSlots(); ++i) {
-                ItemStack itemstack = cap.getStackInSlot(i);
-
-                if (!itemstack.isEmpty()) {
-                    InventoryHelper.spawnItemStack(world, pos.getX(), pos.getY(), pos.getZ(), itemstack);
-                }
-            }
-        }
-
-        super.breakBlock(world, pos, state);
     }
 }

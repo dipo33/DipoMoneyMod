@@ -10,12 +10,14 @@ public class CreditCardInfo implements ICreditCardInfo {
     private UUID owner = UUID.randomUUID();
     private boolean hasOwner = false;
     private int cardNumber = -1;
+    private int failedAttempts = 0;
 
     @Override
     public void init(UUID owner, World world) {
         this.owner = owner;
         this.hasOwner = true;
         this.cardNumber = AccountWorldSavedData.get(world).getNextCardID();
+        this.failedAttempts = 0;
     }
 
     @Override
@@ -46,5 +48,15 @@ public class CreditCardInfo implements ICreditCardInfo {
     @Override
     public void setCardNumber(int cardNumber) {
         this.cardNumber = cardNumber;
+    }
+
+    @Override
+    public int getFailedAttempts() {
+        return failedAttempts;
+    }
+
+    @Override
+    public void setFailedAttempts(int failedAttempts) {
+        this.failedAttempts = failedAttempts;
     }
 }
