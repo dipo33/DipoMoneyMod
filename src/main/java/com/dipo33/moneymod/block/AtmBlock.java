@@ -2,6 +2,7 @@ package com.dipo33.moneymod.block;
 
 import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.HorizontalBlock;
@@ -9,6 +10,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.inventory.InventoryHelper;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.state.StateContainer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Direction;
@@ -42,8 +44,15 @@ public class AtmBlock extends HorizontalBlock {
     @Override
     public void onBlockPlacedBy(World world, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         final TileEntity tileEntity = world.getTileEntity(pos);
-        if (stack.hasDisplayName() && tileEntity instanceof AtmTileEntity)
-            ((AtmTileEntity) tileEntity).setCustomName(stack.getDisplayName());
+        if (!(tileEntity instanceof AtmTileEntity))
+            return;
+
+        final AtmTileEntity atm = (AtmTileEntity) tileEntity;
+        if (stack.hasDisplayName())
+            atm.setCustomName(stack.getDisplayName());
+        final CompoundNBT tag = stack.getTag();
+        if (tag != null && tag.contains(VanillaConstants.REPAIR_COST_KEY))
+            atm.setRepairCost(stack.getRepairCost());
     }
 
     @Override

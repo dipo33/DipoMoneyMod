@@ -3,6 +3,7 @@ package com.dipo33.moneymod.tileentity;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModTileEntityTypes;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
@@ -34,6 +35,8 @@ public class AtmTileEntity extends TileEntity implements INameable {
     private boolean isAvailable = true;
     @Nullable
     private ITextComponent customName;
+    @Nullable
+    private Integer repairCost;
 
     public final ItemStackHandler inventory = new ItemStackHandler(INV_SIZE) {
         @Override
@@ -72,6 +75,8 @@ public class AtmTileEntity extends TileEntity implements INameable {
         inventory.deserializeNBT(compound.getCompound(INVENTORY_KEY));
         if (compound.contains(CUSTOM_NAME_KEY, Constants.NBT.TAG_STRING))
             customName = ITextComponent.Serializer.getComponentFromJson(compound.getString(CUSTOM_NAME_KEY));
+        if (compound.contains(VanillaConstants.REPAIR_COST_KEY, Constants.NBT.TAG_INT))
+            repairCost = compound.getInt(VanillaConstants.REPAIR_COST_KEY);
     }
 
     @Override
@@ -79,6 +84,8 @@ public class AtmTileEntity extends TileEntity implements INameable {
         compound.put(INVENTORY_KEY, inventory.serializeNBT());
         if (customName != null)
             compound.putString(CUSTOM_NAME_KEY, ITextComponent.Serializer.toJson(customName));
+        if (repairCost != null)
+            compound.putInt(VanillaConstants.REPAIR_COST_KEY, repairCost);
         return super.write(compound);
     }
 
@@ -112,6 +119,11 @@ public class AtmTileEntity extends TileEntity implements INameable {
 
     public void setCustomName(ITextComponent customName) {
         this.customName = customName;
+        markDirty();
+    }
+
+    public void setRepairCost(int repairCost) {
+        this.repairCost = repairCost;
         markDirty();
     }
 

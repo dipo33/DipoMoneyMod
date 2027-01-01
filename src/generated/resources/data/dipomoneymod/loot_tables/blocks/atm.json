@@ -11,6 +11,17 @@
             {
               "function": "minecraft:copy_name",
               "source": "block_entity"
+            },
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "RepairCost",
+                  "target": "RepairCost",
+                  "op": "replace"
+                }
+              ]
             }
           ],
           "name": "dipomoneymod:atm"
