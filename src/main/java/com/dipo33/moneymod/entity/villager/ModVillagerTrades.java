@@ -34,23 +34,24 @@ public class ModVillagerTrades {
 
     static class ExchangeTrade implements VillagerTrades.ITrade {
 
+        // Keeps trading reputation and demand from changing prices, which allows selling for more than was paid
+        private static final float PRICE_MULTIPLIER = 0.0F;
+
         private final ItemStack price;
         private final ItemStack result;
         private final int maxUses;
         private final int xpValue;
-        private final float priceMultiplier;
 
         public ExchangeTrade(ItemStack price, ItemStack result, int maxUses, int xpValue) {
             this.price = price;
             this.result = result;
             this.maxUses = maxUses;
             this.xpValue = xpValue;
-            this.priceMultiplier = 0.05F;
         }
 
         @Override
         public MerchantOffer getOffer(Entity trader, Random rand) {
-            return new MerchantOffer(price, result, maxUses, xpValue, priceMultiplier);
+            return new MerchantOffer(price, result, maxUses, xpValue, PRICE_MULTIPLIER);
         }
     }
 }
