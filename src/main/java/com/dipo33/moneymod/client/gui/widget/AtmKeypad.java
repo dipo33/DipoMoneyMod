@@ -3,6 +3,7 @@ package com.dipo33.moneymod.client.gui.widget;
 import com.dipo33.moneymod.atm.AtmSession;
 
 import java.math.BigDecimal;
+import java.util.Collections;
 
 /**
  * What the player has typed on the ATM's keys, either a PIN or an amount.
@@ -10,6 +11,8 @@ import java.math.BigDecimal;
 public class AtmKeypad {
 
     private static final String EURO = "€";
+    private static final String MASKED_DIGIT = "*";
+    private static final String MASKED_DIGIT_GAP = "  ";
     private static final int MAX_AMOUNT_LENGTH = 7;
     private static final int DECIMALS = 2;
 
@@ -59,14 +62,18 @@ public class AtmKeypad {
     }
 
     public String getMaskedPin() {
-        final StringBuilder masked = new StringBuilder();
-        for (int i = 0; i < input.length(); i++) {
-            masked.append(" * ");
-        }
-        return masked.toString();
+        return mask(input.length());
+    }
+
+    public static String getFullPinMask() {
+        return mask(AtmSession.PIN_LENGTH);
     }
 
     public String getAmountText() {
         return (input.length() == 0 ? "0" : input.toString()) + EURO;
+    }
+
+    private static String mask(int length) {
+        return String.join(MASKED_DIGIT_GAP, Collections.nCopies(length, MASKED_DIGIT));
     }
 }
