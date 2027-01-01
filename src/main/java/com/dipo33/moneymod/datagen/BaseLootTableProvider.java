@@ -1,5 +1,6 @@
 package com.dipo33.moneymod.datagen;
 
+import com.dipo33.moneymod.util.VanillaConstants;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.block.Block;
@@ -16,6 +17,7 @@ import net.minecraft.world.storage.loot.LootTable;
 import net.minecraft.world.storage.loot.LootTableManager;
 import net.minecraft.world.storage.loot.conditions.SurvivesExplosion;
 import net.minecraft.world.storage.loot.functions.CopyName;
+import net.minecraft.world.storage.loot.functions.CopyNbt;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -44,7 +46,9 @@ public abstract class BaseLootTableProvider extends LootTableProvider {
             .name(name)
             .rolls(ConstantRange.of(1))
             .addEntry(ItemLootEntry.builder(block)
-                .acceptFunction(CopyName.builder(CopyName.Source.BLOCK_ENTITY)))
+                .acceptFunction(CopyName.builder(CopyName.Source.BLOCK_ENTITY))
+                .acceptFunction(CopyNbt.builder(CopyNbt.Source.BLOCK_ENTITY)
+                    .replaceOperation(VanillaConstants.REPAIR_COST_KEY, VanillaConstants.REPAIR_COST_KEY)))
             .acceptCondition(SurvivesExplosion.builder());
         return LootTable.builder().addLootPool(builder);
     }
