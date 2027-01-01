@@ -7,6 +7,7 @@ import com.dipo33.moneymod.client.gui.widget.AtmButton;
 import com.dipo33.moneymod.client.gui.widget.AtmKeypad;
 import com.dipo33.moneymod.client.gui.widget.ScrollingText;
 import com.dipo33.moneymod.container.AtmContainer;
+import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.network.ModPacketHandler;
 import com.dipo33.moneymod.network.message.server.AtmActionMessage;
 import net.minecraft.client.Minecraft;
@@ -127,7 +128,7 @@ public class AtmScreen extends GuiContainer {
     }
 
     private String translate(String name, Object... args) {
-        return I18n.format("container." + name, args);
+        return I18n.format(ContainerHelper.getTranslationKey(name), args);
     }
 
     private String getTypedText() {

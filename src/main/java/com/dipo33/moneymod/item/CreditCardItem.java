@@ -2,6 +2,7 @@ package com.dipo33.moneymod.item;
 
 import com.dipo33.moneymod.MoneyMod;
 import com.dipo33.moneymod.capability.provider.CreditCardProvider;
+import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
@@ -45,7 +46,7 @@ public class CreditCardItem extends Item {
         if (((AtmTileEntity) tileEntity).isAvailable())
             openAtm(player, world, pos, hand);
         else
-            player.sendMessage(new TextComponentTranslation("container.atm_not_available"));
+            player.sendMessage(new TextComponentTranslation(ContainerHelper.getTranslationKey("atm_not_available")));
         return EnumActionResult.SUCCESS;
     }
 
