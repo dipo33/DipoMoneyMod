@@ -26,6 +26,9 @@ public class AtmItemRenderer implements IItemRenderer {
 
     @Override
     public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
-        atmRenderer.renderAtm(0, 0, 0, ITEM_METADATA);
+        // Forge moves the equipped item to the center itself
+        final boolean equipped = type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
+        final double offset = equipped ? 0 : -0.5;
+        atmRenderer.renderAtm(offset, offset, offset, ITEM_METADATA);
     }
 }
