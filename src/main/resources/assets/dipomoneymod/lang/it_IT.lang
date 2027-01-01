@@ -25,6 +25,7 @@ container.dipomoneymod.wallet_auto_pickup_off=Raccolta automatica: disattivata
 
 container.dipomoneymod.atm_in=Ingresso
 container.dipomoneymod.atm_out=Uscita
+container.dipomoneymod.atm_decimal_separator=,
 container.dipomoneymod.atm_not_available=Questo sportello è occupato. Riprova più tardi.
 container.dipomoneymod.atm_choose_pin=Questa carta è nuova. Inserisci un PIN di 4 cifre per associarla al tuo conto.
 container.dipomoneymod.atm_repeat_pin=Inserisci di nuovo lo stesso PIN.
