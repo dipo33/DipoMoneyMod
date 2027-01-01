@@ -5,7 +5,7 @@
     "1": "blocks/quartz_block_side",
     "2": "blocks/quartz_block_top",
     "3": "dipomoneymod:blocks/atm",
-    "particle": "blocks/quartz_block_bottom"
+    "particle": "blocks/quartz_block_side"
   },
   "elements": [
     {
