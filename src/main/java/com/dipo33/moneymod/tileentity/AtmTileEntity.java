@@ -64,7 +64,7 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
     @Override
     public NBTTagCompound getUpdateTag() {
         NBTTagCompound nbt = super.getUpdateTag();
-        if (hasCustomName()) {
+        if (customName != null) {
             nbt.setString(CUSTOM_NAME_KEY, this.customName);
         }
         return nbt;
@@ -89,7 +89,7 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
     @Override
     public NBTTagCompound writeToNBT(NBTTagCompound compound) {
         compound.setTag(INVENTORY_KEY, this.inventory.serializeNBT());
-        if (this.hasCustomName()) {
+        if (this.customName != null) {
             compound.setString(CUSTOM_NAME_KEY, this.customName);
         }
         return super.writeToNBT(compound);
@@ -119,7 +119,7 @@ public class AtmTileEntity extends TileEntity implements IWorldNameable {
 
     @Override
     public boolean hasCustomName() {
-        return customName != null && !customName.isEmpty();
+        return customName != null;
     }
 
     @Override

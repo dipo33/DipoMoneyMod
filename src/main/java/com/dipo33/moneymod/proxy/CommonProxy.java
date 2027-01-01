@@ -23,7 +23,7 @@ public class CommonProxy {
 
     public void preInit(FMLPreInitializationEvent event) {
         CapabilityManager.INSTANCE.register(ICreditCardInfo.class, new CreditCardStorage(), CreditCardInfo::new);
-        ModPacketHandler.registerPackets();
+        ModPacketHandler.registerMessages();
         ModRegistration.registerTileEntities();
         MoneyConfig.loadConfiguration(event);
     }

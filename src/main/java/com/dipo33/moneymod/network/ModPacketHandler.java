@@ -14,24 +14,24 @@ import net.minecraftforge.fml.relauncher.Side;
 public class ModPacketHandler {
 
     private static final SimpleNetworkWrapper dispatcher = NetworkRegistry.INSTANCE.newSimpleChannel(MoneyMod.MOD_ID);
-    private static byte packetId = 0;
+    private static int id = 0;
 
-    public static final void registerPackets() {
+    public static void registerMessages() {
         ModPacketHandler.registerMessage(AtmActionMessage.Handler.class, AtmActionMessage.class);
         ModPacketHandler.registerMessage(AtmDisplayMessage.Handler.class, AtmDisplayMessage.class);
     }
 
-    private static final <REQ extends IMessage, REPLY extends IMessage> void registerMessage(Class<? extends IMessageHandler<REQ, REPLY>> handlerClass,
-                                                                                             Class<REQ> messageClass) {
+    private static <REQ extends IMessage, REPLY extends IMessage> void registerMessage(Class<? extends IMessageHandler<REQ, REPLY>> handlerClass,
+                                                                                       Class<REQ> messageClass) {
         Side side = AbstractClientMessageHandler.class.isAssignableFrom(handlerClass) ? Side.CLIENT : Side.SERVER;
-        ModPacketHandler.dispatcher.registerMessage(handlerClass, messageClass, packetId++, side);
+        ModPacketHandler.dispatcher.registerMessage(handlerClass, messageClass, id++, side);
     }
 
-    public static final void sendTo(IMessage message, EntityPlayerMP player) {
+    public static void sendTo(IMessage message, EntityPlayerMP player) {
         ModPacketHandler.dispatcher.sendTo(message, player);
     }
 
-    public static final void sendToServer(IMessage message) {
+    public static void sendToServer(IMessage message) {
         ModPacketHandler.dispatcher.sendToServer(message);
     }
 }

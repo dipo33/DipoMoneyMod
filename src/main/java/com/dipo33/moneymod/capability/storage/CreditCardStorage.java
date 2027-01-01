@@ -7,6 +7,8 @@ import net.minecraft.util.EnumFacing;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.Capability.IStorage;
 
+import java.util.Objects;
+
 public class CreditCardStorage implements IStorage<ICreditCardInfo> {
 
     private static final String HAS_OWNER_KEY = "HasOwner";
@@ -28,7 +30,7 @@ public class CreditCardStorage implements IStorage<ICreditCardInfo> {
     public void readNBT(Capability<ICreditCardInfo> capability, ICreditCardInfo instance, EnumFacing side, NBTBase nbt) {
         final NBTTagCompound compound = (NBTTagCompound) nbt;
         instance.setHasOwner(compound.getBoolean(HAS_OWNER_KEY));
-        instance.setOwner(compound.getUniqueId(OWNER_KEY));
+        instance.setOwner(Objects.requireNonNull(compound.getUniqueId(OWNER_KEY)));
         instance.setCardNumber(compound.getInteger(NUMBER_KEY));
         instance.setFailedAttempts(compound.getInteger(FAILED_ATTEMPTS_KEY));
     }
