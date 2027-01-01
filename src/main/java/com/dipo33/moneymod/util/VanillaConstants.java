@@ -21,6 +21,7 @@ public final class VanillaConstants {
     public static final int MULE_TYPE = 2;
     public static final int ZOMBIE_HORSE_TYPE = 3;
     public static final int SKELETON_HORSE_TYPE = 4;
+    public static final String REPAIR_COST_KEY = "RepairCost";
 
     private VanillaConstants() {
     }

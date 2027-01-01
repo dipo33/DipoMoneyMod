@@ -2,6 +2,7 @@ package com.dipo33.moneymod.tileentity;
 
 import com.dipo33.moneymod.util.ItemUtils;
 import com.dipo33.moneymod.util.MoneyUtils;
+import com.dipo33.moneymod.util.VanillaConstants;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
@@ -14,6 +15,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.Constants;
 
 import java.util.stream.IntStream;
+import javax.annotation.Nullable;
 
 public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
@@ -32,6 +34,8 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     private boolean isAvailable = true;
     private String customName;
+    @Nullable
+    private Integer repairCost;
     private ItemStack[] inventory = new ItemStack[INV_SIZE];
 
     @Override
@@ -49,6 +53,8 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
         if (nbt.hasKey(CUSTOM_NAME_KEY, Constants.NBT.TAG_STRING))
             this.customName = nbt.getString(CUSTOM_NAME_KEY);
+        if (nbt.hasKey(VanillaConstants.REPAIR_COST_KEY, Constants.NBT.TAG_INT))
+            this.repairCost = nbt.getInteger(VanillaConstants.REPAIR_COST_KEY);
     }
 
     @Override
@@ -68,6 +74,8 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
         if (this.customName != null)
             nbt.setString(CUSTOM_NAME_KEY, this.customName);
+        if (this.repairCost != null)
+            nbt.setInteger(VanillaConstants.REPAIR_COST_KEY, this.repairCost);
     }
 
     /**
@@ -143,6 +151,16 @@ public class AtmTileEntity extends TileEntity implements ISidedInventory {
 
     public void setCustomName(String customName) {
         this.customName = customName;
+        markDirty();
+    }
+
+    @Nullable
+    public Integer getRepairCost() {
+        return repairCost;
+    }
+
+    public void setRepairCost(int repairCost) {
+        this.repairCost = repairCost;
         markDirty();
     }
 
