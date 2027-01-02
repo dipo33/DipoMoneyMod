@@ -167,7 +167,7 @@ public class MoneyConfig {
 
         public CommonConfig(ForgeConfigSpec.Builder builder) {
             builder.push("Villager Exchanger");
-            allowExchanger = defineBoolean(builder, "allowExchanger", "Allow new villagers to become exchangers", true);
+            allowExchanger = defineBoolean(builder, "allowExchanger", "Allow new villagers to become exchangers. Only affects ATMs placed after it is changed", true);
             emeraldValue = defineInt(builder, "emeraldValue", "Value of one emerald in cents when trading with the exchanger", 300, 1);
             goldValue = defineInt(builder, "goldValue", "Value of one gold ingot in cents when trading with the exchanger", 100, 1);
             builder.pop();
