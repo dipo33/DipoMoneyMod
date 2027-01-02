@@ -11,6 +11,10 @@ This branch is for **Minecraft 1.13.2**.
 
 - Euro coins from 0.01€ to 2.00€ and banknotes from 5€ to 500€
 - Crafting recipes for exchanging between denominations
+- Wallet that can pick up money automatically
+- ATM and PIN-protected credit cards for keeping money in a bank account
+- Exchanger villager who trades money for gold ingots and emeralds, and back
+- Money dropped by mobs
 
 ## Versions
 
@@ -34,10 +38,6 @@ You need JDK 8.
 ```
 
 On NixOS, run the same commands inside `nix-shell`.
-
-## Screenshots
-
-![Screenshot 1](screenshots/Screenshot1.png)
 
 ## License
 
