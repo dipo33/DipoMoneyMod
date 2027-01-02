@@ -105,6 +105,7 @@ dependencies {
     // Recipe viewer and in-game NBT editor (/nbtedit) for debugging. Not part of the built mod.
     runtimeOnly fg.deobf('mezz.jei:jei-1.15.2:6.0.3.16')
     runtimeOnly fg.deobf('curse.maven:nbtedit-247580:2964513')
+    // runtimeOnly fg.deobf('curse.maven:waddles-251767:2916036')
 }
 
 processResources {
