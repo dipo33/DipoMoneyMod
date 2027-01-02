@@ -13,7 +13,6 @@ buildDir = file('build/1.16.5')
 
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
-apply plugin: 'maven-publish'
 
 version = System.getenv('VERSION') ?: modVersion
 group = 'com.dipo33.moneymod'
@@ -118,6 +117,8 @@ processResources {
 }
 
 jar {
+    from 'LICENSE'
+
     manifest {
         attributes([
             "Specification-Title": "dipomoneymod",
@@ -132,16 +133,3 @@ jar {
 }
 
 jar.finalizedBy('reobfJar')
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            artifact jar
-        }
-    }
-    repositories {
-        maven {
-            url "file:///${project.projectDir}/mcmodsrepo"
-        }
-    }
-}
