@@ -22,6 +22,7 @@ Earlier versions were very buggy in multiplayer, often to the point of being unu
 - Every mob can be set to drop money in the config
 - Italian translation
 - Smoother scrolling text on the ATM display
+- Nicer `€` sign in item names and on the ATM
 
 ### Fixed
 
