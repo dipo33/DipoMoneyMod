@@ -36,12 +36,12 @@ public class CreditCardItem extends Item {
 
     @Override
     public EnumActionResult onItemUse(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-        if (!(player instanceof EntityPlayerMP))
-            return EnumActionResult.PASS;
-
         final TileEntity tileEntity = world.getTileEntity(pos);
         if (!(tileEntity instanceof AtmTileEntity))
             return EnumActionResult.PASS;
+
+        if (!(player instanceof EntityPlayerMP))
+            return EnumActionResult.SUCCESS;
 
         if (((AtmTileEntity) tileEntity).isAvailable())
             openAtm(player, world, pos, hand);
