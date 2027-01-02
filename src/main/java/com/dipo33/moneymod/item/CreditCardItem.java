@@ -6,6 +6,8 @@ import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.init.ModItemGroups;
 import com.dipo33.moneymod.network.GuiHandler;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
@@ -19,7 +21,10 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
+import java.util.List;
 import javax.annotation.Nullable;
 import java.util.Objects;
 
@@ -77,5 +82,16 @@ public class CreditCardItem extends Item {
         super.readNBTShareTag(stack, nbt);
         if (nbt != null && nbt.hasKey(SHARED_CARD_KEY))
             CreditCardProvider.CREDIT_CARD_CAPABILITY.readNBT(CreditCardProvider.get(stack), null, nbt.getCompoundTag(SHARED_CARD_KEY));
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, @Nullable World world, List<String> tooltip, ITooltipFlag flag) {
+        if (!stack.hasCapability(CreditCardProvider.CREDIT_CARD_CAPABILITY, null))
+            return;
+
+        final String ownerName = CreditCardProvider.get(stack).getOwnerName();
+        if (!ownerName.isEmpty())
+            tooltip.add(I18n.format("tooltip.dipomoneymod.credit_card_owner", ownerName));
     }
 }

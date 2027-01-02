@@ -22,6 +22,8 @@ tile.atm.name=Sportello ATM
 
 entity.Villager.exchanger=Scambiatore
 
+tooltip.dipomoneymod.credit_card_owner=Intestatario: %s
+
 container.dipomoneymod.wallet_auto_pickup_on=Raccolta automatica: attiva
 container.dipomoneymod.wallet_auto_pickup_off=Raccolta automatica: disattivata
 
