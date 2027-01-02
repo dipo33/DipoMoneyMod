@@ -1,16 +1,15 @@
 package com.dipo33.moneymod.container.slot;
 
+import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.SlotItemHandler;
 
 /**
  * Only the ATM itself puts items in, the player can just take them.
  */
-public class AtmOutputSlot extends SlotItemHandler {
+public class AtmOutputSlot extends AtmSlot {
 
-    public AtmOutputSlot(IItemHandler inventory, int index, int x, int y) {
-        super(inventory, index, x, y);
+    public AtmOutputSlot(AtmTileEntity tileEntity, int index, int x, int y) {
+        super(tileEntity, index, x, y);
     }
 
     @Override
