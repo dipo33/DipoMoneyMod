@@ -97,6 +97,7 @@ public class EventHandler {
 
     @SubscribeEvent
     public static void onServerStarting(FMLServerStartingEvent event) {
+        AccountWorldSavedData.verifyIntegrity(event.getServer());
         AccountWorldSavedData.Migration.run(event.getServer());
     }
 
