@@ -9,6 +9,7 @@ public class CreditCardInfo implements ICreditCardInfo {
 
     private UUID owner = UUID.randomUUID();
     private boolean hasOwner = false;
+    private String ownerName = "";
     private int cardNumber = -1;
     private int failedAttempts = 0;
 
@@ -38,6 +39,16 @@ public class CreditCardInfo implements ICreditCardInfo {
     @Override
     public void setOwner(UUID owner) {
         this.owner = owner;
+    }
+
+    @Override
+    public String getOwnerName() {
+        return ownerName;
+    }
+
+    @Override
+    public void setOwnerName(String ownerName) {
+        this.ownerName = ownerName;
     }
 
     @Override

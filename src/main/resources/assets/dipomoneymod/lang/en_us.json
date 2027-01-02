@@ -23,6 +23,8 @@
 
   "entity.minecraft.villager.dipomoneymod.exchanger": "Exchanger",
 
+  "tooltip.dipomoneymod.credit_card_owner": "Owner: %s",
+
   "container.dipomoneymod.wallet_auto_pickup_on": "Auto-pickup: on",
   "container.dipomoneymod.wallet_auto_pickup_off": "Auto-pickup: off",
 
