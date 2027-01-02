@@ -83,8 +83,11 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
     }
 
     private void show(AtmDisplay display) {
-        final String argument = display.message.showsAmount() ? localizeAmount(display.argument) : display.argument;
-        final String text = translate(display.message.getTranslationName(), argument);
+        final String[] arguments = display.arguments.clone();
+        if (display.message.showsAmount())
+            arguments[0] = localizeAmount(arguments[0]);
+
+        final String text = translate(display.message.getTranslationName(), (Object[]) arguments);
         this.state = display.state;
         this.message = new ScrollingText(text, this.font, MESSAGE_WIDTH);
         this.keypad.clear();
