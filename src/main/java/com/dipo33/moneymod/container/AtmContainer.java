@@ -5,6 +5,8 @@ import com.dipo33.moneymod.container.slot.AtmOutputSlot;
 import com.dipo33.moneymod.container.slot.AtmSlot;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModContainerTypes;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmDisplayMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -15,6 +17,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.IWorldPosCallable;
 import net.minecraft.util.math.BlockPos;
+import net.minecraftforge.fml.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -110,6 +113,17 @@ public class AtmContainer extends HeldItemContainer {
 
         slot.onTake(player, stack);
         return original;
+    }
+
+    @Override
+    public void detectAndSendChanges() {
+        super.detectAndSendChanges();
+        if (session != null && session.refreshBalance()) {
+            ModPacketHandler.INSTANCE.send(
+                PacketDistributor.PLAYER.with(session::getPlayer),
+                new AtmDisplayMessage(windowId, session.getDisplay())
+            );
+        }
     }
 
     @Override
