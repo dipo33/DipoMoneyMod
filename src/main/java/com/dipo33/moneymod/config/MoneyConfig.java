@@ -56,6 +56,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
@@ -74,6 +75,7 @@ public class MoneyConfig {
     public static int goldValue;
     public static final Map<Class<? extends Entity>, DropRange> ENTITIES = new HashMap<>();
     public static final Map<Class<? extends Entity>, Map<SlimeSize, DropRange>> SLIMES = new HashMap<>();
+    public static final Map<String, DropRange> CUSTOM_DROPS = new HashMap<>();
     public static DropRange dogDrop;
     public static DropRange catDrop;
 
@@ -97,6 +99,11 @@ public class MoneyConfig {
 
     private static void loadMobDrops(Configuration config) {
         doMobsDropMoney = config.getBoolean("doMobsDropMoney", DROPS_CATEGORY, true, "Allow mobs to drop money when killed");
+        CustomMobDrops.read(Arrays.asList(config.getStringList("customMobDrops", DROPS_CATEGORY, new String[0],
+            "Money dropped by other mobs, such as those of other mods, as <mob id>=<min>-<max> in cents, "
+            + "e.g. \"somemod:some_mob=5-15\". /summon completes the ids. "
+            + "An entry wins over the other settings of its mob")), CUSTOM_DROPS, MAX_VALUE);
+
         ENTITIES.put(EntityZombie.class, readDrop(config, "zombie", 1, 10));
         ENTITIES.put(EntitySkeleton.class, readDrop(config, "skeleton", 5, 15));
         ENTITIES.put(EntitySpider.class, readDrop(config, "spider", 5, 15));

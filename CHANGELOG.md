@@ -23,6 +23,7 @@ Earlier versions were very buggy in multiplayer, often to the point of being unu
 - Italian translation
 - Smoother scrolling text on the ATM display
 - Nicer `€` sign in item names and on the ATM
+- Mobs from other mods can be set to drop money in the config
 
 ### Fixed
 

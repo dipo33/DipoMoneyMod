@@ -10,6 +10,7 @@ import com.dipo33.moneymod.util.MoneyUtils;
 import com.dipo33.moneymod.util.VanillaConstants;
 import com.dipo33.moneymod.world.AccountWorldSavedData;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.passive.EntityOcelot;
@@ -70,6 +71,10 @@ public class EventHandler {
 
     @Nullable
     private static DropRange getDrop(Entity entity) {
+        final DropRange custom = MoneyConfig.CUSTOM_DROPS.get(String.valueOf(EntityList.getKey(entity)));
+        if (custom != null)
+            return custom;
+
         if (entity instanceof EntitySlime)
             return getSlimeDrop((EntitySlime) entity);
         if (entity instanceof EntityWolf && ((EntityWolf) entity).isTamed())
