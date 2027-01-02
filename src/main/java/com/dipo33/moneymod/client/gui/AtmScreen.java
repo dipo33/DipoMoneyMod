@@ -90,7 +90,6 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
         final String text = translate(display.message.getTranslationName(), (Object[]) arguments);
         this.state = display.state;
         this.message = new ScrollingText(text, this.font, MESSAGE_WIDTH);
-        this.keypad.clear();
     }
 
     @Override
@@ -211,6 +210,7 @@ public class AtmScreen extends ContainerScreen<AtmContainer> {
 
         if (state == AtmState.MENU) {
             send(AtmActionMessage.deposit(this.container.windowId));
+            keypad.clear();
         } else if (state.isPinEntry() && keypad.isPinComplete()) {
             send(AtmActionMessage.submitPin(this.container.windowId, keypad.getPin()));
             keypad.clear();

@@ -28,6 +28,7 @@ public class AtmSession {
     private final AtmTileEntity atm;
     private String chosenPin;
     private AtmDisplay display;
+    private int shownBalance;
 
     public AtmSession(ServerPlayerEntity player, ItemStack card, AtmTileEntity atm) {
         this.player = player;
@@ -49,6 +50,24 @@ public class AtmSession {
 
     public AtmDisplay getDisplay() {
         return display;
+    }
+
+    public ServerPlayerEntity getPlayer() {
+        return player;
+    }
+
+    /**
+     * Updates the display if the balance changed since it was shown, such as by another card at another ATM.
+     *
+     * @return whether the display changed
+     */
+    public boolean refreshBalance() {
+        // The card may have left the hand just before the ATM closes, it has no data then
+        if (display.state != AtmState.MENU || card.isEmpty() || getBalance() == shownBalance)
+            return false;
+
+        showBalance(AtmMessage.BALANCE);
+        return true;
     }
 
     public void submitPin(String pin) {
@@ -136,8 +155,8 @@ public class AtmSession {
     }
 
     private void showBalance(AtmMessage message) {
-        final int balance = getBalance();
-        show(AtmState.MENU, message, String.format("%d.%02d", balance / 100, balance % 100));
+        shownBalance = getBalance();
+        show(AtmState.MENU, message, String.format("%d.%02d", shownBalance / 100, shownBalance % 100));
     }
 
     private int getBalance() {
