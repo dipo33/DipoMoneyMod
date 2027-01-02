@@ -62,6 +62,27 @@ public class AccountWorldSavedData extends WorldSavedData {
         return server.func_241755_D_().getSavedData().getOrCreate(AccountWorldSavedData::new, DATA_NAME);
     }
 
+    /**
+     * The game starts over with empty data when it can't read the file, and would then save that over the accounts.
+     * Must be called before the accounts are first used.
+     */
+    public static void verifyIntegrity(MinecraftServer server) {
+        final Path file = server.func_240776_a_(FolderName.DOT).resolve("data").resolve(DATA_NAME + ".dat");
+        if (!Files.exists(file))
+            return;
+
+        try (InputStream in = Files.newInputStream(file)) {
+            CompressedStreamTools.readCompressed(in);
+        } catch (Exception e) {
+            abort(file, e);
+        }
+    }
+
+    private static void abort(Path file, Exception e) {
+        throw new IllegalStateException("Dipo's Money Mod could not read the bank accounts from:\n" + file.toAbsolutePath()
+            + "\n\nThe world was not loaded. Repair the file, or move it away to give up the accounts in it.", e);
+    }
+
     public String getPlayerName(UUID player) {
         return accounts.get(player).getPlayerName();
     }
@@ -222,9 +243,6 @@ public class AccountWorldSavedData extends WorldSavedData {
             final Path overworldFile = worldFolder.resolve("data").resolve(DATA_NAME + ".dat");
             final List<AccountWorldSavedData> others = new ArrayList<>();
             try {
-                // The game replaces an unreadable file with empty data, so check the overworld's too.
-                if (Files.exists(overworldFile))
-                    load(overworldFile);
                 for (Path file : findDataFiles(worldFolder)) {
                     if (!file.equals(overworldFile)) {
                         others.add(load(file));
