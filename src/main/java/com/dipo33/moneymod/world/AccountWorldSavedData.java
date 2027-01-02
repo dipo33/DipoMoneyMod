@@ -1,8 +1,10 @@
 package com.dipo33.moneymod.world;
 
 import com.dipo33.moneymod.MoneyMod;
+import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
 import net.minecraft.world.dimension.DimensionType;
 import net.minecraft.world.storage.WorldSavedData;
@@ -10,6 +12,9 @@ import net.minecraft.world.storage.WorldSavedDataStorage;
 import net.minecraftforge.common.util.Constants;
 import org.apache.logging.log4j.util.TriConsumer;
 
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -44,6 +49,28 @@ public class AccountWorldSavedData extends WorldSavedData {
             storage.func_212424_a(DimensionType.OVERWORLD, DATA_NAME, data);
         }
         return data;
+    }
+
+    /**
+     * The game starts over with empty data when it can't read the file, and would then save that over the accounts.
+     * Must be called before the accounts are first used.
+     */
+    public static void verifyIntegrity(MinecraftServer server) {
+        final Path file = server.getWorld(DimensionType.OVERWORLD).getSaveHandler().getWorldDirectory().toPath()
+            .resolve("data").resolve(DATA_NAME + ".dat");
+        if (!Files.exists(file))
+            return;
+
+        try (InputStream in = Files.newInputStream(file)) {
+            CompressedStreamTools.readCompressed(in);
+        } catch (Exception e) {
+            abort(file, e);
+        }
+    }
+
+    private static void abort(Path file, Exception e) {
+        throw new IllegalStateException("Dipo's Money Mod could not read the bank accounts from:\n" + file.toAbsolutePath()
+            + "\n\nThe world was not loaded. Repair the file, or move it away to give up the accounts in it.", e);
     }
 
     public String getPlayerName(UUID player) {

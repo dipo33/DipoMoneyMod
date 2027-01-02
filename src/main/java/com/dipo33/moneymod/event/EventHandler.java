@@ -24,6 +24,7 @@ import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
+import net.minecraftforge.fml.event.server.FMLServerStartingEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.Map;
@@ -31,6 +32,11 @@ import javax.annotation.Nullable;
 
 @Mod.EventBusSubscriber(modid = MoneyMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandler {
+
+    @SubscribeEvent
+    public static void onServerStarting(FMLServerStartingEvent event) {
+        AccountWorldSavedData.verifyIntegrity(event.getServer());
+    }
 
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
