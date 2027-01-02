@@ -15,6 +15,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.monster.EntityZombie;
@@ -68,6 +69,10 @@ public class EventHandler {
 
     @Nullable
     private static DropRange getDrop(Entity entity) {
+        final DropRange custom = MoneyConfig.CUSTOM_DROPS.get(EntityList.getEntityString(entity));
+        if (custom != null)
+            return custom;
+
         if (entity instanceof EntitySlime)
             return getSlimeDrop((EntitySlime) entity);
         if (entity instanceof EntityZombie && ((EntityZombie) entity).isVillager())
