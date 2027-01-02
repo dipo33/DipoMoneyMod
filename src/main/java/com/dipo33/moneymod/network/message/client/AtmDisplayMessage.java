@@ -4,6 +4,7 @@ import com.dipo33.moneymod.atm.AtmDisplay;
 import com.dipo33.moneymod.atm.AtmMessage;
 import com.dipo33.moneymod.atm.AtmState;
 import com.dipo33.moneymod.client.gui.AtmScreen;
+import com.dipo33.moneymod.network.PacketUtils;
 import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
@@ -26,14 +27,14 @@ public class AtmDisplayMessage {
     public static AtmDisplayMessage decode(PacketBuffer buffer) {
         return new AtmDisplayMessage(buffer.readInt(),
             new AtmDisplay(buffer.readEnumValue(AtmState.class), buffer.readEnumValue(AtmMessage.class),
-                buffer.readString(MAX_ARGUMENT_LENGTH)));
+                PacketUtils.readStrings(buffer, MAX_ARGUMENT_LENGTH)));
     }
 
     public void encode(PacketBuffer buffer) {
         buffer.writeInt(windowId);
         buffer.writeEnumValue(display.state);
         buffer.writeEnumValue(display.message);
-        buffer.writeString(display.argument, MAX_ARGUMENT_LENGTH);
+        PacketUtils.writeStrings(buffer, display.arguments, MAX_ARGUMENT_LENGTH);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

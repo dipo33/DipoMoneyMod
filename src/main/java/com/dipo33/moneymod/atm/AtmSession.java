@@ -38,7 +38,10 @@ public class AtmSession {
         if (info.hasOwner() && getAccounts().hasAccount(info.getOwner()) && getAccounts().getCardPIN(info.getCardNumber()) != null) {
             final String ownerName = getAccounts().getPlayerName(info.getOwner());
             info.setOwnerName(ownerName);
-            show(AtmState.ENTER_PIN, AtmMessage.LOGIN, ownerName);
+            if (info.getFailedAttempts() == 0)
+                show(AtmState.ENTER_PIN, AtmMessage.LOGIN, ownerName);
+            else
+                show(AtmState.ENTER_PIN, AtmMessage.LOGIN_ATTEMPTS_LEFT, ownerName, Integer.toString(MAX_ATTEMPTS - info.getFailedAttempts()));
         } else {
             show(AtmState.CHOOSE_PIN, AtmMessage.CHOOSE_PIN);
         }
@@ -128,12 +131,8 @@ public class AtmSession {
         show(AtmState.BLOCKED, AtmMessage.CARD_BLOCKED, Integer.toString(MAX_ATTEMPTS));
     }
 
-    private void show(AtmState state, AtmMessage message) {
-        show(state, message, "");
-    }
-
-    private void show(AtmState state, AtmMessage message, String argument) {
-        display = new AtmDisplay(state, message, argument);
+    private void show(AtmState state, AtmMessage message, String... arguments) {
+        display = new AtmDisplay(state, message, arguments);
     }
 
     private void showBalance(AtmMessage message) {
