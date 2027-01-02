@@ -35,7 +35,7 @@ public class AtmSession {
         this.atm = atm;
 
         final ICreditCardInfo info = getCardInfo();
-        if (info.hasOwner() && getAccounts().getCardPIN(info.getCardNumber()) != null)
+        if (info.hasOwner() && getAccounts().hasAccount(info.getOwner()) && getAccounts().getCardPIN(info.getCardNumber()) != null)
             show(AtmState.ENTER_PIN, AtmMessage.LOGIN, getAccounts().getPlayerName(info.getOwner()));
         else
             show(AtmState.CHOOSE_PIN, AtmMessage.CHOOSE_PIN);
