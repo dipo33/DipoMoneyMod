@@ -37,12 +37,12 @@ public class CreditCardItem extends Item {
     public ActionResultType onItemUse(ItemUseContext context) {
         final World world = context.getWorld();
         final PlayerEntity player = context.getPlayer();
-        if (!(player instanceof ServerPlayerEntity))
-            return super.onItemUse(context);
-
         final TileEntity tileEntity = world.getTileEntity(context.getPos());
         if (!(tileEntity instanceof AtmTileEntity))
             return super.onItemUse(context);
+
+        if (!(player instanceof ServerPlayerEntity))
+            return ActionResultType.SUCCESS;
 
         final AtmTileEntity atm = (AtmTileEntity) tileEntity;
         if (atm.isAvailable())
