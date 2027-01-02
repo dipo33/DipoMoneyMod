@@ -13,7 +13,6 @@ buildDir = file('build/1.13.2')
 
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
-apply plugin: 'maven-publish'
 
 version = System.getenv('VERSION') ?: modVersion
 group = 'com.dipo33.moneymod'
@@ -76,6 +75,8 @@ processResources {
 }
 
 jar {
+    from 'LICENSE'
+
     manifest {
         attributes([
             "Specification-Title": "dipomoneymod",
@@ -86,25 +87,5 @@ jar {
             "Implementation-Vendor" :"dipo33",
             "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
-    }
-}
-
-// we define a custom artifact that is sourced from the reobfJar output task
-// and then declare that to be published
-def reobfFile = file("$buildDir/reobfJar/output.jar")
-def reobfArtifact = artifacts.add('default', reobfFile) {
-    type 'jar'
-    builtBy 'reobfJar'
-}
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            artifact reobfArtifact
-        }
-    }
-    repositories {
-        maven {
-            url "file:///${project.projectDir}/mcmodsrepo"
-        }
     }
 }
