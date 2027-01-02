@@ -24,6 +24,7 @@ Earlier versions were very buggy in multiplayer, often to the point of being unu
 - New players get a credit card when they first join
 - Hoppers can fill and empty the ATM
 - Italian translation
+- Mobs from other mods can be set to drop money in the config
 
 ### Fixed
 

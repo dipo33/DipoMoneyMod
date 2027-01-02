@@ -71,6 +71,10 @@ public class EventHandler {
 
     @Nullable
     private static DropRange getDrop(Entity entity) {
+        final DropRange custom = MoneyConfig.CUSTOM_DROPS.get(String.valueOf(entity.getType().getRegistryName()));
+        if (custom != null)
+            return custom;
+
         if (entity instanceof SlimeEntity)
             return getSlimeDrop((SlimeEntity) entity);
         if (entity.getType() == EntityType.WOLF && ((WolfEntity) entity).isTamed())

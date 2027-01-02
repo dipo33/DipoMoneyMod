@@ -10,8 +10,10 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -29,6 +31,7 @@ public class MoneyConfig {
     public static int goldValue;
     public static final Map<EntityType<?>, DropRange> ENTITIES = new HashMap<>();
     public static final Map<EntityType<?>, Map<SlimeSize, DropRange>> SLIMES = new HashMap<>();
+    public static final Map<String, DropRange> CUSTOM_DROPS = new HashMap<>();
     public static DropRange dogDrop;
 
     static {
@@ -120,6 +123,8 @@ public class MoneyConfig {
         emeraldValue = COMMON.emeraldValue.get();
         goldValue = COMMON.goldValue.get();
 
+        CustomMobDrops.read(COMMON.customMobDrops.get(), CUSTOM_DROPS, MAX_VALUE);
+
         COMMON.mobDrops.forEach((k, v) ->
             ENTITIES.put(k, bakeDrop(String.valueOf(k.getRegistryName()), v))
         );
@@ -154,6 +159,7 @@ public class MoneyConfig {
 
         public final ForgeConfigSpec.BooleanValue doMobsDropMoney;
         public final ForgeConfigSpec.BooleanValue allowExchanger;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> customMobDrops;
         public final ForgeConfigSpec.IntValue emeraldValue;
         public final ForgeConfigSpec.IntValue goldValue;
         public final Map<EntityType<?>, DropValues> mobDrops = new HashMap<>();
@@ -169,6 +175,11 @@ public class MoneyConfig {
 
             builder.push("Mob Drops");
             doMobsDropMoney = defineBoolean(builder, "doMobsDropMoney", "Allow mobs to drop money when killed", true);
+            customMobDrops = builder.comment("Money dropped by other mobs, such as those of other mods, as <mob id>=<min>-<max> in cents, "
+                    + "e.g. \"somemod:some_mob=5-15\". /summon completes the ids. "
+                    + "An entry wins over the other settings of its mob")
+                .defineList("customMobDrops", Collections.emptyList(), entry -> entry instanceof String);
+
             MoneyConfig.ENTITIES.forEach((type, drop) -> mobDrops.put(type, defineDrop(builder, getName(type), drop)));
             // Dogs are tamed wolves, so they have no entity type of their own
             dogDrop = defineDrop(builder, "dog", new DropRange(0, 0));
