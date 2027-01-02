@@ -2,6 +2,7 @@ package com.dipo33.moneymod.container;
 
 import com.dipo33.moneymod.atm.AtmSession;
 import com.dipo33.moneymod.container.slot.AtmOutputSlot;
+import com.dipo33.moneymod.container.slot.AtmSlot;
 import com.dipo33.moneymod.init.ModBlocks;
 import com.dipo33.moneymod.init.ModContainerTypes;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
@@ -14,7 +15,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Hand;
 import net.minecraft.util.IWorldPosCallable;
 import net.minecraft.util.math.BlockPos;
-import net.minecraftforge.items.SlotItemHandler;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
@@ -57,13 +57,13 @@ public class AtmContainer extends HeldItemContainer {
 
     private void addInputSlots() {
         for (int i = 0; i < AtmTileEntity.INPUT_SLOTS; i++) {
-            this.addSlot(new SlotItemHandler(tileEntity.inventory, i, getSlotX(i), INPUT_TOP + getSlotY(i)));
+            this.addSlot(new AtmSlot(tileEntity, i, getSlotX(i), INPUT_TOP + getSlotY(i)));
         }
     }
 
     private void addOutputSlots() {
         for (int i = 0; i < AtmTileEntity.OUTPUT_SLOTS; i++) {
-            this.addSlot(new AtmOutputSlot(tileEntity.inventory, AtmTileEntity.INPUT_SLOTS + i, getSlotX(i), OUTPUT_TOP + getSlotY(i)));
+            this.addSlot(new AtmOutputSlot(tileEntity, AtmTileEntity.INPUT_SLOTS + i, getSlotX(i), OUTPUT_TOP + getSlotY(i)));
         }
     }
 
