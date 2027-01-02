@@ -15,6 +15,7 @@ public class CreditCardData {
 
     private static final String HAS_OWNER_KEY = "HasOwner";
     private static final String OWNER_KEY = "Owner";
+    private static final String OWNER_NAME_KEY = "OwnerName";
     private static final String NUMBER_KEY = "Number";
     private static final String FAILED_ATTEMPTS_KEY = "FailedAttempts";
 
@@ -42,6 +43,14 @@ public class CreditCardData {
 
     public UUID getOwner() {
         return NbtUtils.getUniqueId(stack.getTagCompound(), OWNER_KEY);
+    }
+
+    public String getOwnerName() {
+        return stack.hasTagCompound() ? stack.getTagCompound().getString(OWNER_NAME_KEY) : "";
+    }
+
+    public void setOwnerName(String ownerName) {
+        NbtUtils.getOrCreateTag(stack).setString(OWNER_NAME_KEY, ownerName);
     }
 
     public int getCardNumber() {
