@@ -1,6 +1,7 @@
 package com.dipo33.moneymod.proxy;
 
 import com.dipo33.moneymod.MoneyMod;
+import com.dipo33.moneymod.client.font.EuroGlyph;
 import com.dipo33.moneymod.client.renderer.AtmItemRenderer;
 import com.dipo33.moneymod.client.renderer.AtmTileEntityRenderer;
 import com.dipo33.moneymod.entity.villager.ModVillagerTrades;
@@ -22,6 +23,7 @@ public class ClientProxy extends CommonProxy {
     public void init(FMLInitializationEvent event) {
         super.init(event);
         registerRenderers();
+        EuroGlyph.install();
     }
 
     @Override
