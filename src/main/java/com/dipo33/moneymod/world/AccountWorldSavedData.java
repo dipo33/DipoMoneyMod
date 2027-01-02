@@ -83,6 +83,10 @@ public class AccountWorldSavedData extends WorldSavedData {
             + "\n\nThe world was not loaded. Repair the file, or move it away to give up the accounts in it.", e);
     }
 
+    public boolean hasAccount(UUID player) {
+        return accounts.containsKey(player);
+    }
+
     public String getPlayerName(UUID player) {
         return accounts.get(player).getPlayerName();
     }
