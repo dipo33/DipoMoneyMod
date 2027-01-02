@@ -7,7 +7,7 @@ plugins {
 
 group = "com.dipo33.moneymod"
 version = System.getenv("VERSION") ?: providers.gradleProperty("modVersion").get()
-base.archivesName = "dipomoneymod"
+base.archivesName = "dipomoneymod-1.12.2"
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(8)
