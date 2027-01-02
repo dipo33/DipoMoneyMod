@@ -34,12 +34,12 @@ public class CreditCardItem extends Item {
     @Override
     public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
                              float hitX, float hitY, float hitZ) {
-        if (!(player instanceof EntityPlayerMP))
-            return false;
-
         final TileEntity tileEntity = world.getTileEntity(x, y, z);
         if (!(tileEntity instanceof AtmTileEntity))
             return false;
+
+        if (!(player instanceof EntityPlayerMP))
+            return true;
 
         if (((AtmTileEntity) tileEntity).isAvailable())
             player.openGui(MoneyMod.instance, GuiHandler.GUI_ATM, world, x, y, z);
