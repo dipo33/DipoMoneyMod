@@ -84,6 +84,10 @@ public class AccountWorldSavedData extends WorldSavedData {
         StartupQuery.abort();
     }
 
+    public boolean hasAccount(UUID player) {
+        return accounts.containsKey(player);
+    }
+
     public String getPlayerName(UUID player) {
         return accounts.get(player).getPlayerName();
     }
