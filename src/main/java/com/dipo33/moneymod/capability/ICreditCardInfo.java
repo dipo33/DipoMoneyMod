@@ -16,6 +16,10 @@ public interface ICreditCardInfo {
 
     void setOwner(UUID owner);
 
+    String getOwnerName();
+
+    void setOwnerName(String ownerName);
+
     int getCardNumber();
 
     void setCardNumber(int number);

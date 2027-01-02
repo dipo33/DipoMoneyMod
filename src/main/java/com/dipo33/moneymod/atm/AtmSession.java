@@ -35,10 +35,13 @@ public class AtmSession {
         this.atm = atm;
 
         final ICreditCardInfo info = getCardInfo();
-        if (info.hasOwner() && getAccounts().hasAccount(info.getOwner()) && getAccounts().getCardPIN(info.getCardNumber()) != null)
-            show(AtmState.ENTER_PIN, AtmMessage.LOGIN, getAccounts().getPlayerName(info.getOwner()));
-        else
+        if (info.hasOwner() && getAccounts().hasAccount(info.getOwner()) && getAccounts().getCardPIN(info.getCardNumber()) != null) {
+            final String ownerName = getAccounts().getPlayerName(info.getOwner());
+            info.setOwnerName(ownerName);
+            show(AtmState.ENTER_PIN, AtmMessage.LOGIN, ownerName);
+        } else {
             show(AtmState.CHOOSE_PIN, AtmMessage.CHOOSE_PIN);
+        }
     }
 
     public AtmDisplay getDisplay() {
@@ -100,6 +103,7 @@ public class AtmSession {
 
         final ICreditCardInfo info = getCardInfo();
         info.init(player.getUniqueID(), player.getServerWorld());
+        info.setOwnerName(getAccounts().getPlayerName(info.getOwner()));
         getAccounts().setCardPIN(info.getCardNumber(), pin);
         showBalance(AtmMessage.BALANCE);
     }

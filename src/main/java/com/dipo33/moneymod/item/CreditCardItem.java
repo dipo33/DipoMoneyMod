@@ -5,6 +5,7 @@ import com.dipo33.moneymod.capability.provider.CreditCardProvider;
 import com.dipo33.moneymod.container.AtmContainerProvider;
 import com.dipo33.moneymod.container.ContainerHelper;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
+import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
@@ -14,12 +15,15 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.network.NetworkHooks;
 
-import java.util.Objects;
 import javax.annotation.Nullable;
+import java.util.List;
+import java.util.Objects;
 
 public class CreditCardItem extends Item {
 
@@ -86,5 +90,13 @@ public class CreditCardItem extends Item {
                 card -> CreditCardProvider.CREDIT_CARD_CAPABILITY.readNBT(card, null, nbt.getTag(SHARED_CARD_KEY))
             );
         }
+    }
+
+    @Override
+    public void addInformation(ItemStack stack, @Nullable World world, List<ITextComponent> tooltip, ITooltipFlag flag) {
+        stack.getCapability(CreditCardProvider.CREDIT_CARD_CAPABILITY).ifPresent(card -> {
+            if (!card.getOwnerName().isEmpty())
+                tooltip.add(new TextComponentTranslation("tooltip.dipomoneymod.credit_card_owner", card.getOwnerName()).applyTextStyle(TextFormatting.GRAY));
+        });
     }
 }
