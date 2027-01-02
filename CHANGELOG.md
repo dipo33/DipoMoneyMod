@@ -11,5 +11,5 @@
 - Wallet that picks money up automatically and also holds credit cards
 - ATM with PIN-protected credit cards and bank accounts
 - Exchanger villager trading emeralds and gold ingots for money, and back
-- Money dropped by mobs, configurable per mob
+- Money dropped by mobs, configurable per mob, including mobs from other mods
 - Creative tab, recipes in the recipe book and an Italian translation
