@@ -58,6 +58,9 @@ repositories {
     maven {
         url = 'https://maven.blamejared.com/'
     }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+    }
 }
 
 dependencies {
@@ -65,6 +68,7 @@ dependencies {
 
     // Recipe viewer for debugging. Not part of the built mod.
     runtimeOnly fg.deobf('mezz.jei:jei-1.13.2:5.0.0.31')
+    // runtimeOnly fg.deobf('maven.modrinth:waddles:WtPvbHnB')
 }
 
 processResources {
