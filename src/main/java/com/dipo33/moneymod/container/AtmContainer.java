@@ -3,6 +3,8 @@ package com.dipo33.moneymod.container;
 import com.dipo33.moneymod.atm.AtmSession;
 import com.dipo33.moneymod.container.slot.AtmInputSlot;
 import com.dipo33.moneymod.container.slot.AtmOutputSlot;
+import com.dipo33.moneymod.network.ModPacketHandler;
+import com.dipo33.moneymod.network.message.client.AtmDisplayMessage;
 import com.dipo33.moneymod.tileentity.AtmTileEntity;
 import com.dipo33.moneymod.util.MoneyUtils;
 import net.minecraft.entity.player.EntityPlayer;
@@ -90,6 +92,13 @@ public class AtmContainer extends HeldItemContainer {
 
         slot.onPickupFromSlot(player, stack);
         return original;
+    }
+
+    @Override
+    public void detectAndSendChanges() {
+        super.detectAndSendChanges();
+        if (session != null && session.refreshBalance())
+            ModPacketHandler.sendTo(new AtmDisplayMessage(windowId, session.getDisplay()), session.getPlayer());
     }
 
     @Override
