@@ -10,9 +10,10 @@ This branch is for **Minecraft 1.7.10**.
 ## Features
 
 - Euro coins from 0.01€ to 2.00€ and banknotes from 5€ to 500€
-- Wallet
-- ATM and credit cards protected by a PIN code
-- Exchange villager
+- Crafting recipes for exchanging between denominations
+- Wallet that can pick up money automatically
+- ATM and PIN-protected credit cards for keeping money in a bank account
+- Exchanger villager who trades money for gold ingots and emeralds, and back
 - Money dropped by mobs
 
 ## Versions
@@ -37,17 +38,6 @@ You need JDK 25. Gradle downloads the other JDKs it needs.
 ```
 
 On NixOS, run the same commands inside `nix-shell`.
-
-## Screenshots
-
-![Screenshot 1](screenshots/Screenshot1.png)
-![Screenshot 2](screenshots/Screenshot2.png)
-![Screenshot 3](screenshots/Screenshot3.png)
-![Screenshot 4](screenshots/Screenshot4.png)
-![Screenshot 5](screenshots/Screenshot5.png)
-![Screenshot 6](screenshots/Screenshot6.png)
-![Screenshot 7](screenshots/Screenshot7.png)
-![Screenshot 8](screenshots/Screenshot8.png)
 
 ## License
 
