@@ -30,6 +30,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
 
+tasks.jar {
+    from("LICENSE")
+}
+
 tasks.processResources {
     val props = mapOf("modVersion" to project.version.toString(), "minecraftVersion" to "1.12.2")
     inputs.properties(props)
