@@ -25,6 +25,7 @@ Earlier versions were very buggy in multiplayer, often to the point of being unu
 - Hoppers can fill and empty the ATM
 - Italian translation
 - Mobs from other mods can be set to drop money in the config
+- Credit cards show their owner in the tooltip
 
 ### Fixed
 
