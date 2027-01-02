@@ -26,6 +26,7 @@ Earlier versions were very buggy in multiplayer, often to the point of being unu
 - Nicer `€` sign in item names and on the ATM
 - Mobs from other mods can be set to drop money in the config
 - Credit cards show their owner in the tooltip
+- The ATM shows how many PIN attempts are left when a card had wrong ones
 
 ### Fixed
 

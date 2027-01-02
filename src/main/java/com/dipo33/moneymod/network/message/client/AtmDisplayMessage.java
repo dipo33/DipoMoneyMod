@@ -4,6 +4,7 @@ import com.dipo33.moneymod.atm.AtmDisplay;
 import com.dipo33.moneymod.atm.AtmMessage;
 import com.dipo33.moneymod.atm.AtmState;
 import com.dipo33.moneymod.client.gui.AtmScreen;
+import com.dipo33.moneymod.network.PacketUtils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.player.EntityPlayer;
 import cpw.mods.fml.common.network.ByteBufUtils;
@@ -27,7 +28,7 @@ public class AtmDisplayMessage implements IMessage {
     public void fromBytes(ByteBuf buffer) {
         windowId = buffer.readInt();
         display = new AtmDisplay(AtmState.values()[buffer.readByte()], AtmMessage.values()[buffer.readByte()],
-            ByteBufUtils.readUTF8String(buffer));
+            PacketUtils.readStrings(buffer));
     }
 
     @Override
@@ -35,7 +36,7 @@ public class AtmDisplayMessage implements IMessage {
         buffer.writeInt(windowId);
         buffer.writeByte(display.state.ordinal());
         buffer.writeByte(display.message.ordinal());
-        ByteBufUtils.writeUTF8String(buffer, display.argument);
+        PacketUtils.writeStrings(buffer, display.arguments);
     }
 
     public static class Handler extends AbstractClientMessageHandler<AtmDisplayMessage> {

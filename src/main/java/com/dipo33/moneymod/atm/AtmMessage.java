@@ -10,6 +10,7 @@ public enum AtmMessage {
     REPEAT_PIN,
     PIN_MISMATCH,
     LOGIN,
+    LOGIN_ATTEMPTS_LEFT,
     WRONG_PIN,
     CARD_BLOCKED,
     BALANCE,
