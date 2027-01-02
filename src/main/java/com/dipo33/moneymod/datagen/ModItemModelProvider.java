@@ -7,6 +7,8 @@ import net.minecraftforge.client.model.generators.ExistingFileHelper;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelBuilder.Perspective;
 
+import java.util.Objects;
+
 public class ModItemModelProvider extends ItemModelProvider {
 
     public ModItemModelProvider(DataGenerator generator, ExistingFileHelper existingFileHelper) {
@@ -15,7 +17,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        ModItems.ITEMS.getEntries().forEach(item -> flatItem(item.get().getRegistryName().getPath()));
+        ModItems.ITEMS.getEntries().forEach(item -> flatItem(Objects.requireNonNull(item.get().getRegistryName()).getPath()));
         atm();
     }
 
