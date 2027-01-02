@@ -112,6 +112,7 @@ public class EventHandler {
         // The overworld loads first, and the accounts are shared by all dimensions.
         if (event.getWorld().isRemote || event.getWorld().provider.getDimension() != 0)
             return;
+        AccountWorldSavedData.verifyIntegrity(event.getWorld());
         AccountWorldSavedData.Migration.run(event.getWorld());
     }
 }

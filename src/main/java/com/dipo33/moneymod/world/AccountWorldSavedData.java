@@ -33,6 +33,7 @@ public class AccountWorldSavedData extends WorldSavedData {
 
     private static final String DATA_NAME = MoneyMod.MOD_ID + "_AccountData";
     private static final int STARTING_BALANCE = 50000;
+    private static final Logger LOGGER = LogManager.getLogger();
 
     private final Map<UUID, PlayerAccount> accounts = new HashMap<>();
     private final Map<Integer, String> pinCodes = new HashMap<>();
@@ -58,6 +59,29 @@ public class AccountWorldSavedData extends WorldSavedData {
             storage.setData(DATA_NAME, data);
         }
         return data;
+    }
+
+    /**
+     * The game starts over with empty data when it can't read the file, and would then save that over the accounts.
+     * Must be called before the accounts are first used.
+     */
+    public static void verifyIntegrity(World world) {
+        final File file = new File(new File(world.getSaveHandler().getWorldDirectory(), "data"), DATA_NAME + ".dat");
+        if (!file.exists())
+            return;
+
+        try (InputStream in = Files.newInputStream(file.toPath())) {
+            CompressedStreamTools.readCompressed(in);
+        } catch (Exception e) {
+            abort(file, e);
+        }
+    }
+
+    private static void abort(File file, Exception e) {
+        LOGGER.error("Could not read bank accounts from {}", file, e);
+        StartupQuery.notify("Dipo's Money Mod could not read the bank accounts from:\n" + file.getAbsolutePath()
+            + "\n\nThe world was not loaded. Repair the file, or move it away to give up the accounts in it.");
+        StartupQuery.abort();
     }
 
     public String getPlayerName(UUID player) {
@@ -204,7 +228,6 @@ public class AccountWorldSavedData extends WorldSavedData {
     public static final class Migration {
 
         private static final String BALANCE_SUFFIX = ".Balance";
-        private static final Logger LOGGER = LogManager.getLogger();
 
         private Migration() {
         }
@@ -215,17 +238,7 @@ public class AccountWorldSavedData extends WorldSavedData {
          */
         public static void run(World world) {
             final File worldFolder = world.getSaveHandler().getWorldDirectory();
-            final File dataFile = new File(new File(worldFolder, "data"), DATA_NAME + ".dat");
             final File oldFile = new File(new File(worldFolder, "dipomoney"), "Players.json");
-
-            // The game replaces an unreadable file with empty data, so check it before loading.
-            if (dataFile.exists()) {
-                try (InputStream in = Files.newInputStream(dataFile.toPath())) {
-                    CompressedStreamTools.readCompressed(in);
-                } catch (Exception e) {
-                    abort(dataFile, e);
-                }
-            }
 
             final AccountWorldSavedData data = get(world);
             if (data.oldBalancesImported)
@@ -270,13 +283,6 @@ public class AccountWorldSavedData extends WorldSavedData {
                 }
             }
             return loaded;
-        }
-
-        private static void abort(File file, Exception e) {
-            LOGGER.error("Could not read bank accounts from {}", file, e);
-            StartupQuery.notify("Dipo's Money Mod could not read the bank accounts from:\n" + file.getAbsolutePath()
-                + "\n\nThe world was not loaded. Repair the file, or move it away to give up the accounts in it.");
-            StartupQuery.abort();
         }
     }
 }
